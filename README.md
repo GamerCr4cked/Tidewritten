@@ -22,6 +22,7 @@ npm run dev
 npm run check
 npm run audit:content
 npm run build
+npm run test:e2e
 npm run preview
 ```
 
