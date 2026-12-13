@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import "../styles/features.css";
 const {title="Tidewritten",description="An independent multilingual light-novel library.",active="",canonical=Astro.url.pathname,htmlLang="en"}=Astro.props;
 const canonicalUrl=new URL(canonical,Astro.site||"https://tidewritten.gcr4cked.dpdns.org").toString();
 const nav=[["Home","/home/","home"],["Library","/library/","library"],["Bookshelf","/bookshelf/","bookshelf"],["Statistics","/reading-stats/","stats"],["About","/about/","about"]];
