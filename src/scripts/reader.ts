@@ -342,6 +342,7 @@ if (!page) {
         updatedAt: Date.now()
       };
       localStorage.setItem(progressKey, JSON.stringify(record));
+      document.dispatchEvent(new CustomEvent("tidewritten:reading-progress-change", { detail: record }));
       const previous = JSON.parse(localStorage.getItem("readingHistory") || "[]");
       const history = Array.isArray(previous) ? previous.filter(item => item.url !== canonical) : [];
       history.unshift({ slug: canonical.split("/").filter(Boolean).pop() || "", url: canonical, title, time: Date.now() });
@@ -371,7 +372,7 @@ if (!page) {
       }
     } catch {}
   };
-  void languageReady.then(() => { restorePosition(); saveReadingProgress(); });
+  void languageReady.then(() => { restorePosition(); });
 
   const paintBookshelf = () => {
     const record = getRecord(canonical);
