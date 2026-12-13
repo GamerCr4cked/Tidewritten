@@ -13,7 +13,7 @@ const illustrations=presentation.illustrations.filter(x=>x.image.startsWith("/as
 <SiteLayout title={edition.title} description={presentation.tagline||presentation.synopsis} canonical={edition.canonicalUrl} htmlLang={edition.htmlLang}>
 <main class="reader-page" data-reader data-canonical-path={edition.canonicalUrl} data-edition-url={edition.url} data-language={language} data-book-title={edition.title} data-series={edition.series} data-volume={edition.volume}>
 <div class="reading-edge-fade reading-edge-fade-top" aria-hidden="true"></div><div class="reading-edge-fade reading-edge-fade-bottom" aria-hidden="true"></div><div class="reader-topline"><a href="/library/">← Back to Library</a><span id="readerEditionLabel">{edition.languageLabel} edition</span></div>
-<div class="reader-tools">
+<div class="reader-tools"><button class="reader-tools-toggle" id="readerToolsToggle" type="button" aria-expanded="false" aria-controls="readerToolsPanel">Reader controls <span aria-hidden="true">⌄</span></button><div class="reader-tools-panel" id="readerToolsPanel">
 <label>Language<select id="languageSelect">{siblings.map(e=><option value={e.language==="en"?"english":e.language} data-url={e.url} data-html-lang={e.htmlLang} selected={(e.language==="en"?"english":e.language)===language}>{e.languageLabel}</option>)}</select></label>
 <label>Theme<select data-reader-pref="theme"><option value="ocean">Ocean</option><option value="midnight">Midnight</option><option value="pearl">Pearl</option></select></label>
 <label>Accent<input type="color" data-reader-pref="accent" value="#8edbd4" aria-label="Accent colour"></label>

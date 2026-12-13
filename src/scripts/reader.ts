@@ -15,6 +15,13 @@ if (!page) {
   const progressKey = "tidewritten-reading-progress-v1";
   const statsKey = "tidewritten-reading-stats-v1";
   const buildVersion = document.querySelector<HTMLMetaElement>("meta[name=\"tidewritten-build\"]")?.content || "dev";
+  const toolsToggle = document.querySelector<HTMLButtonElement>("#readerToolsToggle");
+  const toolsPanel = document.querySelector<HTMLElement>("#readerToolsPanel");
+  toolsToggle?.addEventListener("click", () => {
+    const open = toolsToggle.getAttribute("aria-expanded") === "true";
+    toolsToggle.setAttribute("aria-expanded", String(!open));
+    page.querySelector(".reader-tools")?.classList.toggle("is-open", !open);
+  });
   const languageOptions = [...(languageSelect?.options || [])].map(option => ({
     language: option.value,
     url: option.dataset.url || "",
