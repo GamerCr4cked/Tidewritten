@@ -29,6 +29,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Audit story metadata, routes, and assets
+        run: npm run audit:content
       - name: Astro and TypeScript checks
         run: npm run check
       - name: Build static site
