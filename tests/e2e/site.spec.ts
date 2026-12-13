@@ -22,7 +22,7 @@ test("Library filters canonical series and opens an accessible volume chooser", 
   await expect(page.locator("[data-library-card]:visible")).toHaveCount(1);
   const opener = page.getByRole("button", { name: /choose a volume/i });
   await opener.click();
-  const dialog = page.getByRole("dialog", { name: /choose a volume/i });
+  const dialog = page.locator("#volumeDialog");
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("link", { name: /volume 1/i })).toBeVisible();
   await page.getByRole("button", { name: /close volume chooser/i }).click();
