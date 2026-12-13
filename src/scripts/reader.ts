@@ -16,7 +16,6 @@ if (!page) {
   const statsKey = "tidewritten-reading-stats-v1";
   const buildVersion = document.querySelector<HTMLMetaElement>("meta[name=\"tidewritten-build\"]")?.content || "dev";
   const toolsToggle = document.querySelector<HTMLButtonElement>("#readerToolsToggle");
-  const toolsPanel = document.querySelector<HTMLElement>("#readerToolsPanel");
   toolsToggle?.addEventListener("click", () => {
     const open = toolsToggle.getAttribute("aria-expanded") === "true";
     toolsToggle.setAttribute("aria-expanded", String(!open));

@@ -16,11 +16,11 @@ const illustrations=presentation.illustrations.filter(x=>x.image.startsWith("/as
 <div class="reader-tools"><button class="reader-tools-toggle" id="readerToolsToggle" type="button" aria-expanded="false" aria-controls="readerToolsPanel">Reader controls <span aria-hidden="true">⌄</span></button><div class="reader-tools-panel" id="readerToolsPanel">
 <label>Language<select id="languageSelect">{siblings.map(e=><option value={e.language==="en"?"english":e.language} data-url={e.url} data-html-lang={e.htmlLang} selected={(e.language==="en"?"english":e.language)===language}>{e.languageLabel}</option>)}</select></label>
 <label>Theme<select data-reader-pref="theme"><option value="ocean">Ocean</option><option value="midnight">Midnight</option><option value="pearl">Pearl</option></select></label>
-<label>Accent<input type="color" data-reader-pref="accent" value="#8edbd4" aria-label="Accent colour"></label>
+<label>Accent<input type="color" data-reader-pref="accent" value="#8edbd4" aria-label="Accent colour" /></label>
 <label>Line spacing<select data-reader-pref="line"><option value="1.7">Compact</option><option value="1.85">Comfortable</option><option value="1.95" selected>Default</option><option value="2.15">Relaxed</option></select></label>
 <label>Reading width<select data-reader-pref="width"><option value="640">Narrow</option><option value="720" selected>Default</option><option value="820">Wide</option><option value="920">Extra wide</option></select></label>
 <span class="tool-spacer"></span><button data-size-change="1" type="button" aria-label="Increase text size">A+</button><button data-size-change="-1" type="button" aria-label="Decrease text size">A−</button><button data-reader-reset type="button">Reset</button>
-</div>
+</div></div>
 <div class="reader-progress"><span>Reading progress</span><div class="progress-track"><div class="progress-fill" data-reading-fill></div></div><strong data-reading-percent>0%</strong></div>
 <header class="reader-hero"><p class="eyebrow" id="readerSeries">{edition.series}</p><p class="reader-volume-number">Volume {edition.volume}</p><h1>{edition.bookTitle}</h1><p class="tagline" id="readerTagline" hidden={!presentation.tagline}>{presentation.tagline}</p></header>
 <div class="reader-meta" id="volumeIntroduction" hidden={!presentation.cover&&!presentation.seriesDescription&&!presentation.synopsis}>
