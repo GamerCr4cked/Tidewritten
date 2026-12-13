@@ -37,4 +37,21 @@ jobs:
           PUBLIC_BUILD_VERSION: ${{ github.sha }}
         run: npm run build
       - name: Verify generated routes\n        run: node scripts/verify-build.mjs\n      - name: Install Chromium for browser tests\n        run: npx playwright install --with-deps chromium\n      - name: Run browser acceptance tests\n        run: npm run test:e2e\n      - name: Deploy separate preview Worker
-        run: npx cf deploy ./dist --message "Tidewritten Astro migration preview"
+        run: npx cf deploy ./dist
+      - name: Wait for preview Worker
+        env:
+          BASE_URL: https://tidewritten-migration-preview.gamercr4cked.workers.dev
+        run: |
+          for attempt in $(seq 1 24); do
+            if curl --fail --silent "$BASE_URL/" >/dev/null; then
+              echo "Cloudflare preview is responding."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Cloudflare preview did not become available."
+          exit 1
+      - name: Run browser tests against Cloudflare
+        env:
+          BASE_URL: https://tidewritten-migration-preview.gamercr4cked.workers.dev
+        run: npm run test:e2e
