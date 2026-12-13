@@ -177,6 +177,7 @@ if (!page) {
     if (saved && languageOptions.some(item => item.language === saved)) preferredLanguage = saved;
   } catch {}
   if (languageSelect) languageSelect.value = activeLanguage;
+  renderIllustrations(readIllustrations(document));
   const languageReady = setReaderLanguage(preferredLanguage, false);
   languageSelect?.addEventListener("change", () => { void setReaderLanguage(languageSelect.value, true); });
 
