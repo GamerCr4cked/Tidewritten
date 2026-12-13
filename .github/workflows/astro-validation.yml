@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Audit story metadata, routes, and assets
         run: npm run audit:content
       - name: Commit generated npm lockfile on migration branch
@@ -56,6 +56,10 @@ jobs:
           test -f dist/library/index.html
           test -f dist/about/index.html
           test -f dist/404.html
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Run browser acceptance tests
+        run: npm run test:e2e
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
