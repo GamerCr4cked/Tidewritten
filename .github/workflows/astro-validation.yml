@@ -1,0 +1,48 @@
+name: Tidewritten Astro validation
+
+on:
+  push:
+    branches:
+      - migration/astro-cloudflare
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tidewritten-astro-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Type-check and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Astro and TypeScript checks
+        run: npm run check
+      - name: Build static site
+        run: npm run build
+      - name: Verify generated output
+        run: |
+          test -f dist/index.html
+          test -f dist/home/index.html
+          test -f dist/library/index.html
+          test -f dist/about/index.html
+          test -f dist/404.html
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tidewritten-astro-dist
+          path: dist/
+          if-no-files-found: error
