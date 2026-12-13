@@ -6,8 +6,7 @@ const {edition}=Astro.props;
 const siblings=getEditionsForBook(edition.canonicalUrl);
 const presentation=getPresentation(edition);
 const volumes=getEnglishBooks().filter(b=>b.series===edition.series).sort((a,b)=>a.volume-b.volume);
-const index=volumes.findIndex(b=>b.url===edition.canonicalUrl);
-const previous=volumes[index-1],next=volumes[index+1];
+const previous=volumes.find(b=>b.volume===edition.volume-1),next=volumes.find(b=>b.volume===edition.volume+1);
 const language=edition.language==="en"?"english":edition.language;
 const illustrations=presentation.illustrations.filter(x=>x.image.startsWith("/assets/images/illustrations/")&&!x.image.includes("..")&&!x.image.startsWith("//"));
 ---
