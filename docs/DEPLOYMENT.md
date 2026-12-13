@@ -1,34 +1,50 @@
-# Cloudflare deployment plan
+# Cloudflare deployment
 
-## Target platform
+## Target
 
-Tidewritten 2.0 is a static Astro site intended for Cloudflare Workers Static Assets. GitHub remains the source repository. The migration branch must be validated before the custom hostname is attached.
+The migrated site uses Cloudflare Workers Static Assets. The current GitHub Pages site remains the production rollback until the new Worker and custom hostname pass acceptance checks.
+
+## Preview Worker
+
+The preview workflow deploys a separate Worker named tidewritten-migration-preview. It does not change the existing website or attach the canonical hostname.
+
+Before running the workflow, add these repository Actions secrets:
+
+- CLOUDFLARE_API_TOKEN — an account-scoped Cloudflare API token with Workers Scripts Write permission.
+- CLOUDFLARE_ACCOUNT_ID — the Cloudflare account identifier.
+
+Never paste the token into chat or commit it to the repository. Create the token in Cloudflare, then add it under GitHub repository Settings → Secrets and variables → Actions.
+
+To deploy the preview:
+1. Open the repository's Actions tab.
+2. Select Tidewritten Cloudflare preview.
+3. Run it against the migration/astro-cloudflare branch.
+4. Enable the confirmation checkbox and start the workflow.
+5. Open the workers.dev URL printed by the deployment step and run the browser acceptance checklist.
 
 ## Build contract
 
-- Node.js 22
-- Install: npm install
+- Node.js 22+
+- Install: npm ci
+- Content audit: npm run audit:content
 - Type-check: npm run check
 - Build: npm run build
-- Output directory: dist/
+- Static output: dist/
+- Cloudflare CLI: pinned in package.json; deploy command: cf deploy ./dist
 
-## Deployment gates
+## Production cutover gates
 
-- [ ] GitHub validation workflow passes from a clean install.
-- [ ] All existing story routes are present in the static output.
-- [ ] All 56 editions and all cover assets are present.
-- [ ] Reader switching works in-place and keeps the canonical English URL.
-- [ ] Legacy local-storage data is read without destructive migration.
-- [ ] Bookshelf, reading progress, preferences, and statistics pass browser tests.
-- [ ] Mobile and desktop layouts pass rendered-browser checks.
-- [ ] Cloudflare Worker preview is reachable and verified.
-- [ ] Custom hostname is attached only after DNS ownership and TLS are confirmed.
-- [ ] Previous GitHub Pages production remains available until cutover is approved.
-
-## Security
-
-The site is static and does not require application secrets. Any Cloudflare deployment token must be stored in the deployment provider's secret store, never in source control.
+- [ ] All 56 editions and all covers are present.
+- [ ] All original story permalinks resolve.
+- [ ] English, Hinglish, and Banglish switching works in place and leaves the canonical URL unchanged.
+- [ ] Per-volume language memory survives refresh and navigation.
+- [ ] Legacy bookshelf, reading progress, and reader preferences are retained.
+- [ ] Statistics, completion thresholds, and reset behavior pass browser tests.
+- [ ] Home, Library, volume chooser, Bookshelf, About, and redirects pass keyboard/mobile checks.
+- [ ] Cloudflare preview Worker is reachable and verified.
+- [ ] Canonical hostname DNS and TLS are verified before attachment.
+- [ ] Existing GitHub Pages production remains available until the cutover is approved.
 
 ## Rollback
 
-Keep the old GitHub Pages source and deployment intact until the new Cloudflare deployment has been verified. If the new host fails acceptance, leave the existing production domain unchanged and fix the migration branch.
+Keep the original Jekyll branch and GitHub Pages deployment intact until the Cloudflare site is verified. If the Worker fails acceptance, leave the current canonical hostname on the old deployment and fix the migration branch.

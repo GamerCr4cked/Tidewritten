@@ -1,1 +1,26 @@
-{"extends":"astro/tsconfigs/strictest","compilerOptions":{"baseUrl":".","paths":{"@/*":["src/*"]},"allowJs":false,"checkJs":false},"include":[".astro/types.d.ts","src/**/*"],"exclude":["node_modules","dist","assets","bin","stories","translation"]}
+{
+  "extends": "astro/tsconfigs/strictest",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "src/*"
+      ]
+    },
+    "allowJs": false,
+    "checkJs": false
+  },
+  "include": [
+    ".astro/types.d.ts",
+    "src/**/*",
+    "cloudflare.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "assets",
+    "bin",
+    "stories",
+    "translation"
+  ]
+}
