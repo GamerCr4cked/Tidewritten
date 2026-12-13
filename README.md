@@ -2,6 +2,8 @@
 
 Tidewritten is being migrated from Jekyll to Astro + TypeScript. The target hosting platform is Cloudflare Workers Static Assets; GitHub remains the source-control and review platform.
 
+**Migration status:** implementation is in progress on the `migration/astro-cloudflare` branch. Production cutover is blocked until the route, content, browser-storage, accessibility, and Cloudflare preview checks pass.
+
 ## Technology
 
 - Astro static-site generation
@@ -18,6 +20,7 @@ Requires Node.js 22 or newer.
 npm install
 npm run dev
 npm run check
+npm run audit:content
 npm run build
 npm run preview
 ```
