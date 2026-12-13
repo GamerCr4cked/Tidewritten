@@ -1,3 +1,4 @@
+export {};
 type Volume={number:number;title:string;url:string;cover:string;coverAlt:string;synopsis:string;languages:string[]};type Series={name:string;description:string;status:string;books:Volume[]};
 const cards=[...document.querySelectorAll<HTMLElement>("[data-library-card]")],search=document.querySelector<HTMLInputElement>("#librarySearch"),genre=document.querySelector<HTMLSelectElement>("#libraryGenre"),language=document.querySelector<HTMLSelectElement>("#libraryLanguage"),status=document.querySelector<HTMLSelectElement>("#libraryStatus"),sort=document.querySelector<HTMLSelectElement>("#librarySort"),result=document.querySelector<HTMLElement>("#libraryResultCount"),grid=document.querySelector<HTMLElement>("#seriesGrid");
 const manifest=document.querySelector<HTMLScriptElement>("#libraryCatalogue");let catalogue:Series[]=[];try{catalogue=JSON.parse(manifest?.textContent||"[]")}catch{}

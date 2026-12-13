@@ -191,7 +191,7 @@ if (!page) {
   try {
     const stored = JSON.parse(localStorage.getItem(preferenceKey) || "null");
     if (stored && typeof stored === "object") {
-      for (const key of Object.keys(allowed)) if (allowed[key].includes(String(stored[key]))) preferences[key] = String(stored[key]);
+      for (const key of Object.keys(allowed)) if (allowed[key]?.includes(String(stored[key]))) preferences[key] = String(stored[key]);
       if (stored.accent === "default" || /^#[0-9a-f]{6}$/i.test(stored.accent)) preferences.accent = stored.accent;
     }
     size = Number(localStorage.getItem(sizeKey)) || 19;
@@ -205,15 +205,15 @@ if (!page) {
   const applyPreferences = () => {
     root.dataset.readerTheme = preferences.theme;
     root.style.setProperty("--reader-size", Math.max(16, Math.min(25, size)) + "px");
-    root.style.setProperty("--reader-line-height", preferences.line);
-    root.style.setProperty("--reader-measure", preferences.width + "px");
+    root.style.setProperty("--reader-line-height", preferences.line || "1.95");
+    root.style.setProperty("--reader-measure", (preferences.width || "720") + "px");
     const accent = preferences.accent === "default"
-      ? accents[preferences.theme][root.dataset.theme === "light" ? "light" : "dark"]
+      ? (accents[preferences.theme] || accents.ocean)[root.dataset.theme === "light" ? "light" : "dark"]
       : preferences.accent;
     root.style.setProperty("--reader-accent", accent);
     document.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-reader-pref]").forEach(control => {
       const key = control.dataset.readerPref || "";
-      if (key in preferences) control.value = preferences[key];
+      if (key in preferences) control.value = preferences[key] || "";
     });
   };
   const savePreferences = () => {
@@ -292,7 +292,7 @@ if (!page) {
       const next = all[index + 1];
       if (next && next.getBoundingClientRect().top <= Math.min(170, innerHeight * 0.22)) completeChapter(heading, next);
     });
-    if (all.length && story && story.getBoundingClientRect().bottom <= innerHeight + 24) completeChapter(all[all.length - 1], null);
+    const last = all.at(-1);\n    if (last && story && story.getBoundingClientRect().bottom <= innerHeight + 24) completeChapter(last, null);
   }
 
   let lastActivityAt = Date.now();
