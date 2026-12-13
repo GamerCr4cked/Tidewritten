@@ -34,6 +34,8 @@ jobs:
       - name: Astro and TypeScript checks
         run: npm run check
       - name: Build static site
+        env:
+          PUBLIC_BUILD_VERSION: ${{ github.sha }}
         run: npm run build
       - name: Verify every generated story route and canonical tag
         run: node scripts/verify-build.mjs

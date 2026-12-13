@@ -14,6 +14,7 @@ if (!page) {
   const sizeKey = "tidewritten-reader-size";
   const progressKey = "tidewritten-reading-progress-v1";
   const statsKey = "tidewritten-reading-stats-v1";
+  const buildVersion = document.querySelector<HTMLMetaElement>("meta[name=\"tidewritten-build\"]")?.content || "dev";
   const languageOptions = [...(languageSelect?.options || [])].map(option => ({
     language: option.value,
     url: option.dataset.url || "",
@@ -123,7 +124,9 @@ if (!page) {
     }
 
     try {
-      const response = await fetch(option.url, { credentials: "same-origin", cache: "no-store" });
+      const fetchUrl = new URL(option.url, location.href);
+      fetchUrl.searchParams.set("twv", buildVersion);
+      const response = await fetch(fetchUrl.toString(), { credentials: "same-origin", cache: "no-store" });
       if (!response.ok) throw new Error("Edition request failed: " + response.status);
       const translated = new DOMParser().parseFromString(await response.text(), "text/html");
       const translatedStory = translated.querySelector("#story-content");
