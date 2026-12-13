@@ -3,6 +3,12 @@ import process from "node:process";
 
 const baseURL = process.env.BASE_URL || "http://127.0.0.1:4321";
 const remote = Boolean(process.env.BASE_URL);
+const localWebServer = {
+  command: "npm run preview -- --host 127.0.0.1",
+  url: baseURL,
+  reuseExistingServer: false,
+  timeout: 30000
+};
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -16,10 +22,5 @@ export default defineConfig({
     trace: "retain-on-failure",
     screenshot: "only-on-failure"
   },
-  webServer: remote ? undefined : {
-    command: "npm run preview -- --host 127.0.0.1",
-    url: baseURL,
-    reuseExistingServer: false,
-    timeout: 30000
-  }
+  ...(remote ? {} : { webServer: localWebServer })
 });
