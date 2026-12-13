@@ -1,4 +1,5 @@
-export {};\ntype Book={url:string;title:string;series:string;volume:number;cover:string;tagline:string;synopsis:string};
+export {};
+type Book={url:string;title:string;series:string;volume:number;cover:string;tagline:string;synopsis:string};
 const data=document.querySelector<HTMLScriptElement>("#homeCatalogue");let books:Book[]=[];try{books=JSON.parse(data?.textContent||"[]")}catch{}
 const link=document.querySelector<HTMLAnchorElement>("#featuredStory"),art=document.querySelector<HTMLElement>("#featuredArt"),kicker=document.querySelector<HTMLElement>("#featuredKicker"),title=document.querySelector<HTMLElement>("#featuredTitle"),summary=document.querySelector<HTMLElement>("#featuredSummary");let index=0,paused=false;
 const show=(next:number)=>{if(!books.length||!link||!title||!kicker||!summary)return;index=(next+books.length)%books.length;const book=books[index];if(!book)return;link.href=book.url;title.textContent=book.title;kicker.textContent=book.series+" · VOLUME "+book.volume;summary.textContent=book.tagline||book.synopsis||"Open this volume in the reader.";if(art){art.replaceChildren();if(book.cover){const img=document.createElement("img");img.src=book.cover;img.alt="";img.loading="eager";art.append(img)}}};

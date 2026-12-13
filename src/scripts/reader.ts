@@ -208,7 +208,7 @@ if (!page) {
     root.style.setProperty("--reader-line-height", preferences.line || "1.95");
     root.style.setProperty("--reader-measure", (preferences.width || "720") + "px");
     const accent = preferences.accent === "default"
-      ? (accents[preferences.theme] || accents.ocean)[root.dataset.theme === "light" ? "light" : "dark"]
+      ? (accents[preferences.theme || "ocean"] || accents.ocean)[root.dataset.theme === "light" ? "light" : "dark"]
       : preferences.accent;
     root.style.setProperty("--reader-accent", accent);
     document.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-reader-pref]").forEach(control => {
