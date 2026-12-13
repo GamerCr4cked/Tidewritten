@@ -36,5 +36,5 @@ jobs:
         env:
           PUBLIC_BUILD_VERSION: ${{ github.sha }}
         run: npm run build
-      - name: Deploy separate preview Worker
+      - name: Verify generated routes\n        run: node scripts/verify-build.mjs\n      - name: Install Chromium for browser tests\n        run: npx playwright install --with-deps chromium\n      - name: Run browser acceptance tests\n        run: npm run test:e2e\n      - name: Deploy separate preview Worker
         run: npx cf deploy ./dist --message "Tidewritten Astro migration preview"
