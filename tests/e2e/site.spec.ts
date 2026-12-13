@@ -69,6 +69,8 @@ test("Legacy bookshelf records, status, and favorite state remain compatible", a
   expect(storedShelf.books[canonical].status).toBe("currently-reading");
   await expect(page.locator("#readerFavorite")).toHaveAttribute("aria-pressed", "false");
   await page.goto("/bookshelf/");
+  const shelfModuleRecords = await page.evaluate(() => (window as any).TidewrittenBookshelf?.list?.());
+  console.log("Shelf module records after navigation:", JSON.stringify(shelfModuleRecords));
   await expect(page.locator("#shelfTotal")).toHaveText("1");
   await expect(page.locator("#shelfReading")).toHaveText("1");
   await expect(page.locator("#shelfFavorites")).toHaveText("0");
