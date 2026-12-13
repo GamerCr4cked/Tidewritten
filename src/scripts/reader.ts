@@ -292,7 +292,8 @@ if (!page) {
       const next = all[index + 1];
       if (next && next.getBoundingClientRect().top <= Math.min(170, innerHeight * 0.22)) completeChapter(heading, next);
     });
-    const last = all.at(-1);\n    if (last && story && story.getBoundingClientRect().bottom <= innerHeight + 24) completeChapter(last, null);
+    const last = all.at(-1);
+    if (last && story && story.getBoundingClientRect().bottom <= innerHeight + 24) completeChapter(last, null);
   }
 
   let lastActivityAt = Date.now();
