@@ -1,1 +1,393 @@
-import{getRecord,setStatus,toggleFavorite}from"./bookshelf";const page=document.querySelector<HTMLElement>("[data-reader]");if(page){const canonical=page.dataset.canonicalPath||location.pathname,title=page.dataset.bookTitle||document.title,root=document.documentElement,story=document.querySelector<HTMLElement>("#story-content"),prefKey="tidewritten-reader-preferences-v1",sizeKey="tidewritten-reader-size",progressKey="tidewritten-reading-progress-v1",statsKey="tidewritten-reading-stats-v1",defaults={theme:"ocean",accent:"default",line:"1.95",width:"720",font:"literata"},allowed:any={theme:["ocean","midnight","pearl"],line:["1.7","1.85","1.95","2.15"],width:["640","720","820","920"],font:["literata","georgia","sans"]};let prefs:any={...defaults},size=19;try{const s=JSON.parse(localStorage.getItem(prefKey)||"null");if(s){Object.keys(allowed).forEach(k=>{if(allowed[k].includes(String(s[k])))prefs[k]=String(s[k])});if(s.accent==="default"||/^#[0-9a-f]{6}$/i.test(s.accent))prefs.accent=s.accent}size=Number(localStorage.getItem(sizeKey))||19}catch{}const accents:any={ocean:{dark:"#8edbd4",light:"#087f91"},midnight:{dark:"#a8b9ff",light:"#536fc4"},pearl:{dark:"#e6bd79",light:"#9b6d2e"}};const apply=()=>{root.dataset.readerTheme=prefs.theme;root.style.setProperty("--reader-size",Math.max(16,Math.min(25,size))+"px");root.style.setProperty("--reader-line-height",prefs.line);root.style.setProperty("--reader-measure",prefs.width+"px");root.style.setProperty("--reader-font",prefs.font==="sans"?"'DM Sans',sans-serif":prefs.font==="georgia"?"Georgia,serif":"'Literata',Georgia,serif");root.style.setProperty("--reader-accent",prefs.accent==="default"?accents[prefs.theme][root.dataset.theme==="light"?"light":"dark"]:prefs.accent);document.querySelectorAll<HTMLInputElement|HTMLSelectElement>("[data-reader-pref]").forEach(e=>{const k=e.dataset.readerPref||"";if(k in prefs)e.value=prefs[k]})};const savePrefs=()=>{try{localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}};apply();document.querySelectorAll<HTMLInputElement|HTMLSelectElement>("[data-reader-pref]").forEach(e=>e.addEventListener("input",()=>{const k=e.dataset.readerPref||"",v=e.value;if(k==="accent"){if(!/^#[0-9a-f]{6}$/i.test(v))return;prefs.accent=v}else if(allowed[k]?.includes(v))prefs[k]=v;apply();savePrefs()}));document.querySelectorAll<HTMLButtonElement>("[data-size-change]").forEach(b=>b.addEventListener("click",()=>{size=Math.max(16,Math.min(25,size+Number(b.dataset.sizeChange)));apply();try{localStorage.setItem(sizeKey,String(size))}catch{}}));document.querySelectorAll("[data-reader-reset]").forEach(b=>b.addEventListener("click",()=>{prefs={...defaults};size=19;apply();savePrefs();try{localStorage.setItem(sizeKey,"19")}catch{}}));const stats=(()=>{try{const s=JSON.parse(localStorage.getItem(statsKey)||"null");if(s?.version===2)return s;if(s?.version===1)return{version:2,totalReadingMs:Number(s.totalReadingMs)||0,chapters:{},volumes:{},activity:s.activity||{},chapterReadingMs:{}}}catch{}return{version:2,totalReadingMs:0,chapters:{},volumes:{},activity:{},chapterReadingMs:{}}})();const saveStats=()=>{try{localStorage.setItem(statsKey,JSON.stringify(stats))}catch{}};const heads=()=>story?[...story.querySelectorAll<HTMLElement>("h2[id^='chapter-']")]:[];const active=()=>heads().filter(h=>h.getBoundingClientRect().top<=170).at(-1)||heads()[0];const chapterText=(h:HTMLElement)=>{const all=heads(),i=all.indexOf(h),r=document.createRange();r.setStartAfter(h);if(all[i+1])r.setEndBefore(all[i+1]);else if(story)r.setEnd(story,story.childNodes.length);return r.toString()};const complete=(h:HTMLElement)=>{const all=heads(),done=stats.chapters[canonical]||(stats.chapters[canonical]={});if(done[h.id])return;const ms=Number(stats.chapterReadingMs[canonical]?.[h.id])||0,threshold=Math.max(15000,Math.min(90000,chapterText(h).trim().split(/\s+/).length/220*60000*.25));if(ms<threshold)return;done[h.id]={title:h.textContent?.trim(),completedAt:Date.now()};if(all.length&&all.every(x=>done[x.id]))stats.volumes[canonical]={title,series:page.dataset.series,volume:Number(page.dataset.volume),completedAt:Date.now(),chapterCount:all.length};saveStats()};const updateCompleted=()=>{const all=heads();all.forEach((h,i)=>{const next=all[i+1];if(next&&next.getBoundingClientRect().top<=Math.min(170,innerHeight*.22))complete(h)});if(all.length&&story&&story.getBoundingClientRect().bottom<=innerHeight+24)complete(all[all.length-1])};let activityAt=Date.now(),checkpointAt=Date.now();["pointerdown","keydown","touchstart","wheel","scroll"].forEach(t=>addEventListener(t,()=>activityAt=Date.now(),{passive:true}));const checkpoint=()=>{const now=Date.now(),elapsed=Math.max(0,Math.min(15000,now-checkpointAt));if(!document.hidden&&document.hasFocus()&&now-activityAt<=60000&&elapsed>0){const d=new Date(now),day=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");stats.totalReadingMs=(Number(stats.totalReadingMs)||0)+elapsed;stats.activity[day]=(Number(stats.activity[day])||0)+elapsed;const h=active();if(h){const by=stats.chapterReadingMs[canonical]||(stats.chapterReadingMs[canonical]={});by[h.id]=(Number(by[h.id])||0)+elapsed}saveStats();updateCompleted()}checkpointAt=now};const saveProgress=()=>{const h=active(),r={url:location.pathname,title,scrollY:Math.max(0,scrollY),chapterId:h?.id||"",chapterTitle:h?.textContent?.replace(/\s+/g," ").trim()||"Reading",updatedAt:Date.now()};try{localStorage.setItem(progressKey,JSON.stringify(r));const old=JSON.parse(localStorage.getItem("readingHistory")||"[]"),list=Array.isArray(old)?old.filter(x=>x.url!==location.pathname):[];list.unshift({slug:location.pathname.split("/").filter(Boolean).pop(),url:location.pathname,title,time:Date.now()});localStorage.setItem("readingHistory",JSON.stringify(list.slice(0,5)))}catch{}};let timer:number;addEventListener("scroll",()=>{clearTimeout(timer);timer=window.setTimeout(()=>{saveProgress();updateCompleted()},350)},{passive:true});addEventListener("pagehide",()=>{checkpoint();saveProgress();updateCompleted()});document.addEventListener("visibilitychange",()=>{checkpoint();checkpointAt=Date.now()});window.setInterval(checkpoint,15000);saveProgress();if(new URLSearchParams(location.search).get("resume")==="1"){try{const s=JSON.parse(localStorage.getItem(progressKey)||"null");if(s?.url===location.pathname)addEventListener("load",()=>requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo({top:Number(s.scrollY)||0,behavior:"auto"}))),{once:true})}catch{}}const paint=()=>{const r=getRecord(canonical),s=document.querySelector<HTMLSelectElement>("#readerStatus"),f=document.querySelector<HTMLButtonElement>("#readerFavorite");if(s)s.value=r.status||"";if(f){f.textContent=r.favorite?"★ Favorited":"☆ Favorite";f.setAttribute("aria-pressed",String(r.favorite))}};document.querySelector<HTMLSelectElement>("#readerStatus")?.addEventListener("change",e=>{setStatus(canonical,(e.currentTarget as HTMLSelectElement).value);paint()});document.querySelector("#readerFavorite")?.addEventListener("click",()=>{toggleFavorite(canonical);paint()});paint();const percent=()=>{const max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.min(100,Math.max(0,Math.round(scrollY/max*100))):100;document.querySelectorAll<HTMLElement>("[data-reading-percent]").forEach(e=>e.textContent=p+"%");document.querySelectorAll<HTMLElement>("[data-reading-fill]").forEach(e=>e.style.width=p+"%")};addEventListener("scroll",percent,{passive:true});addEventListener("resize",percent);percent()}
+import { getRecord, setStatus, toggleFavorite, canWrite } from "./bookshelf";
+
+const page = document.querySelector<HTMLElement>("[data-reader]");
+if (!page) {
+  // Reader modules are only loaded on book routes.
+} else {
+  const canonical = page.dataset.canonicalPath || location.pathname;
+  const title = page.dataset.bookTitle || document.title;
+  const root = document.documentElement;
+  const story = document.querySelector<HTMLElement>("#story-content");
+  const languageSelect = document.querySelector<HTMLSelectElement>("#languageSelect");
+  const languageKey = "tidewritten-language:" + canonical;
+  const preferenceKey = "tidewritten-reader-preferences-v1";
+  const sizeKey = "tidewritten-reader-size";
+  const progressKey = "tidewritten-reading-progress-v1";
+  const statsKey = "tidewritten-reading-stats-v1";
+  const languageOptions = [...(languageSelect?.options || [])].map(option => ({
+    language: option.value,
+    url: option.dataset.url || "",
+    htmlLang: option.dataset.htmlLang || "en",
+    label: option.textContent || option.value
+  }));
+  let activeLanguage = page.dataset.language || "english";
+
+  const headings = () => story ? [...story.querySelectorAll<HTMLElement>("h2[id^='chapter-']")] : [];
+  const chapterAtPosition = () => {
+    const list = headings();
+    let active = list[0] || null;
+    for (const heading of list) {
+      if (heading.getBoundingClientRect().top <= 170) active = heading;
+      else break;
+    }
+    return active;
+  };
+  const preservePosition = () => {
+    const heading = chapterAtPosition();
+    return { scrollY, chapterId: heading?.id || "", headingOffset: heading?.getBoundingClientRect().top ?? 0 };
+  };
+
+  const updateText = (doc: Document, selector: string, targetSelector: string) => {
+    const source = doc.querySelector(selector);
+    const target = document.querySelector<HTMLElement>(targetSelector);
+    if (!target) return;
+    const value = source?.textContent?.trim() || "";
+    target.textContent = value;
+    const section = target.closest<HTMLElement>("[data-presentation-section]");
+    if (section) section.hidden = !value;
+    if (target.id === "readerTagline") target.hidden = !value;
+  };
+
+  const readIllustrations = (doc: Document) => {
+    try {
+      const data = doc.querySelector<HTMLScriptElement>("#readerIllustrationData");
+      const parsed = JSON.parse(data?.textContent || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const renderIllustrations = (items: any[]) => {
+    const gallery = document.querySelector<HTMLElement>("#supplementaryIllustrations");
+    const galleryGrid = document.querySelector<HTMLElement>("#illustrationGalleryGrid");
+    if (!gallery || !galleryGrid || !story) return;
+    story.querySelectorAll("[data-tw-illustration]").forEach(node => node.remove());
+    document.querySelectorAll("[data-tw-before-story]").forEach(node => node.remove());
+    galleryGrid.replaceChildren();
+    gallery.hidden = true;
+
+    for (const item of items) {
+      if (!item || typeof item.image !== "string" ||
+          !item.image.startsWith("/assets/images/illustrations/") ||
+          item.image.includes("..") || item.image.startsWith("//") ||
+          typeof item.alt !== "string") continue;
+
+      const figure = document.createElement("figure");
+      figure.dataset.twIllustration = "true";
+      const image = document.createElement("img");
+      image.src = item.image;
+      image.alt = item.alt;
+      image.loading = item.placement === "before-story" ? "eager" : "lazy";
+      image.decoding = "async";
+      figure.append(image);
+
+      if (typeof item.caption === "string" && item.caption.trim()) {
+        const caption = document.createElement("figcaption");
+        caption.textContent = item.caption;
+        figure.append(caption);
+      }
+      image.addEventListener("error", () => figure.remove());
+
+      if (item.placement === "before-story") {
+        figure.dataset.twBeforeStory = "true";
+        story.before(figure);
+        continue;
+      }
+      if (typeof item.placement === "string" && item.placement.startsWith("after-chapter:")) {
+        const chapterId = item.placement.slice("after-chapter:".length);
+        const list = headings();
+        const index = list.findIndex(heading => heading.id === chapterId);
+        if (index >= 0) {
+          const next = list[index + 1];
+          if (next) story.insertBefore(figure, next);
+          else story.append(figure);
+          continue;
+        }
+      }
+      galleryGrid.append(figure);
+      gallery.hidden = false;
+    }
+  };
+
+  const setReaderLanguage = async (language: string, persist = true) => {
+    const option = languageOptions.find(item => item.language === language);
+    if (!option || !option.url || !story) return;
+    const position = preservePosition();
+    if (persist) {
+      try { localStorage.setItem(languageKey, language); } catch {}
+    }
+    if (language === activeLanguage) {
+      if (languageSelect) languageSelect.value = language;
+      return;
+    }
+
+    try {
+      const response = await fetch(option.url, { credentials: "same-origin", cache: "no-store" });
+      if (!response.ok) throw new Error("Edition request failed: " + response.status);
+      const translated = new DOMParser().parseFromString(await response.text(), "text/html");
+      const translatedStory = translated.querySelector("#story-content");
+      if (!translatedStory) throw new Error("The selected edition has no story content.");
+
+      story.innerHTML = translatedStory.innerHTML;
+      updateText(translated, "#readerTagline", "#readerTagline");
+      updateText(translated, "#seriesDescription", "#seriesDescription");
+      updateText(translated, "#volumeSynopsis", "#volumeSynopsis");
+      updateText(translated, "#authorNote", "#authorNote");
+      updateText(translated, "#closingNote", "#closingNote");
+
+      const sourceNote = translated.querySelector("#readerVolumeNote");
+      const targetNote = document.querySelector<HTMLElement>("#readerVolumeNote");
+      if (sourceNote && targetNote) targetNote.textContent = sourceNote.textContent || "";
+
+      const sourceCover = translated.querySelector<HTMLImageElement>("#volumeCover img");
+      const targetCover = document.querySelector<HTMLImageElement>("#volumeCover img");
+      if (sourceCover && targetCover) targetCover.alt = sourceCover.alt;
+
+      const label = document.querySelector<HTMLElement>("#readerEditionLabel");
+      if (label) label.textContent = option.label + " edition";
+      root.lang = option.htmlLang;
+      page.dataset.language = language;
+      activeLanguage = language;
+      if (languageSelect) languageSelect.value = language;
+      renderIllustrations(readIllustrations(translated));
+
+      requestAnimationFrame(() => {
+        const restored = position.chapterId ? document.getElementById(position.chapterId) : null;
+        if (restored) scrollTo({ top: scrollY + restored.getBoundingClientRect().top - position.headingOffset, behavior: "auto" });
+        else scrollTo({ top: position.scrollY, behavior: "auto" });
+        updateProgress();
+        saveReadingProgress();
+        updateCompletedChapters();
+      });
+    } catch (error) {
+      console.error("Could not load the selected Tidewritten edition.", error);
+      location.assign(option.url);
+    }
+  };
+
+  // Direct translation URLs remain valid, but the visible URL is always the canonical English volume.
+  if (location.pathname !== canonical) {
+    history.replaceState(null, "", canonical + location.search + location.hash);
+  }
+  let preferredLanguage = activeLanguage;
+  try {
+    const saved = localStorage.getItem(languageKey);
+    if (!saved && activeLanguage !== "english") localStorage.setItem(languageKey, activeLanguage);
+    if (saved && languageOptions.some(item => item.language === saved)) preferredLanguage = saved;
+  } catch {}
+  if (languageSelect) languageSelect.value = activeLanguage;
+  const languageReady = setReaderLanguage(preferredLanguage, false);
+  languageSelect?.addEventListener("change", () => { void setReaderLanguage(languageSelect.value, true); });
+
+  const defaultPreferences = { theme: "ocean", accent: "default", line: "1.95", width: "720" };
+  const allowed: Record<string, string[]> = {
+    theme: ["ocean", "midnight", "pearl"],
+    line: ["1.7", "1.85", "1.95", "2.15"],
+    width: ["640", "720", "820", "920"]
+  };
+  let preferences: Record<string, string> = { ...defaultPreferences };
+  let size = 19;
+  try {
+    const stored = JSON.parse(localStorage.getItem(preferenceKey) || "null");
+    if (stored && typeof stored === "object") {
+      for (const key of Object.keys(allowed)) if (allowed[key].includes(String(stored[key]))) preferences[key] = String(stored[key]);
+      if (stored.accent === "default" || /^#[0-9a-f]{6}$/i.test(stored.accent)) preferences.accent = stored.accent;
+    }
+    size = Number(localStorage.getItem(sizeKey)) || 19;
+  } catch {}
+
+  const accents: any = {
+    ocean: { dark: "#8edbd4", light: "#087f91" },
+    midnight: { dark: "#a8b9ff", light: "#536fc4" },
+    pearl: { dark: "#e6bd79", light: "#9b6d2e" }
+  };
+  const applyPreferences = () => {
+    root.dataset.readerTheme = preferences.theme;
+    root.style.setProperty("--reader-size", Math.max(16, Math.min(25, size)) + "px");
+    root.style.setProperty("--reader-line-height", preferences.line);
+    root.style.setProperty("--reader-measure", preferences.width + "px");
+    const accent = preferences.accent === "default"
+      ? accents[preferences.theme][root.dataset.theme === "light" ? "light" : "dark"]
+      : preferences.accent;
+    root.style.setProperty("--reader-accent", accent);
+    document.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-reader-pref]").forEach(control => {
+      const key = control.dataset.readerPref || "";
+      if (key in preferences) control.value = preferences[key];
+    });
+  };
+  const savePreferences = () => {
+    try { localStorage.setItem(preferenceKey, JSON.stringify(preferences)); } catch {}
+  };
+  applyPreferences();
+  document.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-reader-pref]").forEach(control => {
+    control.addEventListener("input", () => {
+      const key = control.dataset.readerPref || "";
+      const value = control.value;
+      if (key === "accent") {
+        if (!/^#[0-9a-f]{6}$/i.test(value)) return;
+        preferences.accent = value;
+      } else if (allowed[key]?.includes(value)) preferences[key] = value;
+      applyPreferences();
+      savePreferences();
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-size-change]").forEach(button => {
+    button.addEventListener("click", () => {
+      size = Math.max(16, Math.min(25, size + Number(button.dataset.sizeChange)));
+      applyPreferences();
+      try { localStorage.setItem(sizeKey, String(size)); } catch {}
+    });
+  });
+  document.querySelectorAll("[data-reader-reset]").forEach(button => {
+    button.addEventListener("click", () => {
+      preferences = { ...defaultPreferences };
+      size = 19;
+      applyPreferences();
+      savePreferences();
+      try { localStorage.setItem(sizeKey, "19"); } catch {}
+    });
+  });
+  document.addEventListener("tidewritten:theme-change", applyPreferences);
+
+  const loadStats = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(statsKey) || "null");
+      if (saved?.version === 2) return saved;
+      if (saved?.version === 1) return {
+        version: 2, totalReadingMs: Number(saved.totalReadingMs) || 0,
+        chapters: {}, volumes: {}, activity: saved.activity || {}, chapterReadingMs: {}
+      };
+    } catch {}
+    return { version: 2, totalReadingMs: 0, chapters: {}, volumes: {}, activity: {}, chapterReadingMs: {} };
+  };
+  const stats = loadStats();
+  const saveStats = () => { try { localStorage.setItem(statsKey, JSON.stringify(stats)); } catch {} };
+  const chapterWordCount = (heading: HTMLElement, next: HTMLElement | null) => {
+    const range = document.createRange();
+    range.setStartAfter(heading);
+    if (next) range.setEndBefore(next);
+    else if (story) range.setEnd(story, story.childNodes.length);
+    return (range.toString().match(/\b[\w’'-]+\b/g) || []).length;
+  };
+  const completeChapter = (heading: HTMLElement, next: HTMLElement | null) => {
+    const completed = stats.chapters[canonical] || (stats.chapters[canonical] = {});
+    if (completed[heading.id]) return;
+    const time = Number((stats.chapterReadingMs[canonical] || {})[heading.id]) || 0;
+    const required = Math.max(15000, Math.min(90000, chapterWordCount(heading, next) / 220 * 60000 * 0.25));
+    if (time < required) return;
+    completed[heading.id] = { title: heading.textContent?.replace(/\s+/g, " ").trim(), completedAt: Date.now() };
+    const all = headings();
+    if (all.length && all.every(item => completed[item.id])) {
+      stats.volumes[canonical] = {
+        title, series: page.dataset.series, volume: Number(page.dataset.volume),
+        completedAt: Date.now(), chapterCount: all.length
+      };
+    }
+    saveStats();
+  };
+  function updateCompletedChapters() {
+    const all = headings();
+    all.forEach((heading, index) => {
+      const next = all[index + 1];
+      if (next && next.getBoundingClientRect().top <= Math.min(170, innerHeight * 0.22)) completeChapter(heading, next);
+    });
+    if (all.length && story && story.getBoundingClientRect().bottom <= innerHeight + 24) completeChapter(all[all.length - 1], null);
+  }
+
+  let lastActivityAt = Date.now();
+  let lastCheckpointAt = Date.now();
+  ["pointerdown", "keydown", "touchstart", "wheel", "scroll"].forEach(type =>
+    addEventListener(type, () => { lastActivityAt = Date.now(); }, { passive: true })
+  );
+  const checkpointReadingTime = () => {
+    const now = Date.now();
+    const elapsed = Math.max(0, Math.min(15000, now - lastCheckpointAt));
+    if (!document.hidden && document.hasFocus() && now - lastActivityAt <= 60000 && elapsed > 0) {
+      const date = new Date(now);
+      const day = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+      stats.totalReadingMs = (Number(stats.totalReadingMs) || 0) + elapsed;
+      stats.activity[day] = (Number(stats.activity[day]) || 0) + elapsed;
+      const heading = chapterAtPosition();
+      if (heading) {
+        const times = stats.chapterReadingMs[canonical] || (stats.chapterReadingMs[canonical] = {});
+        times[heading.id] = (Number(times[heading.id]) || 0) + elapsed;
+      }
+      saveStats();
+      updateCompletedChapters();
+    }
+    lastCheckpointAt = now;
+  };
+  window.setInterval(checkpointReadingTime, 15000);
+  document.addEventListener("visibilitychange", () => { checkpointReadingTime(); lastCheckpointAt = Date.now(); });
+
+  const saveReadingProgress = () => {
+    try {
+      const heading = chapterAtPosition();
+      const record = {
+        url: canonical, title, scrollY: Math.max(0, scrollY),
+        chapterId: heading?.id || "",
+        chapterTitle: heading?.textContent?.replace(/\s+/g, " ").trim() || "Reading",
+        updatedAt: Date.now()
+      };
+      localStorage.setItem(progressKey, JSON.stringify(record));
+      const previous = JSON.parse(localStorage.getItem("readingHistory") || "[]");
+      const history = Array.isArray(previous) ? previous.filter(item => item.url !== canonical) : [];
+      history.unshift({ slug: canonical.split("/").filter(Boolean).pop() || "", url: canonical, title, time: Date.now() });
+      localStorage.setItem("readingHistory", JSON.stringify(history.slice(0, 5)));
+    } catch {}
+  };
+  let saveTimer: number;
+  addEventListener("scroll", () => {
+    clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(() => { saveReadingProgress(); updateCompletedChapters(); }, 350);
+  }, { passive: true });
+  addEventListener("resize", () => {
+    clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(saveReadingProgress, 350);
+  }, { passive: true });
+  addEventListener("pagehide", () => { checkpointReadingTime(); saveReadingProgress(); updateCompletedChapters(); });
+
+  const restorePosition = () => {
+    if (new URLSearchParams(location.search).get("resume") !== "1") return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(progressKey) || "null");
+      if (saved?.url === canonical) {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          scrollTo({ top: Math.max(0, Number(saved.scrollY) || 0), behavior: "auto" });
+          window.setTimeout(saveReadingProgress, 500);
+        }));
+      }
+    } catch {}
+  };
+  void languageReady.then(() => { restorePosition(); saveReadingProgress(); });
+
+  const paintBookshelf = () => {
+    const record = getRecord(canonical);
+    const status = document.querySelector<HTMLSelectElement>("#readerStatus");
+    const favorite = document.querySelector<HTMLButtonElement>("#readerFavorite");
+    const warning = document.querySelector<HTMLElement>("#readerBookshelfUnavailable");
+    if (status) status.value = record.status || "";
+    if (favorite) {
+      favorite.textContent = record.favorite ? "★ Favorited" : "☆ Add to favorites";
+      favorite.setAttribute("aria-pressed", String(record.favorite));
+    }
+    if (warning) warning.hidden = canWrite();
+  };
+  document.querySelector<HTMLSelectElement>("#readerStatus")?.addEventListener("change", event => {
+    setStatus(canonical, (event.currentTarget as HTMLSelectElement).value);
+    paintBookshelf();
+  });
+  document.querySelector("#readerFavorite")?.addEventListener("click", () => { toggleFavorite(canonical); paintBookshelf(); });
+  paintBookshelf();
+
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const percent = max > 0 ? Math.min(100, Math.max(0, Math.round(scrollY / max * 100))) : 100;
+    document.querySelectorAll<HTMLElement>("[data-reading-percent]").forEach(node => node.textContent = percent + "%");
+    document.querySelectorAll<HTMLElement>("[data-reading-fill]").forEach(node => node.style.width = percent + "%");
+  }
+  addEventListener("scroll", updateProgress, { passive: true });
+  addEventListener("resize", updateProgress);
+  updateProgress();
+}
