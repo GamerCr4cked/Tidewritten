@@ -1,4 +1,8 @@
 ---
-import SiteLayout from "../../layouts/SiteLayout.astro";import matter from "gray-matter";import raw from "../../content/pages/your-name-epilogue.html?raw";const body=matter(raw).content;
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import matter from "gray-matter";
+import raw from "../../content/pages/your-name-epilogue.html?raw";
+import { normalizeJekyllLinks } from "../../lib/catalog";
+const body=normalizeJekyllLinks(matter(raw).content);
 ---
 <SiteLayout title="Your Name — A Little More Time" description="An unofficial fan-made epilogue."><section class="page-wrap" set:html={body}></section></SiteLayout>

@@ -22,7 +22,7 @@ if (!page) {
   }));
   let activeLanguage = page.dataset.language || "english";
 
-  const headings = () => story ? [...story.querySelectorAll<HTMLElement>("h2[id^='chapter-']")] : [];
+  const headings = () => story ? [...story.querySelectorAll<HTMLElement>("h2[id]")] : [];
   const chapterAtPosition = () => {
     const list = headings();
     let active = list[0] || null;
