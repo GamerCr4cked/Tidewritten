@@ -30,7 +30,7 @@ Build output: `dist/`.
 
 ## Content model
 
-The original English, Hinglish, and Banglish HTML edition files are kept as source content under `src/content/editions/`. Their front matter and chapter body are retained. Astro builds one static route for each edition and the reader loads alternate language editions in place while keeping the canonical English URL.
+The original English, Hinglish, and Banglish HTML edition files are kept as source content under `src/content/editions/`. Playwright exercises the primary reader, language, bookshelf, statistics, and routing flows. Their front matter and chapter body are retained. Astro builds one static route for each edition and the reader loads alternate language editions in place while keeping the canonical English URL.
 
 ## Preservation requirements
 
