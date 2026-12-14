@@ -1,4 +1,5 @@
 @layer theme, base, legacy, components, utilities;
 @import "tailwindcss";
 @import "./tokens.css";
-@import "../../assets/css/style.css" layer(legacy);
+@layer base { html { scroll-behavior: smooth; scroll-padding-top: 120px; } }
+@import "./legacy-site.css" layer(legacy);
