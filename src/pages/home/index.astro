@@ -131,9 +131,11 @@ const homeSeriesData = groups.map(group => ({
       link.className='home-volume-option block rounded-xl border border-[rgba(160,218,215,.18)] bg-white/[.025] px-4 py-[14px] text-[#e9f1f2] no-underline transition-colors hover:border-[#9ce4dc] hover:bg-[rgba(156,228,220,.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ce4dc]';
       link.href=volume.url;
       var label=document.createElement('small');
-      label.className='mb-1 block text-[10px] uppercase tracking-[.12em] text-[#9ce4dc]';\n      label.textContent='Volume '+volume.number;
+      label.className='mb-1 block text-[10px] uppercase tracking-[.12em] text-[#9ce4dc]';
+      label.textContent='Volume '+volume.number;
       var name=document.createElement('strong');
-      name.className='text-[14px] font-medium';\n      name.textContent=volume.title;
+      name.className='text-[14px] font-medium';
+      name.textContent=volume.title;
       link.append(label,name);
       volumeOptions.append(link);
     });
