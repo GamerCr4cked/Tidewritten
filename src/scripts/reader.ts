@@ -311,26 +311,67 @@ if (!page) {
     size = Number(localStorage.getItem(sizeKey)) || 19;
   } catch {}
 
-  const accents: any = {
+  const accents: Record<string, { dark: string; light: string }> = {
     ocean: { dark: "#8edbd4", light: "#087f91" },
     midnight: { dark: "#a8b9ff", light: "#536fc4" },
     pearl: { dark: "#e6bd79", light: "#9b6d2e" }
   };
-  const applyPreferences = () => {
-    root.dataset.readerTheme = preferences.theme;
-    root.style.setProperty("--reader-size", Math.max(16, Math.min(25, size)) + "px");
-    root.style.setProperty("--reader-line-height", preferences.line || "1.95");
-    root.style.setProperty("--reader-measure", (preferences.width || "720") + "px");
-    root.style.setProperty("--measure", (preferences.width || "720") + "px");
-    const accent = preferences.accent === "default"
-      ? (accents[preferences.theme || "ocean"] || accents.ocean)[root.dataset.theme === "light" ? "light" : "dark"]
-      : preferences.accent;
-    root.style.setProperty("--reader-accent", accent);
-    root.style.setProperty("--accent", accent);
+  const parseHexColor = (value: string) => {
+    const match = /^#([0-9a-f]{6})$/i.exec(value || "");
+    return match ? [parseInt(match[1].slice(0, 2), 16), parseInt(match[1].slice(2, 4), 16), parseInt(match[1].slice(4, 6), 16)] : null;
+  };
+  const colorLuminance = (rgb: number[]) => {
+    const channels = rgb.map(value => {
+      const channel = value / 255;
+      return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  };
+  const contrastRatio = (first: number[], second: number[]) => {
+    const a = colorLuminance(first), b = colorLuminance(second);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  };
+  const accentWithReadableContrast = (value: string) => {
+    const source = parseHexColor(value);
+    if (!source) return value;
+    const styles = getComputedStyle(root);
+    const backgrounds = ["--bg", "--panel"].map(name => parseHexColor(styles.getPropertyValue(name).trim())).filter((value): value is number[] => Boolean(value));
+    if (!backgrounds.length) return value;
+    const target = root.getAttribute("data-theme") === "light" ? 0 : 255;
+    for (let step = 0; step <= 20; step++) {
+      const amount = step / 20;
+      const candidate = source.map(channel => Math.round(channel + (target - channel) * amount));
+      if (backgrounds.every(background => contrastRatio(candidate, background) >= 4.5)) {
+        return "#" + candidate.map(channel => channel.toString(16).padStart(2, "0")).join("");
+      }
+    }
+    return "#" + source.map(channel => channel.toString(16).padStart(2, "0")).join("");
+  };
+  const syncPreferenceControls = () => {
+    const defaultAccent = (accents[preferences.theme] || accents.ocean)[root.getAttribute("data-theme") === "light" ? "light" : "dark"];
     document.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-reader-pref]").forEach(control => {
       const key = control.dataset.readerPref || "";
-      if (key in preferences) control.value = preferences[key] || "";
+      if (key === "accent") control.value = preferences.accent === "default" ? defaultAccent : preferences.accent;
+      else if (key in preferences) control.value = preferences[key] || "";
     });
+  };
+  const applyPreferences = () => {
+    root.setAttribute("data-reader-theme", preferences.theme);
+    root.style.setProperty("--reader-size", Math.max(16, Math.min(25, size)) + "px");
+    root.style.setProperty("--reader-line-height", preferences.line || "1.95");
+    root.style.setProperty("--measure", (preferences.width || "720") + "px");
+    root.style.setProperty("--reader-measure", (preferences.width || "720") + "px");
+    if (preferences.accent === "default") {
+      root.style.removeProperty("--accent");
+      root.style.removeProperty("--accent-subtle");
+      root.style.removeProperty("--reader-accent");
+    } else {
+      const readableAccent = accentWithReadableContrast(preferences.accent);
+      root.style.setProperty("--accent", readableAccent);
+      root.style.setProperty("--accent-subtle", "color-mix(in srgb," + readableAccent + " 13%,transparent)");
+      root.style.setProperty("--reader-accent", readableAccent);
+    }
+    syncPreferenceControls();
   };
   const savePreferences = () => {
     try { localStorage.setItem(preferenceKey, JSON.stringify(preferences)); } catch {}
