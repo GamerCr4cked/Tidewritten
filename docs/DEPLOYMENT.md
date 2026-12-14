@@ -1,61 +1,55 @@
 # Cloudflare deployment
 
-## Target
+## Production target
 
-The migrated site uses Cloudflare Workers Static Assets. GitHub remains the source repository and validation platform. The current GitHub Pages website remains the production rollback until the new Worker and custom hostname pass acceptance checks.
+Tidewritten is served by Cloudflare Workers Static Assets. GitHub remains the source repository and validation platform; it is not the intended production host.
 
-## Current DNS state
+- Production Worker: `tidewritten`
+- Production hostname: `https://tidewritten.gcr4cked.dpdns.org/`
+- Cloudflare zone: `gcr4cked.dpdns.org`
+- Static build output: `dist/`
+- Wrangler configuration: `wrangler.jsonc`
 
-The canonical hostname `tidewritten.gcr4cked.dpdns.org` currently has a DNS-only CNAME pointing to `gamercr4cked.github.io`. Do not replace it during preview testing. Production DNS changes are a separate cutover step after the preview passes.
+The production Worker is deployed from `main` by `.github/workflows/deploy-production.yml`. The workflow audits story content, type-checks, builds the site, verifies generated routes, runs Playwright acceptance tests, deploys the Worker, and checks the production hostname.
+
+## Current cutover state
+
+- [x] Astro migration merged into `main`.
+- [x] Dedicated production Worker `tidewritten` created and deployed.
+- [x] Canonical hostname attached to the production Worker.
+- [x] Cloudflare-managed DNS record created for the Worker hostname.
+- [x] Main-branch production workflow created.
+- [x] Build, content audit, type-check, route verification, and browser tests passed in the first production workflow run.
+- [ ] Final smoke test against the custom hostname completes.
+- [ ] Remove the GitHub Pages custom-domain configuration and its root `CNAME` file after the smoke test passes.
+
+GitHub Pages is retained only as a temporary rollback option until the custom-hostname smoke test is confirmed. Do not delete the GitHub repository or disable source control.
 
 ## Preview Worker
 
-The preview workflow deploys a separate Worker named `tidewritten-migration-preview`. It does not change the existing website or attach the canonical hostname.
+The isolated preview Worker remains available at:
 
-Before running the workflow, add these repository Actions secrets:
+`https://tidewritten-migration-preview.gamercr4cked.workers.dev`
 
-- `CLOUDFLARE_API_TOKEN` — an account-scoped Cloudflare API token with Workers Scripts Write permission.
-- `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account identifier.
+It is separate from the production Worker and should not receive production custom-domain traffic.
 
-Never paste the token into chat or commit it to the repository. Create the token in Cloudflare, then add it under GitHub repository Settings → Secrets and variables → Actions.
+## Build and deployment
 
-To deploy the preview:
-1. Open the repository's Actions tab.
-2. Select **Tidewritten Cloudflare preview**.
-3. Run it against the `migration/astro-cloudflare` branch.
-4. Enable the confirmation checkbox and start the workflow.
-5. Open the workers.dev URL printed by the deployment step and run the browser acceptance checklist.
+Requires Node.js 22 or newer.
 
-The preview workflow runs the content audit, Astro/TypeScript checks, static output verification, and Playwright browser tests before deploying.
+```sh
+npm ci
+npm run audit:content
+npm run check
+npm run build
+node scripts/verify-build.mjs
+npx playwright install chromium
+npm run test:e2e
+npx wrangler@4 deploy
+```
 
-## Build contract
-
-- Node.js 22+
-- Install: `npm ci`
-- Content audit: `npm run audit:content`
-- Type-check: `npm run check`
-- Build: `npm run build`
-- Browser acceptance: `npm run test:e2e`
-- Static output: `dist/`
-- Cloudflare CLI: pinned in `package.json`; deploy command: `cf deploy ./dist`
-
-## Production cutover gates
-
-- [ ] All 56 editions and all covers are present.
-- [ ] All original story permalinks resolve.
-- [ ] English, Hinglish, and Banglish switching works in place and leaves the canonical URL unchanged.
-- [ ] Per-volume language memory survives refresh and navigation.
-- [ ] Legacy bookshelf, reading progress, and reader preferences are retained.
-- [ ] Statistics, completion thresholds, and reset behavior pass browser tests.
-- [ ] Home, Library, volume chooser, Bookshelf, About, and redirects pass keyboard/mobile checks.
-- [ ] Cloudflare preview Worker is reachable and verified.
-- [ ] Custom hostname DNS and TLS are verified before attachment.
-- [ ] Existing GitHub Pages production remains available until the cutover is approved.
-
-## Production cutover
-
-After acceptance, create/attach the production Worker custom domain `tidewritten.gcr4cked.dpdns.org`. This will replace the current CNAME target. Do not make that DNS change until the preview has been verified and the production cutover is explicitly approved.
+The GitHub Actions workflow runs the same validation and deployment sequence automatically on pushes to `main`.
 
 ## Rollback
 
-Keep the original Jekyll branch and GitHub Pages deployment intact until the Cloudflare site is verified. If the Worker fails acceptance, leave the current canonical hostname on the old deployment and fix the migration branch.
+The original GitHub Pages deployment is being kept temporarily until the production hostname has passed its final smoke test. If a production deployment fails, use the previous Cloudflare Worker version or restore the previous GitHub Pages DNS target as a deliberate rollback. Do not change DNS casually; verify the active deployment first.
