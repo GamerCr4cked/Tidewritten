@@ -59,7 +59,7 @@ jobs:
           test -f dist/about/index.html
           test -f dist/404.html
       - name: Install Chromium for browser tests
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
       - name: Run browser acceptance tests
         run: npm run test:e2e
       - name: Upload build artifact
