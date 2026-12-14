@@ -132,9 +132,11 @@ if (!page) {
     }
   };
 
+  let languageRequest = 0;
   const setReaderLanguage = async (language: string, persist = true) => {
     const option = languageOptions.find(item => item.language === language);
     if (!option || !option.url || !story) return;
+    const requestId = ++languageRequest;
     const position = preservePosition();
     if (persist) {
       try { localStorage.setItem(languageKey, language); } catch {}
@@ -158,6 +160,7 @@ if (!page) {
       const translated = new DOMParser().parseFromString(await response.text(), "text/html");
       const translatedStory = translated.querySelector("#story-content");
       if (!translatedStory) throw new Error("The selected edition has no story content.");
+      if (requestId !== languageRequest) return;
 
       story.innerHTML = translatedStory.innerHTML;
       updateText(translated, "#readerTagline", "#readerTagline", presentationFallbacks.tagline);
@@ -198,8 +201,10 @@ if (!page) {
         updateCompletedChapters();
       });
     } catch (error) {
-      console.error("Could not load the selected Tidewritten edition.", error);
-      location.assign(option.url);
+      if (requestId === languageRequest) {
+        console.error("Could not load the selected Tidewritten edition.", error);
+        location.assign(option.url);
+      }
     }
   };
 
