@@ -39,11 +39,11 @@ jobs:
       - name: Verify generated routes
         run: node scripts/verify-build.mjs
       - name: Install Chromium for browser tests
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
       - name: Run browser acceptance tests
         run: npm run test:e2e
       - name: Deploy separate preview Worker
-        run: npx cf deploy ./dist
+        run: npm run cf:deploy
       - name: Wait for preview Worker
         env:
           BASE_URL: https://tidewritten-migration-preview.gamercr4cked.workers.dev
