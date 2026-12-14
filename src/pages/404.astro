@@ -14,7 +14,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   .not-found-mark{width:76px;height:2px;margin:30px auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
 </style>
 
-<section class="not-found" aria-labelledby="not-found-title">
+<main class="not-found" aria-labelledby="not-found-title">
   <span class="not-found-code">ERROR 404</span>
   <h1 id="not-found-title">This page isn't here.</h1>
   <p>The address may be incorrect, or the page may have moved. Return to the Library to find a published title.</p>
@@ -23,6 +23,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     <a href="/">Return Home</a>
   </nav>
   <div class="not-found-mark" aria-hidden="true"></div>
-</section>
+</main>
 
 </SiteLayout>
