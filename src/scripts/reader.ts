@@ -274,6 +274,13 @@ if (!page) {
     if (event.key === "Escape") closeSettings(true);
   });
   const themeButton = document.getElementById("themeToggle");
+  const paintThemeButton = () => {
+    if (!themeButton) return;
+    const light = root.getAttribute("data-theme") === "light";
+    themeButton.textContent = light ? "☾" : "☼";
+    themeButton.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+  };
+  paintThemeButton();
   themeButton?.addEventListener("click", () => {
     const light = root.getAttribute("data-theme") === "light";
     if (light) {
@@ -284,7 +291,7 @@ if (!page) {
       try { localStorage.setItem("theme", "light"); } catch {}
     }
     document.dispatchEvent(new CustomEvent("tidewritten:theme-change"));
-    themeButton.setAttribute("aria-label", light ? "Switch to light theme" : "Switch to dark theme");
+    paintThemeButton();
   });
 
   const defaultPreferences = { theme: "ocean", accent: "default", line: "1.95", width: "720" };
