@@ -252,7 +252,7 @@ const homeSeriesData = groups.map(group => ({
       };
       var target=routes[String(h.slug||'')]||h.url||h.path||'/library/';
       if(!/^\//.test(target))target='/'+target;
-      return '<a href="'+safe(target)+'" class="recent-item"><span class="recent-title">'+safe(titles[String(h.slug||'')]||h.title||'Untitled story')+'</span><span class="recent-time">'+safe(ago)+' ↗</span></a>';
+      return '<a href="'+safe(target)+'" class="recent-item flex items-center justify-between gap-[15px] rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-[17px] py-[15px] text-[var(--text-primary)] no-underline transition-[border-color,transform] duration-200 hover:translate-x-[3px] hover:border-[var(--accent)]"><span class="recent-title text-[13px] font-semibold">'+safe(titles[String(h.slug||'')]||h.title||'Untitled story')+'</span><span class="recent-time whitespace-nowrap text-[11px] text-[var(--text-muted)]">'+safe(ago)+' ↗</span></a>';
     }).join('');
     section.style.display='';
   }catch(e){}
