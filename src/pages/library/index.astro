@@ -59,8 +59,16 @@ const datedVolumeCount = groups.flatMap(group => group.books).filter(book => boo
     <button type="button" class="library-reset" id="libraryReset">Clear filters</button>
   </section>
   <div class="series-grid" id="seriesGrid">
-    {groups.map(group => (
-      <div class="series-card" data-volume-series role="button" tabindex="0" aria-haspopup="dialog" aria-controls="volumeDialog" aria-expanded="false"
+    {groups.map(group => {
+      const Card = group.books.length === 1 ? "a" : "div";
+      return (
+      <Card class="series-card" href={group.books.length === 1 ? group.books[0].url : undefined}
+        data-volume-series={group.books.length === 1 ? undefined : ""}
+        role={group.books.length === 1 ? undefined : "button"}
+        tabindex={group.books.length === 1 ? undefined : 0}
+        aria-haspopup={group.books.length === 1 ? undefined : "dialog"}
+        aria-controls={group.books.length === 1 ? undefined : "volumeDialog"}
+        aria-expanded={group.books.length === 1 ? undefined : "false"}
         data-series-name={group.name} data-search={group.search} data-genres={group.genres} data-status={group.status}>
         <div class={"series-art " + group.artClass + (group.cover ? " has-cover" : "")} aria-hidden="true">
           {group.cover && <img class="series-art-image" src={group.cover} alt="" loading="lazy" decoding="async"/>}
@@ -75,8 +83,9 @@ const datedVolumeCount = groups.flatMap(group => group.books).filter(book => boo
         <p class="series-desc">{group.first?.seriesDescription || group.first?.tagline || "Light-novel series."}</p>
         <div class="series-card-foot"><span>{group.books.length === 1 ? "One volume" : group.books.length + " volumes"}</span><strong>{group.books.length === 1 ? "Read story →" : "Choose a volume →"}</strong></div>
         <script type="application/json" class="volume-data" set:html={JSON.stringify(group.volumeData).replace(/</g, "\\u003c")}></script>
-      </div>
-    ))}
+      </Card>
+      );
+    })}
   </div>
   <dialog class="volume-dialog" id="volumeDialog" aria-labelledby="volumeDialogTitle">
     <div class="volume-dialog-inner">
