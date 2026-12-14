@@ -29,11 +29,11 @@ const illustrations = presentation.illustrations.filter(item =>
   <div class="reading-edge-fade reading-edge-fade-top" aria-hidden="true"></div>
   <div class="reading-edge-fade reading-edge-fade-bottom" aria-hidden="true"></div>
 
-  <aside class="reader-panel" aria-label="Reader controls">
+  <aside class="reader-panel fixed left-[14px] top-[14px] z-[25] w-[var(--control-width)] rounded-2xl border border-[color-mix(in_srgb,var(--line)_90%,transparent)] bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] p-[9px] shadow-[0_8px_28px_rgba(0,0,0,.16)] backdrop-blur-2xl min-[601px]:w-[135px] min-[601px]:rounded-[12px] max-[900px]:left-[10px] max-[900px]:top-[10px] max-[600px]:left-[10px] max-[600px]:top-[10px] max-[600px]:w-[min(250px,calc(100vw_-_28px))] max-[600px]:rounded-[14px] max-[600px]:px-3 max-[600px]:py-[10px]" aria-label="Reader controls">
     <a class="brand" href="/">Tidewritten</a>
-    <a class="panel-back" href="/library/">← Back to Library</a>
+    <a class="panel-back mb-2 block text-center text-[13px] text-[var(--muted)]" href="/library/">← Back to Library</a>
 
-    <div class="language-picker" id="languagePicker">
+    <div class="language-picker relative mx-auto mb-[9px]" id="languagePicker">
       <button class="translate-toggle" id="translateToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="languageMenu">
         <span class="translate-leading">
           <svg class="translate-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg>
@@ -54,7 +54,7 @@ const illustrations = presentation.illustrations.filter(item =>
       </div>
     </div>
 
-    <details class="reader-settings reader-settings-desktop">
+    <details class="reader-settings reader-settings-desktop relative my-[9px]">
       <summary class="translate-toggle customize-toggle">
         <span class="translate-leading">
           <svg class="translate-globe customize-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"></path></svg>
@@ -78,8 +78,8 @@ const illustrations = presentation.illustrations.filter(item =>
       </div>
     </details>
 
-    <div class="panel-divider"></div>
-    <div class="reading-progress">
+    <div class="panel-divider mx-auto my-2 h-px w-[82%] bg-[var(--line)]"></div>
+    <div class="reading-progress mt-2">
       <div class="progress-label"><span>Reading progress</span><span class="reading-percentage" id="readingPercentage">0%</span></div>
       <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="readingProgressFill"></div></div>
     </div>
@@ -139,10 +139,10 @@ const illustrations = presentation.illustrations.filter(item =>
     </div>
   </aside>
 
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Toggle light/dark theme">☼</button>
+  <button class="theme-toggle fixed top-[14px] right-4 z-[26] grid h-[42px] w-[42px] cursor-pointer place-items-center rounded-full border border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] text-[18px] text-[var(--text)] shadow-[0_6px_20px_rgba(0,0,0,.12)] backdrop-blur-[14px] max-[600px]:top-[10px] max-[600px]:right-[10px] max-[600px]:h-10 max-[600px]:w-10" id="themeToggle" type="button" aria-label="Switch theme" title="Toggle light/dark theme">☼</button>
   <div class="mobile-progress" id="mobileProgress" aria-label="Reading progress">0%</div>
 
-  <section class="hero">
+  <section class="hero relative mx-auto mt-[45px] mb-[42px] max-w-[900px] px-7 pt-10 pb-[54px] text-center max-[600px]:mt-[88px] max-[600px]:mb-7 max-[600px]:px-5 max-[600px]:pt-7 max-[600px]:pb-10">
     <h1 class="eyebrow">{edition.series}</h1>
     <p class="volume-number">Volume {edition.volume}</p>
     <div class="title-divider" aria-hidden="true">✦</div>
@@ -151,16 +151,16 @@ const illustrations = presentation.illustrations.filter(item =>
     <div class="hero-rule"></div>
   </section>
 
-  <main class="reader-shell" data-reader data-canonical-path={edition.canonicalUrl} data-edition-url={edition.url} data-language={language} data-book-title={edition.title} data-series={edition.series} data-volume={edition.volume}>
-    <div class="volume-note" id="readerVolumeNote">{edition.genre} <span aria-hidden="true">·</span> {edition.readingNote || "A light-novel edition"}</div>
-    <section class={"volume-introduction" + (!presentation.cover ? " no-cover" : "")} id="volumeIntroduction" aria-label="Volume introduction" hidden={!presentation.cover && !presentation.seriesDescription && !presentation.synopsis}>
+  <main class="reader-shell mx-auto max-w-[var(--measure)] px-[26px] pt-[38px] pb-20 max-[600px]:px-[21px] max-[600px]:pt-[26px] max-[600px]:pb-[58px]" data-reader data-canonical-path={edition.canonicalUrl} data-edition-url={edition.url} data-language={language} data-book-title={edition.title} data-series={edition.series} data-volume={edition.volume}>
+    <div class="volume-note mb-6 text-center text-xs uppercase tracking-[.1em] text-[var(--muted)]" id="readerVolumeNote">{edition.genre} <span aria-hidden="true">·</span> {edition.readingNote || "A light-novel edition"}</div>
+    <section class={"volume-introduction grid items-start gap-[clamp(18px,3vw,28px)] mx-auto mb-7 max-w-[760px] rounded-[18px] border border-[var(--line)] bg-[color-mix(in_srgb,var(--panel)_62%,transparent)] p-[clamp(16px,2.5vw,24px)] max-[600px]:grid-cols-1 max-[600px]:gap-[18px] max-[600px]:mb-[34px] max-[600px]:p-[18px] " + (!presentation.cover ? "grid-cols-[minmax(0,1fr)]" : "grid-cols-[minmax(110px,168px)_minmax(0,1fr)]")} id="volumeIntroduction" aria-label="Volume introduction" hidden={!presentation.cover && !presentation.seriesDescription && !presentation.synopsis}>
       {presentation.cover && (
-        <figure class="volume-cover" id="volumeCover">
+        <figure class="volume-cover m-0 aspect-[2/3] w-full max-w-[168px] overflow-hidden rounded-[10px] border border-[var(--line)] bg-[var(--bg)] shadow-[0_10px_26px_rgba(0,0,0,.18)] max-[600px]:mx-auto max-[600px]:w-[min(44vw,156px)]" id="volumeCover">
           <img src={presentation.cover} alt={presentation.coverAlt || ""} loading="eager" decoding="async"/>
           <span class="volume-cover-fallback" aria-hidden="true">{edition.series}<small>Volume {edition.volume}</small></span>
         </figure>
       )}
-      <div class="volume-introduction-copy">
+      <div class="volume-introduction-copy grid min-w-0 gap-[18px] max-[600px]:gap-4">
         <section class="presentation-block" id="seriesDescriptionSection" data-presentation-section hidden={!presentation.seriesDescription}>
           <h2>About the series</h2><p id="seriesDescription">{presentation.seriesDescription}</p>
         </section>
@@ -170,38 +170,38 @@ const illustrations = presentation.illustrations.filter(item =>
       </div>
     </section>
 
-    <section class="reader-bookshelf" id="readerBookshelf" data-bookshelf-path={edition.canonicalUrl} aria-label="Personal bookshelf">
-      <div class="reader-bookshelf-heading"><strong>My Bookshelf</strong><span>Saved only in this browser</span></div>
-      <div class="reader-bookshelf-controls" id="readerBookshelfControls">
-        <label class="bookshelf-status-control"><span>Reading status</span>
-          <select id="readerStatus" aria-label={"Reading status for " + edition.title}>
+    <section class="reader-bookshelf mx-auto mb-[34px] max-w-[760px] rounded-[14px] border border-[var(--line)] bg-[color-mix(in_srgb,var(--panel)_58%,transparent)] px-[18px] py-[15px] max-[600px]:p-[13px]" id="readerBookshelf" data-bookshelf-path={edition.canonicalUrl} aria-label="Personal bookshelf">
+      <div class="reader-bookshelf-heading mb-[10px] flex items-center justify-between gap-3 max-[600px]:items-start max-[600px]:flex-col max-[600px]:gap-[3px]"><strong>My Bookshelf</strong><span>Saved only in this browser</span></div>
+      <div class="reader-bookshelf-controls flex flex-wrap items-end gap-[10px]" id="readerBookshelfControls">
+        <label class="bookshelf-status-control grid gap-[5px] text-[11px] text-[var(--muted)]"><span>Reading status</span>
+          <select class="min-h-[38px] rounded-[9px] border border-[var(--line)] bg-[var(--panel)] px-[10px] py-[7px] text-[var(--text)]" id="readerStatus" aria-label={"Reading status for " + edition.title}>
             <option value="">Not started</option><option value="want-to-read">Want to Read</option><option value="currently-reading">Currently Reading</option><option value="completed">Completed</option>
           </select>
         </label>
-        <button class="bookshelf-favorite" id="readerFavorite" type="button" aria-pressed="false">☆ Add to favorites</button>
+        <button class="bookshelf-favorite min-h-[38px] cursor-pointer rounded-[9px] border border-[var(--line)] bg-[var(--panel)] px-3 py-[7px] text-xs font-semibold text-[var(--text)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent-subtle)] aria-pressed:text-[var(--accent)]" id="readerFavorite" type="button" aria-pressed="false">☆ Add to favorites</button>
       </div>
-      <p class="reader-bookshelf-note">Your reading status and favorites stay in this browser profile. They are not synced across devices.</p>
-      <p class="reader-bookshelf-unavailable" id="readerBookshelfUnavailable" hidden>Bookshelf storage is unavailable or contains unreadable data. Existing data has been left untouched.</p>
+      <p class="reader-bookshelf-note mt-[9px] text-[11px] leading-[1.5] text-[var(--muted)]">Your reading status and favorites stay in this browser profile. They are not synced across devices.</p>
+      <p class="reader-bookshelf-unavailable mt-2 text-[11px] text-[#d5a66d]" id="readerBookshelfUnavailable" hidden>Bookshelf storage is unavailable or contains unreadable data. Existing data has been left untouched.</p>
     </section>
 
     <article class="story-content" id="story-content" set:html={edition.content}></article>
 
-    <section class="illustration-gallery" id="supplementaryIllustrations" hidden aria-labelledby="illustrationGalleryHeading">
-      <h2 id="illustrationGalleryHeading">Illustrations</h2><div class="illustration-gallery-grid" id="illustrationGalleryGrid"></div>
+    <section class="illustration-gallery mx-auto mt-[52px] mb-10 max-w-[820px] border-t border-[var(--line)] pt-[26px]" id="supplementaryIllustrations" hidden aria-labelledby="illustrationGalleryHeading">
+      <h2 id="illustrationGalleryHeading">Illustrations</h2><div class="illustration-gallery-grid grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] items-start gap-[22px]" id="illustrationGalleryGrid"></div>
     </section>
     <script type="application/json" id="readerIllustrationData" set:html={JSON.stringify(illustrations).replace(/</g, "\\u003c")}></script>
 
-    <section class="author-note-section" id="authorNoteSection" data-presentation-section hidden={!presentation.authorNote} aria-labelledby="authorNoteHeading">
-      <h2 id="authorNoteHeading">Author's note</h2><p class="author-note-copy" id="authorNote">{presentation.authorNote}</p>
+    <section class="author-note-section mx-auto mt-[54px] mb-9 max-w-[720px] border-y border-[var(--line)] px-6 py-[22px] text-center" id="authorNoteSection" data-presentation-section hidden={!presentation.authorNote} aria-labelledby="authorNoteHeading">
+      <h2 id="authorNoteHeading">Author's note</h2><p class="author-note-copy m-0 whitespace-pre-wrap break-words font-reading text-[15px] leading-[1.85] text-[var(--muted)]" id="authorNote">{presentation.authorNote}</p>
     </section>
 
-    <nav class="volume-navigation" id="volumeNavigation" aria-label="Volume navigation">
-      <a class="volume-nav-link" id="previousVolume" href={previous?.url || "#"} hidden={!previous}><span>← Previous volume</span><strong>{previous ? "Vol. " + previous.volume + " · " + previous.title : ""}</strong></a>
-      <a class="volume-nav-link next" id="nextVolume" href={next?.url || "#"} hidden={!next}><span>Next volume →</span><strong>{next ? "Vol. " + next.volume + " · " + next.title : ""}</strong></a>
+    <nav class="volume-navigation mt-[44px] mb-3 flex justify-between gap-[14px] border-t border-[var(--line)] pt-[22px]" id="volumeNavigation" aria-label="Volume navigation">
+      <a class="volume-nav-link flex max-w-[48%] flex-col gap-1 rounded-xl border border-[var(--line)] bg-[var(--panel)] px-[15px] py-3 text-[var(--text)]" id="previousVolume" href={previous?.url || "#"} hidden={!previous}><span>← Previous volume</span><strong>{previous ? "Vol. " + previous.volume + " · " + previous.title : ""}</strong></a>
+      <a class="volume-nav-link next ml-auto flex max-w-[48%] flex-col gap-1 rounded-xl border border-[var(--line)] bg-[var(--panel)] px-[15px] py-3 text-right text-[var(--text)]" id="nextVolume" href={next?.url || "#"} hidden={!next}><span>Next volume →</span><strong>{next ? "Vol. " + next.volume + " · " + next.title : ""}</strong></a>
     </nav>
 
-    <div class="endnote"><div class="end-mark">End of Volume {edition.volume}</div><p id="closingNote">{presentation.closingNote || "End of volume."}</p></div>
+    <div class="endnote mt-[72px] border-t border-[var(--line)] pt-7 text-center text-[13px] text-[var(--muted)]"><div class="end-mark mb-3 text-[10px] uppercase tracking-[.28em] text-[var(--accent)]">End of Volume {edition.volume}</div><p id="closingNote">{presentation.closingNote || "End of volume."}</p></div>
   </main>
-  <footer class="footer">Tidewritten · Light novels and original stories.</footer>
+  <footer class="footer border-t border-[rgba(142,219,212,.12)] px-5 pt-[25px] pb-10 text-center text-xs text-[var(--muted)]">Tidewritten · Light novels and original stories.</footer>
   <script>import "../../scripts/reader.ts";</script>
 </ReaderLayout>
