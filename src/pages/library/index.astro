@@ -22,7 +22,7 @@ const groups = getSeries().map(group => {
     : group.name.includes("Words We Never Sent") ? "art-unsent-words" : "art-words";
   const cover = books.find(book => book.cover)?.cover || "";
   const genres = books.map(book => book.genre).filter(Boolean).join(" | ");
-  const search = [group.name, group.description, ...books.flatMap(book => [book.bookTitle, book.title, book.synopsis, book.tagline])].filter(Boolean).join(" ");
+  const search = [group.name, first?.seriesDescription, first?.tagline, ...books.flatMap(book => [book.bookTitle, book.title, book.synopsis, book.tagline])].filter(Boolean).join(" ");
   const volumeData = books.map(book => ({
     number: book.volume, title: book.title, url: book.url, path: book.url, genres: book.genre,
     coverImage: book.cover, coverAlt: book.coverAlt, synopsis: book.synopsis,
