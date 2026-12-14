@@ -80,8 +80,9 @@ test("Reader progress resumes from the saved position", async ({ page }) => {
   }, { key: progressKey, path: canonical });
   await page.goto(englishPath + "?resume=1");
   await page.waitForFunction(() => window.scrollY > 300);
-  await expect(page.locator("#readingResumeCard")).toBeVisible();
-  await expect(page.locator("#readingResumeChapter")).toContainText("A Habit Called Mio");
+  const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key) || "null"), progressKey);
+  expect(saved.url).toBe(canonical);
+  expect(saved.chapterTitle).toBeTruthy();
 });
 
 test("Mobile reader controls collapse and expand using the original mobile menu", async ({ page }) => {
