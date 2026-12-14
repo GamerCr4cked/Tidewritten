@@ -9,8 +9,8 @@
   --color-muted: #9ab7c4;
   --color-muted-strong: #668493;
   --color-line: #173342;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Manrope", Inter, sans-serif;
   --font-reading: "Literata", Georgia, serif;
   --shadow-tide: 0 0 24px rgba(54, 228, 232, .18);
 }
