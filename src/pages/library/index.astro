@@ -1,0 +1,328 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import "../../styles/legacy-library.css";
+import { getSeries, getEditionsForBook } from "../../lib/catalog";
+const groups = getSeries().map(group => {
+  const books = [...group.books].sort((a, b) => a.volume - b.volume);
+  const first = books[0];
+  const hasFinalVolume = books.some(book => book.readingNote.toLowerCase().includes("final volume"));
+  const status = hasFinalVolume || (group.name.includes("Trilogy") && books.length >= 3)
+    ? "completed"
+    : books.length === 1 && first?.readingNote.toLowerCase().includes("standalone") ? "standalone" : "unspecified";
+  const artClass = group.name.includes("Before the Feelings Fade") ? "art-before-feelings"
+    : group.name.includes("Little Bird") ? "art-little-bird"
+    : group.name.includes("Meet Again") ? "art-meet-again"
+    : group.name.includes("Face I Never Forgot") ? "art-face"
+    : group.name.includes("Other Side of Us") ? "art-other-side"
+    : group.name.includes("Teaching Me How to Live") ? "art-teaching"
+    : group.name.includes("Everyone Went Offline") ? "art-offline"
+    : group.name.includes("Account That Never Came Back") ? "art-account"
+    : group.name.includes("Student Council President Hates Everyone") ? "art-student-council-romcom"
+    : group.name.includes("Prismat") ? "art-prismat"
+    : group.name.includes("Words We Never Sent") ? "art-unsent-words" : "art-words";
+  const cover = books.find(book => book.cover)?.cover || "";
+  const genres = books.map(book => book.genre).filter(Boolean).join(" | ");
+  const search = [group.name, first?.seriesDescription, first?.tagline, ...books.flatMap(book => [book.bookTitle, book.title, book.synopsis, book.tagline])].filter(Boolean).join(" ");
+  const volumeData = books.map(book => ({
+    number: book.volume, title: book.title, url: book.url, path: book.url, genres: book.genre,
+    coverImage: book.cover, coverAlt: book.coverAlt, synopsis: book.synopsis,
+    contentUpdated: book.contentUpdated || null,
+    languages: ["English", ...getEditionsForBook(book.url).filter(edition => edition.language !== "english" && edition.language !== "en").map(edition => edition.languageLabel)]
+  }));
+  return { ...group, books, first, status, artClass, cover, genres, search, volumeData };
+});
+const totalVolumes = groups.reduce((total, group) => total + group.books.length, 0);
+const datedVolumeCount = groups.flatMap(group => group.books).filter(book => book.contentUpdated).length;
+---
+<SiteLayout title="Library" description="Browse the Tidewritten light-novel catalogue by series and volume." active="library">
+<div class="novel-library">
+  <section class="novel-hero">
+    <p class="novel-kicker">TIDEWRITTEN · LIGHT NOVEL CATALOGUE</p>
+    <h1>Browse light novels<br>by <em>series.</em></h1>
+    <p>Explore the English editions in the Tidewritten catalogue. Select a series to open a standalone volume or choose from its available volumes.</p>
+  </section>
+  <div class="novel-section-head">
+    <h2>Series collection</h2>
+    <p><span id="libraryResultCount" aria-live="polite" aria-atomic="true">{groups.length} series</span> · {totalVolumes} volumes available</p>
+  </div>
+  <section class="library-tools" aria-label="Search and filter the Library">
+    <label class="library-search-label" for="librarySearch">Search the Library</label>
+    <input id="librarySearch" class="library-search" type="search" placeholder="Search series, titles, or descriptions" autocomplete="off"/>
+    <div class="library-filter-row">
+      <label>Genre<select id="libraryGenre"><option value="">All genres</option></select></label>
+      <label>Publication status<select id="libraryStatus"><option value="">All statuses</option><option value="completed">Completed</option><option value="standalone">Standalone</option><option value="unspecified">Not specified</option></select></label>
+      <label>Available edition<select id="libraryLanguage"><option value="">All editions</option><option value="english">English</option><option value="hinglish">Hinglish</option><option value="banglish">Banglish</option></select></label>
+      <label>Reading status<select id="libraryBookshelfStatus"><option value="">Any reading status</option><option value="want-to-read">Want to Read</option><option value="currently-reading">Currently Reading</option><option value="completed">Completed</option></select></label>
+      <label>Favorites<select id="libraryFavorites"><option value="">All books</option><option value="favorites">Favorites only</option></select></label>
+      <label>Sort by<select id="librarySort"><option value="title">Series name (A–Z)</option><option value="title-desc">Series name (Z–A)</option><option value="volumes">Volume count</option><option value="updated" disabled={datedVolumeCount === 0}>{datedVolumeCount === 0 ? "Recently updated (dates unavailable)" : "Recently updated"}</option></select></label>
+    </div>
+    <button type="button" class="library-reset" id="libraryReset">Clear filters</button>
+  </section>
+  <div class="series-grid" id="seriesGrid">
+    {groups.map(group => {
+      const Card = group.books.length === 1 ? "a" : "div";
+      return (
+      <Card class="series-card" href={group.books.length === 1 ? group.books[0]?.url : undefined}
+        data-volume-series={group.books.length === 1 ? undefined : ""}
+        role={group.books.length === 1 ? undefined : "button"}
+        tabindex={group.books.length === 1 ? undefined : 0}
+        aria-haspopup={group.books.length === 1 ? undefined : "dialog"}
+        aria-controls={group.books.length === 1 ? undefined : "volumeDialog"}
+        aria-expanded={group.books.length === 1 ? undefined : "false"}
+        data-series-name={group.name} data-search={group.search} data-genres={group.genres} data-status={group.status}>
+        <div class={"series-art " + group.artClass + (group.cover ? " has-cover" : "")} aria-hidden="true">
+          {group.cover && <img class="series-art-image" src={group.cover} alt="" loading="lazy" decoding="async"/>}
+          <div class="series-art-fallback"><span class="art-orb"></span><span class="art-horizon"></span><span class="art-symbol"></span><span class="art-detail"></span><span class="art-cover-copy"><small>Tidewritten · Series edition</small><strong>{group.name}</strong></span></div>
+        </div>
+        <div class="series-badges">
+          <span class="series-badge">{(group.first?.genre || "Light Novel").split("·")[0]?.trim() || "Light Novel"}</span>
+          <span class="series-badge muted">{group.books.length} Volume{group.books.length === 1 ? "" : "s"}</span>
+          <span class="series-badge muted">{group.status === "completed" ? "Completed" : group.status === "standalone" ? "Standalone" : "Status not set"}</span>
+        </div>
+        <h3>{group.name}</h3>
+        <p class="series-desc">{group.first?.seriesDescription || group.first?.tagline || "Light-novel series."}</p>
+        <div class="series-card-foot"><span>{group.books.length === 1 ? "One volume" : group.books.length + " volumes"}</span><strong>{group.books.length === 1 ? "Read story →" : "Choose a volume →"}</strong></div>
+        <script type="application/json" class="volume-data" set:html={JSON.stringify(group.volumeData).replace(/</g, "\\u003c")}></script>
+      </Card>
+      );
+    })}
+  </div>
+  <dialog class="volume-dialog" id="volumeDialog" aria-labelledby="volumeDialogTitle">
+    <div class="volume-dialog-inner">
+      <div class="volume-dialog-head"><div><h2 id="volumeDialogTitle">Choose a volume</h2><p id="volumeDialogDescription">Choose a volume to open.</p></div><button class="volume-dialog-close" id="closeVolumeDialog" type="button" aria-label="Close volume chooser">×</button></div>
+      <div class="volume-options" id="volumeOptions"></div>
+    </div>
+  </dialog>
+  <p class="library-empty" id="libraryEmpty" role="status" aria-live="polite" hidden>No series match these search and filter settings. Try changing a filter or clearing your search.</p>
+  <div class="library-note"><strong>Browse by series and volume.</strong> Select a series to open its available edition or choose a specific volume. Edition filters reflect translations currently published for each volume. Reading status and favorites are saved only in this browser profile; they are not synced across devices.</div>
+  <p class="library-empty" id="bookshelfUnavailable" role="status" hidden>Bookshelf storage is unavailable or contains unreadable data. Existing data has been left untouched.</p>
+</div>
+<script is:inline src="/assets/js/bookshelf.js"></script>
+<script is:inline>
+(() => {
+  const bookshelf = window.TidewrittenBookshelf;
+  const bookshelfUnavailable = document.getElementById("bookshelfUnavailable");
+  if (bookshelfUnavailable && bookshelf) bookshelfUnavailable.hidden = bookshelf.writable;
+  const grid = document.getElementById("seriesGrid");
+  const cards = Array.from(grid?.querySelectorAll(".series-card") || []);
+  cards.forEach(card => {
+    const cover = card.querySelector(".series-art-image");
+    if (cover) cover.addEventListener("error", () => { cover.hidden = true; cover.closest(".series-art")?.classList.remove("has-cover"); }, { once: true });
+  });
+  const search = document.getElementById("librarySearch");
+  const genre = document.getElementById("libraryGenre");
+  const status = document.getElementById("libraryStatus");
+  const language = document.getElementById("libraryLanguage");
+  const sort = document.getElementById("librarySort");
+  const shelfStatus = document.getElementById("libraryBookshelfStatus");
+  const favorites = document.getElementById("libraryFavorites");
+  const count = document.getElementById("libraryResultCount");
+  const empty = document.getElementById("libraryEmpty");
+  const reset = document.getElementById("libraryReset");
+
+  const genreOptions = new Set();
+  cards.forEach(card => (card.dataset.genres || "").split(" | ").forEach(group => group.split(" · ").forEach(item => {
+    const value = item.trim();
+    if (value) genreOptions.add(value);
+  })));
+  Array.from(genreOptions).sort((a,b)=>a.localeCompare(b)).forEach(value => {
+    const option = document.createElement("option");
+    option.value = value.toLocaleLowerCase();
+    option.textContent = value;
+    genre.append(option);
+  });
+
+  const volumesFor = card => {
+    try { return JSON.parse(card.querySelector(".volume-data")?.textContent || "[]"); }
+    catch (error) { return []; }
+  };
+  const editionsFor = card => volumesFor(card).flatMap(volume => volume.languages || ["English"]);
+  const pathsFor = card => volumesFor(card).map(volume => volume.path || volume.url).filter(Boolean);
+  const renderBookshelfSummary = card => {
+    if (!bookshelf) return;
+    let summary = card.querySelector(".series-bookshelf-summary");
+    if (!summary) {
+      summary = document.createElement("div");
+      summary.className = "series-bookshelf-summary";
+      card.append(summary);
+    }
+    const state = bookshelf.summary(pathsFor(card));
+    const parts = [];
+    if (state.counts["currently-reading"]) parts.push(state.counts["currently-reading"] + " currently reading");
+    if (state.counts["want-to-read"]) parts.push(state.counts["want-to-read"] + " want to read");
+    if (state.counts.completed) parts.push(state.counts.completed + " completed");
+    if (state.favorites) parts.push(state.favorites + (state.favorites === 1 ? " favorite" : " favorites"));
+    summary.hidden = parts.length === 0;
+    summary.textContent = parts.join(" · ");
+  };
+  cards.forEach(renderBookshelfSummary);
+  document.addEventListener("tidewritten:bookshelf-change", () => {
+    cards.forEach(renderBookshelfSummary);
+    applyFilters();
+  });
+  const normalizeSearch = value => String(value || "").normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase("en");
+  const applyFilters = () => {
+    const query = normalizeSearch(search.value);
+    let visible = 0;
+    cards.forEach(card => {
+      const searchableText = normalizeSearch(card.dataset.search || card.dataset.seriesName);
+      const genres = (card.dataset.genres || "")
+        .split(" | ")
+        .flatMap(group => group.split(" · "))
+        .map(normalizeSearch)
+        .filter(Boolean);
+      const languages = editionsFor(card).map(normalizeSearch);
+      const bookRecords = pathsFor(card).map(path => bookshelf ? bookshelf.get(path) : { status: null, favorite: false });
+      const matchesShelfStatus = !shelfStatus.value || bookRecords.some(record => record.status === shelfStatus.value);
+      const matchesFavorites = favorites.value !== "favorites" || bookRecords.some(record => record.favorite);
+      const matches = (!query || searchableText.includes(query))
+        && (!genre.value || genres.includes(normalizeSearch(genre.value)))
+        && (!status.value || card.dataset.status === status.value)
+        && (!language.value || languages.includes(normalizeSearch(language.value)))
+        && matchesShelfStatus && matchesFavorites;
+      card.hidden = !matches;
+      if (matches) visible++;
+    });
+    count.textContent = visible + (visible === 1 ? " series" : " series");
+    empty.hidden = visible !== 0;
+  };
+  const latestContentUpdate = card => {
+    try {
+      const dates = JSON.parse(card.querySelector(".volume-data")?.textContent || "[]")
+        .map(volume => volume.contentUpdated ? Date.parse(volume.contentUpdated) : NaN)
+        .filter(Number.isFinite);
+      return dates.length ? Math.max(...dates) : 0;
+    } catch (error) { return 0; }
+  };
+  const compareSeriesNames = (a, b) => (a.dataset.seriesName || "").localeCompare(b.dataset.seriesName || "", "en", { sensitivity: "base", numeric: true });
+  const sortCards = () => {
+    const sorted = [...cards].sort((a,b) => {
+      if (sort.value === "volumes") {
+        const av = volumesFor(a).length;
+        const bv = volumesFor(b).length;
+        return bv-av || compareSeriesNames(a, b);
+      }
+      if (sort.value === "updated") {
+        return latestContentUpdate(b)-latestContentUpdate(a) || compareSeriesNames(a, b);
+      }
+      if (sort.value === "title-desc") return compareSeriesNames(b, a);
+      return compareSeriesNames(a, b);
+    });
+    sorted.forEach(card => grid.append(card));
+  };
+  [search,genre,status,language,shelfStatus,favorites].forEach(control => control.addEventListener(control === search ? "input" : "change",applyFilters));
+  sort.addEventListener("change",sortCards);
+  reset.addEventListener("click",() => {
+    search.value = ""; genre.value = ""; status.value = ""; language.value = ""; shelfStatus.value = ""; favorites.value = ""; sort.value = "title";
+    sortCards(); applyFilters(); search.focus();
+  });
+  sortCards();
+  applyFilters();
+
+  const dialog = document.getElementById("volumeDialog");
+  if (!dialog) return;
+  const title = document.getElementById("volumeDialogTitle");
+  const description = document.getElementById("volumeDialogDescription");
+  const options = document.getElementById("volumeOptions");
+  const closeButton = document.getElementById("closeVolumeDialog");
+  let activeCard = null;
+  const close = () => { if (dialog.open) dialog.close(); };
+  closeButton.addEventListener("click", close);
+  dialog.addEventListener("click", event => { if (event.target === dialog) close(); });
+  dialog.addEventListener("close", () => {
+    if (activeCard) {
+      activeCard.setAttribute("aria-expanded", "false");
+      activeCard.focus();
+    }
+  });
+
+  document.querySelectorAll("[data-volume-series]").forEach(card => {
+    const openChooser = () => {
+      activeCard = card;
+      let volumes = [];
+      try {
+        volumes = JSON.parse(card.querySelector(".volume-data")?.textContent || "[]");
+      } catch (error) {}
+      if (!volumes.length) return;
+      if (volumes.length === 1) {
+        window.location.href = volumes[0].url;
+        return;
+      }
+      title.textContent = "Choose a volume";
+      description.textContent = card.querySelector("h3")?.textContent.trim() || "Select a volume";
+      options.replaceChildren();
+      volumes.forEach(volume => {
+        const row = document.createElement("div");
+        row.className = "volume-option-row";
+        const option = document.createElement("a");
+        option.className = "volume-option";
+        option.href = volume.url;
+        const addCoverFallback = () => {
+          const fallback = document.createElement("span");
+          fallback.className = "volume-option-art-fallback";
+          fallback.setAttribute("aria-hidden", "true");
+          fallback.textContent = "TIDEWRITTEN · VOL. " + volume.number;
+          option.prepend(fallback);
+          option.classList.remove("no-cover");
+        };
+        if (volume.coverImage) {
+          const cover = document.createElement("img");
+          cover.src = volume.coverImage;
+          cover.alt = "";
+          cover.setAttribute("aria-hidden", "true");
+          cover.loading = "lazy";
+          cover.decoding = "async";
+          cover.addEventListener("error", () => {
+            cover.remove();
+            addCoverFallback();
+          }, { once: true });
+          option.append(cover);
+        } else {
+          addCoverFallback();
+        }
+        const copy = document.createElement("span");
+        copy.className = "volume-option-copy";
+        const label = document.createElement("small");
+        label.textContent = "Volume " + volume.number;
+        const name = document.createElement("strong");
+        name.textContent = volume.title;
+        copy.append(label, name);
+        if (volume.synopsis) {
+          const synopsis = document.createElement("span");
+          synopsis.className = "volume-option-synopsis";
+          synopsis.textContent = volume.synopsis;
+          copy.append(synopsis);
+        }
+        option.append(copy);
+        row.append(option);
+        if (bookshelf && volume.path) {
+          const controls = document.createElement("div");
+          controls.className = "volume-option-bookshelf";
+          controls.append(bookshelf.makeStatusControl(volume.path, volume.title), bookshelf.makeFavoriteButton(volume.path));
+          row.append(controls);
+        }
+        options.append(row);
+      });
+      if (typeof dialog.showModal === "function") {
+        card.setAttribute("aria-expanded", "true");
+        dialog.showModal();
+        options.querySelector("a")?.focus();
+      } else {
+        const choice = window.prompt("Choose a volume:\\n" + volumes.map((v, i) => (i + 1) + ". Vol. " + v.number + " — " + v.title).join("\\n"));
+        const index = Number(choice) - 1;
+        if (Number.isInteger(index) && volumes[index]) window.location.href = volumes[index].url;
+      }
+    };
+    card.addEventListener("click", event => {
+      if (!event.target.closest("a")) openChooser();
+    });
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openChooser();
+      }
+    });
+  });
+})();
+</script>
+</SiteLayout>

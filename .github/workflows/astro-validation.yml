@@ -1,0 +1,70 @@
+name: Tidewritten Astro validation
+
+on:
+  push:
+    branches:
+      - migration/astro-cloudflare
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tidewritten-astro-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Type-check and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Synchronize npm lockfile
+        run: npm install --package-lock-only --no-audit --no-fund
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Audit story metadata, routes, and assets
+        run: npm run audit:content
+      - name: Commit generated npm lockfile on migration branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/migration/astro-cloudflare'
+        run: |
+          if ! git diff --quiet -- package-lock.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add package-lock.json
+            git commit -m 'Refresh npm dependency lockfile'
+            git push
+          fi
+      - name: Astro and TypeScript checks
+        run: npm run check
+      - name: Build static site
+        env:
+          PUBLIC_BUILD_VERSION: ${{ github.sha }}
+        run: npm run build
+      - name: Verify every generated story route and canonical tag
+        run: node scripts/verify-build.mjs
+      - name: Verify generated output
+        run: |
+          test -f dist/index.html
+          test -f dist/home/index.html
+          test -f dist/library/index.html
+          test -f dist/about/index.html
+          test -f dist/404.html
+      - name: Install Chromium for browser tests
+        run: npx playwright install chromium
+      - name: Run browser acceptance tests
+        run: npm run test:e2e
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tidewritten-astro-dist
+          path: dist/
+          if-no-files-found: error

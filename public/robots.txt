@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tidewritten.gcr4cked.dpdns.org/sitemap.xml

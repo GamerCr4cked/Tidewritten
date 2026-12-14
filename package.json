@@ -1,0 +1,26 @@
+{
+  "name": "tidewritten",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "audit:content": "node scripts/audit-content.mjs",
+    "cf:deploy": "cf deploy ./dist",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "astro": "^7.5.1",
+    "gray-matter": "^4.0.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.3",
+    "cf": "1.1.0",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^22.15.3"
+  }
+}

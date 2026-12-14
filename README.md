@@ -1,0 +1,56 @@
+# Tidewritten 2.0
+
+Tidewritten is being transferred from Jekyll/GitHub Pages to Astro + TypeScript on Cloudflare Workers Static Assets.
+
+**This is a technology-only migration, not a redesign.** The original site on `main` is the visual and behavioral source of truth. The migrated site must retain the original pages, reader layout, controls, typography, colours, artwork, responsive behavior, animations, and interactions. Any design changes belong to a separate phase and require a separate request.
+
+**Migration status:** implementation is in progress on `migration/astro-cloudflare`. Production cutover remains blocked until the original experience has passed route, content, visual-parity, browser-storage, accessibility, and Cloudflare preview checks. Preview deployments use a separate Worker; production DNS and the current canonical hostname remain untouched.
+
+## Technology
+
+- Astro static-site generation
+- TypeScript browser modules
+- gray-matter for existing YAML front matter
+- Cloudflare Workers Static Assets for edge delivery
+- GitHub Actions for validation and preview deployment
+
+## Technology mapping
+
+- Jekyll layouts and page rendering → Astro layouts and routes.
+- Liquid metadata and loops → typed catalogue data and Astro rendering.
+- Original global stylesheet → retained unchanged as `public/assets/css/style.css`.
+- Original reader stylesheet → retained unchanged as `public/assets/css/reader.css`.
+- Original Library styles → retained unchanged in `src/styles/legacy-library.css`.
+- Browser-side behavior → TypeScript ports that preserve the original interaction contracts.
+
+## Local development
+
+Requires Node.js 22 or newer.
+
+```sh
+npm install
+npm run dev
+npm run check
+npm run audit:content
+npm run build
+npm run test:e2e
+npm run preview
+```
+
+Build output: `dist/`.
+
+## Content model
+
+The original English, Hinglish, and Banglish HTML edition files are kept as source content under `src/content/editions/`. Their front matter and chapter body are retained. Astro builds one static route for each edition, and the reader loads alternate language editions in place while keeping the canonical English URL.
+
+## Preservation requirements
+
+- Do not rewrite story prose, translations, titles, chapter headings, or character names as part of the framework migration.
+- Keep every published edition, public permalink, legacy redirect, and chapter anchor.
+- Preserve the complete original page structure and appearance; do not introduce redesigns or new visual features.
+- Preserve original reader controls, menus, responsive behavior, animations, transitions, and easing.
+- Keep local browser-storage keys and data contracts compatible.
+- Keep per-volume language memory and canonical volume identity.
+- Keep production hosting and DNS unchanged until all acceptance checks pass and the owner explicitly approves cutover.
+
+See [docs/MIGRATION.md](docs/MIGRATION.md) for the parity checklist and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for preview, cutover, and rollback procedures.

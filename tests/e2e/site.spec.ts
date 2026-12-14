@@ -1,0 +1,134 @@
+import { test, expect } from "@playwright/test";
+
+const englishPath = "/book/Meet-Again-Trilogy-Vol.1/";
+const hinglishPath = "/book/hinglish/Meet-Again-Trilogy-Vol.1/";
+const canonical = englishPath;
+const shelfKey = "tidewritten-personal-bookshelf-v1";
+const progressKey = "tidewritten-reading-progress-v1";
+
+test("Original Home page retains its rotating featured title and recent-reading section", async ({ page }) => {
+  await page.goto("/home/");
+  await expect(page.getByRole("heading", { name: /explore stories across genres/i })).toBeVisible();
+  const title = page.locator("#randomStoryTitle");
+  const before = await title.textContent();
+  await page.locator("#randomStoryNext").click();
+  await expect(title).not.toHaveText(before || "");
+  await expect(page.locator("#recentlyRead")).toBeHidden();
+});
+
+test("Original Library filters series and opens the original volume chooser", async ({ page }) => {
+  await page.goto("/library/");
+  await page.locator("#librarySearch").fill("Meet Again Trilogy");
+  const opener = page.locator("[data-volume-series]").filter({ hasText: "Meet Again Trilogy" });
+  await expect(opener).toBeVisible();
+  await opener.click();
+  const dialog = page.locator("#volumeDialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /volume 1/i })).toBeVisible();
+  await page.locator("#closeVolumeDialog").click();
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+});
+
+test("Reader switches language in place and remembers the choice per volume", async ({ page }) => {
+  await page.goto(englishPath);
+  await page.locator("#translateToggle").click();
+  await page.locator('#languageMenu .language-option[data-language="hinglish"]').click();
+  await expect(page.locator("#story-content")).toContainText("Akito Mori ke paas college survive karne ka ek fixed system tha");
+  await expect(page).toHaveURL(/\/book\/Meet-Again-Trilogy-Vol\.1\/$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi-Latn");
+  await page.reload();
+  await expect(page.locator('#languageMenu .language-option[data-language="hinglish"]')).toHaveClass(/is-selected/);
+  await expect(page.locator("#story-content")).toContainText("Akito Mori ke paas college survive karne ka ek fixed system tha");
+});
+
+test("Direct translation URLs remain available but normalize to the canonical English URL", async ({ page }) => {
+  await page.goto(hinglishPath);
+  await expect(page).toHaveURL(new RegExp("Meet-Again-Trilogy-Vol\\.1/$"));
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi-Latn");
+  await expect(page.locator("#story-content")).toContainText("Akito Mori ke paas");
+});
+
+test("Legacy bookshelf records, status, and favorite state remain compatible", async ({ page }) => {
+  await page.addInitScript(({ key, path }) => {
+    if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({
+      version: 1,
+      books: { [path]: { status: "want-to-read", favorite: true, updatedAt: 1730000000000 } }
+    }));
+  }, { key: shelfKey, path: canonical });
+  await page.goto(englishPath);
+  await expect(page.locator("#readerStatus")).toHaveValue("want-to-read");
+  await expect(page.locator("#readerFavorite")).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#readerStatus").selectOption("currently-reading");
+  await page.locator("#readerFavorite").click();
+  const storedShelf = await page.evaluate(key => JSON.parse(localStorage.getItem(key) || "null"), shelfKey);
+  expect(storedShelf.books[canonical].status).toBe("currently-reading");
+  await expect(page.locator("#readerFavorite")).toHaveAttribute("aria-pressed", "false");
+  await page.goto("/bookshelf/");
+  await expect(page.locator("#bookshelfTotal")).toHaveText("1");
+  await expect(page.locator("#bookshelfReading")).toHaveText("1");
+  await expect(page.locator("#bookshelfFavorites")).toHaveText("0");
+  await expect(page.locator(".bookshelf-book")).toContainText("Meet Again Trilogy Vol.1");
+});
+
+test("Reader progress resumes from the saved position", async ({ page }) => {
+  await page.addInitScript(({ key, path }) => {
+    localStorage.setItem(key, JSON.stringify({
+      url: path, title: "Somewhere Between Friends and Love", scrollY: 900,
+      chapterId: "chapter-2", chapterTitle: "A Habit Called Mio", updatedAt: Date.now()
+    }));
+  }, { key: progressKey, path: canonical });
+  await page.goto(englishPath + "?resume=1");
+  await page.waitForFunction(() => window.scrollY > 300);
+  const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key) || "null"), progressKey);
+  expect(saved.url).toBe(canonical);
+  expect(saved.chapterTitle).toBeTruthy();
+});
+
+test("Mobile reader controls collapse and expand using the original mobile menu", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(englishPath);
+  const toggle = page.locator("#mobileMenuToggle");
+  const panel = page.locator("#mobileReaderMenu");
+  await expect(toggle).toBeVisible();
+  await expect(panel).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(panel).toBeVisible();
+});
+
+test("Statistics page reads browser-local metrics and reset leaves reading progress alone", async ({ page }) => {
+  await page.addInitScript(({ statsKey, progressStorageKey, path }) => {
+    if (!localStorage.getItem("__tw_test_stats_seeded")) {
+      localStorage.setItem("__tw_test_stats_seeded", "1");
+      localStorage.setItem(statsKey, JSON.stringify({
+      version: 2,
+      totalReadingMs: 3600000,
+      chapters: { [path]: { "chapter-1": { title: "Chapter One", completedAt: Date.now() }, "chapter-2": { title: "Chapter Two", completedAt: Date.now() } } },
+      volumes: { [path]: { title: "Somewhere Between Friends and Love", chapterCount: 2 } },
+      activity: {}, chapterReadingMs: {}
+      }));
+    }
+    if (!localStorage.getItem("__tw_test_progress_seeded")) {
+      localStorage.setItem("__tw_test_progress_seeded", "1");
+      localStorage.setItem(progressStorageKey, JSON.stringify({ url: path, title: "Saved progress", scrollY: 500, updatedAt: Date.now() }));
+    }
+  }, { statsKey: "tidewritten-reading-stats-v1", progressStorageKey: progressKey, path: canonical });
+  await page.goto("/reading-stats/");
+  await expect(page.locator("#statTime")).toHaveText("1h 0m");
+  await expect(page.locator("#statChapters")).toHaveText("2");
+  await expect(page.locator("#statVolumes")).toHaveText("1");
+  page.on("dialog", dialog => dialog.accept());
+  await page.getByRole("button", { name: /clear reading statistics/i }).click();
+  await expect(page.locator("#statTime")).toHaveText("0m");
+  const progress = await page.evaluate(key => localStorage.getItem(key), progressKey);
+  expect(progress).not.toBeNull();
+});
+
+test("Legacy Coming Soon URL redirects and unknown routes show the original 404 page", async ({ page }) => {
+  await page.goto("/coming-soon.html");
+  await expect(page).toHaveURL(/\/coming-soon\/$/);
+  await expect(page.getByRole("heading", { name: /coming soon/i })).toBeVisible();
+  await page.goto("/this-route-does-not-exist/");
+  await expect(page.getByRole("heading", { name: /this page isn't here/i })).toBeVisible();
+});

@@ -1,0 +1,28 @@
+{
+  "extends": "astro/tsconfigs/strictest",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "src/*"
+      ]
+    },
+    "allowJs": false,
+    "checkJs": false
+  },
+  "include": [
+    ".astro/types.d.ts",
+    "src/**/*",
+    "cloudflare.config.ts",
+    "playwright.config.ts",
+    "tests/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "assets",
+    "bin",
+    "stories",
+    "translation"
+  ]
+}

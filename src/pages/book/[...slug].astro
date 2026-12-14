@@ -1,0 +1,207 @@
+---
+import ReaderLayout from "../../layouts/ReaderLayout.astro";
+import { getEditions, getEditionsForBook, getEnglishBooks, getPresentation } from "../../lib/catalog";
+
+export function getStaticPaths() {
+  return getEditions().map(edition => ({
+    params: { slug: edition.url.replace(/^\/book\//, "").replace(/\/$/, "") },
+    props: { edition }
+  }));
+}
+
+const { edition } = Astro.props;
+const siblings = getEditionsForBook(edition.canonicalUrl);
+const presentation = getPresentation(edition);
+const volumes = getEnglishBooks()
+  .filter(book => book.series === edition.series)
+  .sort((a, b) => a.volume - b.volume);
+const previous = volumes.find(book => book.volume === edition.volume - 1);
+const next = volumes.find(book => book.volume === edition.volume + 1);
+const language = edition.language === "en" ? "english" : edition.language;
+const translations = siblings.filter(item => item.language !== "en" && item.language !== "english");
+const illustrations = presentation.illustrations.filter(item =>
+  item.image.startsWith("/assets/images/illustrations/") &&
+  !item.image.includes("..") &&
+  !item.image.startsWith("//")
+);
+---
+<ReaderLayout title={edition.title} description={presentation.tagline || presentation.synopsis} htmlLang={edition.htmlLang} canonical={edition.canonicalUrl}>
+  <div class="reading-edge-fade reading-edge-fade-top" aria-hidden="true"></div>
+  <div class="reading-edge-fade reading-edge-fade-bottom" aria-hidden="true"></div>
+
+  <aside class="reader-panel" aria-label="Reader controls">
+    <a class="brand" href="/">Tidewritten</a>
+    <a class="panel-back" href="/library/">← Back to Library</a>
+
+    <div class="language-picker" id="languagePicker">
+      <button class="translate-toggle" id="translateToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="languageMenu">
+        <span class="translate-leading">
+          <svg class="translate-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg>
+          <span>Translate</span>
+        </span>
+        <span class="translate-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div class="language-menu" id="languageMenu" role="menu" hidden>
+        <div class="language-menu-heading">STORY LANGUAGE</div>
+        <a class={"language-option" + (language === "english" ? " is-selected" : "")} data-language="english" data-language-label="English (Original)" data-html-lang="en" href={edition.canonicalUrl} role="menuitem" aria-current={language === "english" ? "page" : undefined}>
+          <span>English <small>Original</small></span><span class="language-check" aria-hidden="true">✓</span>
+        </a>
+        {translations.map(item => (
+          <a class={"language-option" + (item.language === language ? " is-selected" : "")} data-language={item.language} data-language-label={item.languageLabel} data-html-lang={item.htmlLang} href={item.url} role="menuitem" aria-current={item.language === language ? "page" : undefined}>
+            <span>{item.languageLabel}</span><span class="language-check" aria-hidden="true">✓</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <details class="reader-settings reader-settings-desktop">
+      <summary class="translate-toggle customize-toggle">
+        <span class="translate-leading">
+          <svg class="translate-globe customize-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"></path></svg>
+          <span>Customize</span>
+        </span>
+        <span class="translate-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="reader-settings-grid">
+        <label>Reader theme<select data-reader-pref="theme"><option value="ocean">Ocean</option><option value="midnight">Midnight</option><option value="pearl">Pearl</option></select></label>
+        <label>Accent color<input type="color" data-reader-pref="accent" value="#8edbd4" aria-label="Choose accent color"></label>
+        <label>Line spacing<select data-reader-pref="line"><option value="1.7">Compact</option><option value="1.85">Comfortable</option><option value="1.95">Default</option><option value="2.15">Relaxed</option></select></label>
+        <label>Reading width<select data-reader-pref="width"><option value="640">Narrow</option><option value="720">Default</option><option value="820">Wide</option><option value="920">Extra wide</option></select></label>
+        <div class="reader-settings-text-size">
+          <div class="text-size-label">Text size</div>
+          <div class="tool-buttons">
+            <button type="button" id="larger" data-size-change="1" aria-label="Increase text size" title="Increase text size">A+</button>
+            <button type="button" id="smaller" data-size-change="-1" aria-label="Decrease text size" title="Decrease text size">A−</button>
+          </div>
+        </div>
+        <button class="reader-settings-reset" type="button" data-reader-reset aria-label="Reset all reader settings" title="Reset all reader settings">Reset all</button>
+      </div>
+    </details>
+
+    <div class="panel-divider"></div>
+    <div class="reading-progress">
+      <div class="progress-label"><span>Reading progress</span><span class="reading-percentage" id="readingPercentage">0%</span></div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="readingProgressFill"></div></div>
+    </div>
+
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="mobileReaderMenu">
+      <span>Reading controls</span><span class="translate-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="mobile-reader-menu" id="mobileReaderMenu" hidden>
+      <a class="panel-back" href="/library/">← Back to Library</a>
+      <div class="language-picker" id="mobileLanguagePicker">
+        <button class="translate-toggle" id="mobileTranslateToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mobileLanguageMenu">
+          <span class="translate-leading">
+            <svg class="translate-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg>
+            <span>Translate</span>
+          </span>
+          <span class="translate-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="language-menu" id="mobileLanguageMenu" role="menu" hidden>
+          <div class="language-menu-heading">STORY LANGUAGE</div>
+          <a class={"language-option" + (language === "english" ? " is-selected" : "")} data-language="english" data-language-label="English (Original)" data-html-lang="en" href={edition.canonicalUrl} role="menuitem" aria-current={language === "english" ? "page" : undefined}>
+            <span>English <small>Original</small></span><span class="language-check" aria-hidden="true">✓</span>
+          </a>
+          {translations.map(item => (
+            <a class={"language-option" + (item.language === language ? " is-selected" : "")} data-language={item.language} data-language-label={item.languageLabel} data-html-lang={item.htmlLang} href={item.url} role="menuitem" aria-current={item.language === language ? "page" : undefined}>
+              <span>{item.languageLabel}</span><span class="language-check" aria-hidden="true">✓</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <details class="reader-settings reader-settings-mobile">
+        <summary class="translate-toggle customize-toggle">
+          <span class="translate-leading">
+            <svg class="translate-globe customize-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"></path></svg>
+            <span>Customize</span>
+          </span>
+          <span class="translate-chevron" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="reader-settings-grid">
+          <label>Reader theme<select data-reader-pref="theme"><option value="ocean">Ocean</option><option value="midnight">Midnight</option><option value="pearl">Pearl</option></select></label>
+          <label>Accent color<input type="color" data-reader-pref="accent" value="#8edbd4" aria-label="Choose accent color"></label>
+          <label>Line spacing<select data-reader-pref="line"><option value="1.7">Compact</option><option value="1.85">Comfortable</option><option value="1.95">Default</option><option value="2.15">Relaxed</option></select></label>
+          <label>Reading width<select data-reader-pref="width"><option value="640">Narrow</option><option value="720">Default</option><option value="820">Wide</option><option value="920">Extra wide</option></select></label>
+          <div class="reader-settings-text-size">
+            <div class="text-size-label">Text size</div>
+            <div class="tool-buttons">
+              <button type="button" id="mobileLarger" data-size-change="1" aria-label="Increase text size">A+</button>
+              <button type="button" id="mobileSmaller" data-size-change="-1" aria-label="Decrease text size">A−</button>
+            </div>
+          </div>
+          <button class="reader-settings-reset" type="button" data-reader-reset aria-label="Reset all reader settings" title="Reset all reader settings">Reset all</button>
+        </div>
+      </details>
+      <div class="reading-progress">
+        <div class="progress-label"><span>Reading progress</span><span class="reading-percentage" id="mobileReadingPercentage">0%</span></div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="mobileReadingProgressFill"></div></div>
+      </div>
+    </div>
+  </aside>
+
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Toggle light/dark theme">☼</button>
+  <div class="mobile-progress" id="mobileProgress" aria-label="Reading progress">0%</div>
+
+  <section class="hero">
+    <h1 class="eyebrow">{edition.series}</h1>
+    <p class="volume-number">Volume {edition.volume}</p>
+    <div class="title-divider" aria-hidden="true">✦</div>
+    <p class="book-title">{edition.bookTitle}</p>
+    <p class="tagline" id="readerTagline">{presentation.tagline}</p>
+    <div class="hero-rule"></div>
+  </section>
+
+  <main class="reader-shell" data-reader data-canonical-path={edition.canonicalUrl} data-edition-url={edition.url} data-language={language} data-book-title={edition.title} data-series={edition.series} data-volume={edition.volume}>
+    <div class="volume-note" id="readerVolumeNote">{edition.genre} <span aria-hidden="true">·</span> {edition.readingNote || "A light-novel edition"}</div>
+    <section class={"volume-introduction" + (!presentation.cover ? " no-cover" : "")} id="volumeIntroduction" aria-label="Volume introduction" hidden={!presentation.cover && !presentation.seriesDescription && !presentation.synopsis}>
+      {presentation.cover && (
+        <figure class="volume-cover" id="volumeCover">
+          <img src={presentation.cover} alt={presentation.coverAlt || ""} loading="eager" decoding="async"/>
+          <span class="volume-cover-fallback" aria-hidden="true">{edition.series}<small>Volume {edition.volume}</small></span>
+        </figure>
+      )}
+      <div class="volume-introduction-copy">
+        <section class="presentation-block" id="seriesDescriptionSection" data-presentation-section hidden={!presentation.seriesDescription}>
+          <h2>About the series</h2><p id="seriesDescription">{presentation.seriesDescription}</p>
+        </section>
+        <section class="presentation-block" id="volumeSynopsisSection" data-presentation-section hidden={!presentation.synopsis}>
+          <h2>About this volume</h2><p id="volumeSynopsis">{presentation.synopsis}</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="reader-bookshelf" id="readerBookshelf" data-bookshelf-path={edition.canonicalUrl} aria-label="Personal bookshelf">
+      <div class="reader-bookshelf-heading"><strong>My Bookshelf</strong><span>Saved only in this browser</span></div>
+      <div class="reader-bookshelf-controls" id="readerBookshelfControls">
+        <label class="bookshelf-status-control"><span>Reading status</span>
+          <select id="readerStatus" aria-label={"Reading status for " + edition.title}>
+            <option value="">Not started</option><option value="want-to-read">Want to Read</option><option value="currently-reading">Currently Reading</option><option value="completed">Completed</option>
+          </select>
+        </label>
+        <button class="bookshelf-favorite" id="readerFavorite" type="button" aria-pressed="false">☆ Add to favorites</button>
+      </div>
+      <p class="reader-bookshelf-note">Your reading status and favorites stay in this browser profile. They are not synced across devices.</p>
+      <p class="reader-bookshelf-unavailable" id="readerBookshelfUnavailable" hidden>Bookshelf storage is unavailable or contains unreadable data. Existing data has been left untouched.</p>
+    </section>
+
+    <article class="story-content" id="story-content" set:html={edition.content}></article>
+
+    <section class="illustration-gallery" id="supplementaryIllustrations" hidden aria-labelledby="illustrationGalleryHeading">
+      <h2 id="illustrationGalleryHeading">Illustrations</h2><div class="illustration-gallery-grid" id="illustrationGalleryGrid"></div>
+    </section>
+    <script type="application/json" id="readerIllustrationData" set:html={JSON.stringify(illustrations).replace(/</g, "\\u003c")}></script>
+
+    <section class="author-note-section" id="authorNoteSection" data-presentation-section hidden={!presentation.authorNote} aria-labelledby="authorNoteHeading">
+      <h2 id="authorNoteHeading">Author's note</h2><p class="author-note-copy" id="authorNote">{presentation.authorNote}</p>
+    </section>
+
+    <nav class="volume-navigation" id="volumeNavigation" aria-label="Volume navigation">
+      <a class="volume-nav-link" id="previousVolume" href={previous?.url || "#"} hidden={!previous}><span>← Previous volume</span><strong>{previous ? "Vol. " + previous.volume + " · " + previous.title : ""}</strong></a>
+      <a class="volume-nav-link next" id="nextVolume" href={next?.url || "#"} hidden={!next}><span>Next volume →</span><strong>{next ? "Vol. " + next.volume + " · " + next.title : ""}</strong></a>
+    </nav>
+
+    <div class="endnote"><div class="end-mark">End of Volume {edition.volume}</div><p id="closingNote">{presentation.closingNote || "End of volume."}</p></div>
+  </main>
+  <footer class="footer">Tidewritten · Light novels and original stories.</footer>
+  <script>import "../../scripts/reader.ts";</script>
+</ReaderLayout>
