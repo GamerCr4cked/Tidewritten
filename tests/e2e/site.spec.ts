@@ -186,7 +186,7 @@ test("Reading-data backup exports supported local data and safely restores it", 
     page.waitForEvent("download"),
     page.locator("#exportReadingData").click()
   ]);
-  expect(download.suggestedFilename()).toMatch(/^tidewritten-backup-.*\\.json$/);
+  expect(download.suggestedFilename()).toMatch(/^tidewritten-backup-.*\.json$/);
   const backupPath = await download.path();
   expect(backupPath).toBeTruthy();
   const fs = await import("node:fs/promises");
@@ -202,12 +202,13 @@ test("Reading-data backup exports supported local data and safely restores it", 
     localStorage.setItem("theme", "dark");
   });
   page.on("dialog", dialog => dialog.accept());
+  const restoredNavigation = page.waitForEvent("framenavigated");
   await page.locator("#readingDataFile").setInputFiles({
     name: "tidewritten-backup.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(exported))
   });
-  await expect(page.locator("#readingDataStatus")).toContainText("restored");
+  await restoredNavigation;
   const restored = await page.evaluate(() => ({
     shelf: JSON.parse(localStorage.getItem("tidewritten-personal-bookshelf-v1") || "null"),
     progress: JSON.parse(localStorage.getItem("tidewritten-reading-progress-v1") || "null"),
