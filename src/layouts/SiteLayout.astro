@@ -11,6 +11,8 @@ const canonicalUrl=new URL(canonical,Astro.site||"https://tidewritten.gcr4cked.d
   <meta name="description" content={description}>
   <meta name="tidewritten-build" content={import.meta.env.PUBLIC_BUILD_VERSION || "dev"}>
   <link rel="canonical" href={canonicalUrl}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="icon" type="image/png" href="/icon.png">
   <title>{title} | Tidewritten</title>
