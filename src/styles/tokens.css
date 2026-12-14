@@ -12,5 +12,6 @@
   --font-sans: "DM Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: "Manrope", Inter, sans-serif;
   --font-reading: "Literata", Georgia, serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
   --shadow-tide: 0 0 24px rgba(54, 228, 232, .18);
 }
