@@ -28,6 +28,7 @@ BOOKSHELF AND LIBRARY
 
 ENGINEERING
 - Use Astro components and focused TypeScript modules; avoid recreating a monolithic layout.
+- Use Tailwind CSS 4 utilities and theme tokens as the primary styling system. Keep custom CSS focused on complex story presentation, artwork, animations, and other genuinely specialized effects.
 - Keep accessible labels, keyboard focus, reduced-motion support, semantic HTML, and responsive layouts.
 - Validate all local image paths and preserve the CSS artwork fallback.
 - Run npm run check and npm run build before committing.
