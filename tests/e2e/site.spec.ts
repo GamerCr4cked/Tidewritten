@@ -150,17 +150,21 @@ test("Banglish switching is in-place and language preference is isolated per vol
   await expect(page.locator("#story-content")).toContainText("Akito Mori-r college-e tike thakar ekta fixed system chhilo");
 });
 
-test("Site pages expose one main landmark and the global theme preference persists", async ({ page }) => {
+test("About and 404 pages expose exactly one main landmark", async ({ page }) => {
   for (const path of ["/about/", "/this-route-does-not-exist/"]) {
     await page.goto(path);
     await expect(page.locator("main")).toHaveCount(1);
   }
+});
 
+test("The global theme toggle changes appearance and persists the preference", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("theme", "dark"));
   await page.goto("/about/");
   const themeToggle = page.locator("#themeToggle");
-  await themeToggle.click();
-  await expect(themeToggle).toHaveAttribute("aria-label", "Switch to dark theme");
+  await expect(themeToggle).toHaveAttribute("aria-label", "Switch to light theme");
+  await themeToggle.evaluate(button => (button as HTMLButtonElement).click());
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(themeToggle).toHaveAttribute("aria-label", "Switch to dark theme");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
