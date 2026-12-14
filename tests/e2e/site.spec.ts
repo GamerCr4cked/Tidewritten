@@ -158,7 +158,7 @@ test("About and 404 pages expose exactly one main landmark", async ({ page }) =>
 });
 
 test("The global theme toggle changes appearance and persists the preference", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+  await page.addInitScript(() => { if (!localStorage.getItem("theme")) localStorage.setItem("theme", "dark"); });
   await page.goto("/about/");
   const themeToggle = page.locator("#themeToggle");
   await expect(themeToggle).toHaveAttribute("aria-label", "Switch to light theme");
