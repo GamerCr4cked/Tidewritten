@@ -62,7 +62,7 @@ const datedVolumeCount = groups.flatMap(group => group.books).filter(book => boo
     {groups.map(group => {
       const Card = group.books.length === 1 ? "a" : "div";
       return (
-      <Card class="series-card" href={group.books.length === 1 ? group.books[0].url : undefined}
+      <Card class="series-card" href={group.books.length === 1 ? group.books[0]?.url : undefined}
         data-volume-series={group.books.length === 1 ? undefined : ""}
         role={group.books.length === 1 ? undefined : "button"}
         tabindex={group.books.length === 1 ? undefined : 0}
