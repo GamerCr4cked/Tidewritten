@@ -168,3 +168,67 @@ test("The global theme toggle changes appearance and persists the preference", a
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
+
+test("Reading-data backup exports supported local data and safely restores it", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("tidewritten-personal-bookshelf-v1", JSON.stringify({
+      version: 1,
+      books: { ["/book/Meet-Again-Trilogy-Vol.1/"]: { status: "currently-reading", favorite: true, updatedAt: 1730000000000 } }
+    }));
+    localStorage.setItem("tidewritten-reading-progress-v1", JSON.stringify({
+      url: "/book/Meet-Again-Trilogy-Vol.1/", title: "Somewhere Between Friends and Love", scrollY: 800, updatedAt: 1730000000000
+    }));
+    localStorage.setItem("theme", "light");
+    localStorage.setItem("unrelated-test-setting", "keep-me");
+  });
+  await page.goto("/bookshelf/");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator("#exportReadingData").click()
+  ]);
+  expect(download.suggestedFilename()).toMatch(/^tidewritten-backup-.*\.json$/);
+  const backupPath = await download.path();
+  expect(backupPath).toBeTruthy();
+  const fs = await import("node:fs/promises");
+  const exported = JSON.parse(await fs.readFile(backupPath!, "utf8"));
+  expect(exported.format).toBe("tidewritten-browser-backup");
+  expect(exported.data["tidewritten-personal-bookshelf-v1"]).toBeTruthy();
+  expect(exported.data["tidewritten-reading-progress-v1"]).toBeTruthy();
+  expect(exported.data.theme).toBe("light");
+
+  await page.evaluate(() => {
+    localStorage.removeItem("tidewritten-personal-bookshelf-v1");
+    localStorage.removeItem("tidewritten-reading-progress-v1");
+    localStorage.setItem("theme", "dark");
+  });
+  page.on("dialog", dialog => dialog.accept());
+  const restoredNavigation = page.waitForEvent("framenavigated");
+  await page.locator("#readingDataFile").setInputFiles({
+    name: "tidewritten-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(exported))
+  });
+  await restoredNavigation;
+  const restored = await page.evaluate(() => ({
+    shelf: JSON.parse(localStorage.getItem("tidewritten-personal-bookshelf-v1") || "null"),
+    progress: JSON.parse(localStorage.getItem("tidewritten-reading-progress-v1") || "null"),
+    theme: localStorage.getItem("theme"),
+    unrelated: localStorage.getItem("unrelated-test-setting")
+  }));
+  expect(restored.shelf.books["/book/Meet-Again-Trilogy-Vol.1/"].favorite).toBe(true);
+  expect(restored.progress.scrollY).toBe(800);
+  expect(restored.theme).toBe("light");
+  expect(restored.unrelated).toBe("keep-me");
+});
+
+test("Home featured rotation can be paused and respects reduced-motion preference", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/home/");
+  const title = page.locator("#randomStoryTitle");
+  const before = await title.textContent();
+  await page.waitForTimeout(5200);
+  await expect(title).toHaveText(before || "");
+  await page.locator("#randomStoryNext").click();
+  await expect(title).not.toHaveText(before || "");
+  await expect(page.locator("#randomStoryPause")).toBeVisible();
+});

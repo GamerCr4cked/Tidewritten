@@ -55,8 +55,8 @@ const homeSeriesData = groups.map(group => ({
       </a>
     </div>
     <div class="random-story-controls mt-[13px] flex items-center justify-between gap-[15px] text-[10px] text-[var(--text-muted)] max-[420px]:items-start max-[420px]:flex-col">
-      <span><span class="random-live-dot" aria-hidden="true"></span> Featured title updates every 5 seconds</span>
-      <button type="button" id="randomStoryNext">Show another title ↗</button>
+      <span><span class="random-live-dot" aria-hidden="true"></span> Featured title · changes every 5 seconds</span>
+      <div class="flex flex-wrap items-center gap-3"><button type="button" id="randomStoryPause" aria-pressed="false">Pause rotation</button><button type="button" id="randomStoryNext">Show another title ↗</button></div>
     </div>
     <div class="library-float-bar">
       <span class="library-float-icon" aria-hidden="true">〰</span>
@@ -168,7 +168,7 @@ const homeSeriesData = groups.map(group => ({
     {title:"The President's Last Rule",url:"/book/The-Student-Council-President-Hates-Everyone-Except-Apparently-Me-Vol.3/",genre:'STUDENT COUNCIL ROM-COM · FINAL VOL.',summary:'In the final volume, Kaito and Hanako confront the remaining secrets and decide what future they want together.',art:'sunset'}
 
   ];
-  var current=-1,timer=null,paused=false,reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current=-1,timer=null,paused=false,motion=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null,reduced=!!(motion&&motion.matches);
   function choose(){var n;if(stories.length<2)return 0;do{n=Math.floor(Math.random()*stories.length);}while(n===current);return n;}
   function paint(n){
     var s=stories[n];current=n;
@@ -193,7 +193,7 @@ const homeSeriesData = groups.map(group => ({
       window.requestAnimationFrame(function(){window.requestAnimationFrame(function(){card.classList.remove('story-enter-right');});});
     },460);
   }
-  function schedule(){window.clearInterval(timer);timer=window.setInterval(rotate,5000);}
+  function schedule(){window.clearInterval(timer);timer=null;if(!reduced&&!paused)timer=window.setInterval(rotate,5000);}
   paint(choose());schedule();
   card.addEventListener('click',function(event){
     var story=stories[current];
@@ -202,6 +202,9 @@ const homeSeriesData = groups.map(group => ({
     openVolumeChooser(story);
   });
   if(next)next.addEventListener('click',function(){rotate();schedule();});
+  var pauseButton=document.getElementById('randomStoryPause');
+  if(pauseButton)pauseButton.addEventListener('click',function(){paused=!paused;pauseButton.textContent=paused?'Resume rotation':'Pause rotation';pauseButton.setAttribute('aria-pressed',String(paused));schedule();});
+  if(motion){var onMotionChange=function(event){reduced=event.matches;schedule();};if(motion.addEventListener)motion.addEventListener('change',onMotionChange);else if(motion.addListener)motion.addListener(onMotionChange);}
   stage.addEventListener('mouseenter',function(){paused=true;});
   stage.addEventListener('mouseleave',function(){paused=false;});
   stage.addEventListener('focusin',function(){paused=true;});
