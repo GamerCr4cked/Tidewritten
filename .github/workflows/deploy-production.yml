@@ -1,0 +1,70 @@
+name: Tidewritten production deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tidewritten-production
+  cancel-in-progress: false
+
+jobs:
+  validate-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Audit story content
+        run: npm run audit:content
+
+      - name: Type-check project
+        run: npm run check
+
+      - name: Build static site
+        env:
+          PUBLIC_BUILD_VERSION: ${{ github.sha }}
+        run: npm run build
+
+      - name: Verify generated routes
+        run: node scripts/verify-build.mjs
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser acceptance tests
+        run: npm run test:e2e
+
+      - name: Deploy production Worker
+        run: npx --yes wrangler@4 deploy
+
+      - name: Verify Worker deployment
+        env:
+          BASE_URL: https://tidewritten.gamercr4cked.workers.dev
+        run: |
+          for attempt in $(seq 1 24); do
+            if curl --fail --silent "$BASE_URL/" >/dev/null; then
+              echo "Tidewritten production Worker is responding."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Tidewritten production Worker did not become available."
+          exit 1
