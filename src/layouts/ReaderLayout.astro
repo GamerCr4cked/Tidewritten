@@ -1,0 +1,25 @@
+---
+const { title = "Tidewritten", description = "", htmlLang = "en" } = Astro.props;
+---
+<!doctype html>
+<html lang={htmlLang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1823">
+  <meta name="description" content={description}>
+  <meta name="tidewritten-build" content={import.meta.env.PUBLIC_BUILD_VERSION || "dev"}>
+  <title>{title} | Tidewritten</title>
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="stylesheet" href="/assets/css/reader.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+  <script is:inline>
+    (function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();
+  </script>
+</head>
+<body>
+  <slot />
+</body>
+</html>
