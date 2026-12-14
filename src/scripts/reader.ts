@@ -206,7 +206,8 @@ if (!page) {
   const languageReady = setReaderLanguage(preferredLanguage, false);
   languageSelect?.addEventListener("change", () => { void setReaderLanguage(languageSelect.value, true); });
   const closeLanguageMenus = () => {
-    [["languageMenu", "translateToggle"], ["mobileLanguageMenu", "mobileTranslateToggle"]].forEach(([menuId, buttonId]) => {
+    const menus: Array<[string, string]> = [["languageMenu", "translateToggle"], ["mobileLanguageMenu", "mobileTranslateToggle"]];
+    menus.forEach(([menuId, buttonId]) => {
       const menu = document.getElementById(menuId);
       const button = document.getElementById(buttonId);
       if (menu) menu.hidden = true;
