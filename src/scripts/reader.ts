@@ -311,13 +311,15 @@ if (!page) {
     paintThemeButton();
   });
 
-  const defaultPreferences = { theme: "ocean", accent: "default", line: "1.95", width: "720" };
+  type ReaderPreferences = { theme: string; accent: string; line: string; width: string };
+  type RGB = [number, number, number];
+  const defaultPreferences: ReaderPreferences = { theme: "ocean", accent: "default", line: "1.95", width: "720" };
   const allowed: Record<string, string[]> = {
     theme: ["ocean", "midnight", "pearl"],
     line: ["1.7", "1.85", "1.95", "2.15"],
     width: ["640", "720", "820", "920"]
   };
-  let preferences: Record<string, string> = { ...defaultPreferences };
+  let preferences: ReaderPreferences = { ...defaultPreferences };
   let size = 19;
   try {
     const stored = JSON.parse(localStorage.getItem(preferenceKey) || "null");
@@ -333,18 +335,20 @@ if (!page) {
     midnight: { dark: "#a8b9ff", light: "#536fc4" },
     pearl: { dark: "#e6bd79", light: "#9b6d2e" }
   };
-  const parseHexColor = (value: string) => {
+  const parseHexColor = (value: string): RGB | null => {
     const match = /^#([0-9a-f]{6})$/i.exec(value || "");
-    return match ? [parseInt(match[1].slice(0, 2), 16), parseInt(match[1].slice(2, 4), 16), parseInt(match[1].slice(4, 6), 16)] : null;
+    const hex = match?.[1];
+    if (!hex) return null;
+    return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)];
   };
-  const colorLuminance = (rgb: number[]) => {
-    const channels = rgb.map(value => {
+  const colorLuminance = (rgb: RGB) => {
+    const channels: RGB = rgb.map(value => {
       const channel = value / 255;
       return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
-    });
+    }) as RGB;
     return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
   };
-  const contrastRatio = (first: number[], second: number[]) => {
+  const contrastRatio = (first: RGB, second: RGB) => {
     const a = colorLuminance(first), b = colorLuminance(second);
     return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   };
@@ -352,7 +356,7 @@ if (!page) {
     const source = parseHexColor(value);
     if (!source) return value;
     const styles = getComputedStyle(root);
-    const backgrounds = ["--bg", "--panel"].map(name => parseHexColor(styles.getPropertyValue(name).trim())).filter((value): value is number[] => Boolean(value));
+    const backgrounds = ["--bg", "--panel"].map(name => parseHexColor(styles.getPropertyValue(name).trim())).filter((value): value is RGB => value !== null);
     if (!backgrounds.length) return value;
     const target = root.getAttribute("data-theme") === "light" ? 0 : 255;
     for (let step = 0; step <= 20; step++) {
