@@ -5,3 +5,5 @@
 
 /* Keep the mobile reader controls compact while desktop restores the floating panel. */
 @media(max-width:680px){.reader-tools-panel>label{width:auto}.reader-tools-panel .tool-spacer{display:none}.reader-tools-panel>button{flex:initial}}
+
+@media(max-width:680px){.reader-tools{position:sticky;top:8px;left:auto;width:100%;margin:0 0 12px;padding:8px;border-radius:13px;background:var(--panel)}.reader-tools-panel{display:none}.reader-tools.is-open .reader-tools-panel{display:flex}.reader-tools-panel>label{width:calc(50% - 5px);display:grid;gap:5px}.reader-panel-brand,.reader-panel-back{display:none}}
