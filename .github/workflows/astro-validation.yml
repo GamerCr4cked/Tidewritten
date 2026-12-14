@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - migration/astro-cloudflare
+      - refactor/tailwind-css-4
   pull_request:
     branches:
       - main
@@ -34,7 +35,7 @@ jobs:
       - name: Audit story metadata, routes, and assets
         run: npm run audit:content
       - name: Commit generated npm lockfile on migration branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/migration/astro-cloudflare'
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/migration/astro-cloudflare' || github.ref == 'refs/heads/refactor/tailwind-css-4')
         run: |
           if ! git diff --quiet -- package-lock.json; then
             git config user.name 'github-actions[bot]'

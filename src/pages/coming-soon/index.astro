@@ -2,16 +2,16 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 ---
 <SiteLayout title="Coming Soon" description="New stories are currently in development.">
-<div class="home-header">
-  <h1>Coming <span>Soon</span></h1>
-  <p>New stories are currently in development. Updates will be published here when they are ready.</p>
+<div class="home-header mb-[60px] text-center">
+  <h1 class="mb-3 font-editorial text-[3em] font-bold tracking-[-.5px] text-[var(--text-primary)]">Coming <span class="text-[var(--accent)]">Soon</span></h1>
+  <p class="mx-auto max-w-[480px] text-base leading-[1.6] text-[var(--text-secondary)]">New stories are currently in development. Updates will be published here when they are ready.</p>
 </div>
 
-<div class="category-grid">
-  <div class="category-card coming-soon-card">
-    <span class="cat-icon">✍️</span>
-    <h2>In Development</h2>
-    <p class="cat-desc">These stories are still being prepared for publication.</p>
+<div class="category-grid mt-10 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6">
+  <div class="category-card coming-soon-card relative overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-8 py-10 text-center text-inherit no-underline opacity-60 transition-all duration-300 before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-[linear-gradient(90deg,var(--accent),var(--dialogue-her))] before:opacity-0 before:content-[''] before:transition-opacity hover:border-[var(--border-light)] hover:bg-[var(--bg-card-hover)] hover:translate-y-0 hover:shadow-none hover:before:opacity-100">
+    <span class="cat-icon mb-4 block text-[2.5em]">✍️</span>
+    <h2 class="mb-2 font-editorial text-[1.6em] font-bold text-[var(--text-primary)]">In Development</h2>
+    <p class="cat-desc text-sm leading-[1.5] text-[var(--text-secondary)]">These stories are still being prepared for publication.</p>
   </div>
 </div>
 

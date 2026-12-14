@@ -8,24 +8,24 @@ const homeSeriesData = groups.map(group => ({
 }));
 ---
 <SiteLayout title="Home" description="Browse original light novels across romance, coming-of-age, friendship, drama, and speculative fiction." active="home">
-<div class="home-redesign">
-  <section class="float-hero" aria-labelledby="home-title">
+<div class="home-redesign relative isolate min-w-0 w-full max-w-full overflow-x-clip pb-2">
+  <section class="float-hero relative isolate grid grid-cols-[1.02fr_.98fr] items-center gap-[clamp(20px,4vw,54px)] min-h-[590px] border-b border-[var(--border)] py-[68px] pb-[65px] max-[900px]:min-h-[510px] max-[900px]:gap-[18px] max-[680px]:grid-cols-1 max-[680px]:min-h-0 max-[680px]:gap-0 max-[680px]:py-[53px] max-[680px]:pb-[55px]" aria-labelledby="home-title">
     <div class="float-field" aria-hidden="true">
       <span class="float-orb orb-a"></span><span class="float-orb orb-b"></span><span class="float-orb orb-c"></span>
       <span class="float-ring ring-a"></span><span class="float-ring ring-b"></span>
       <span class="float-speck speck-a">✦</span><span class="float-speck speck-b">·</span><span class="float-speck speck-c">✧</span>
     </div>
-    <div class="float-hero-copy">
+    <div class="float-hero-copy relative z-[2] max-w-[590px] max-[680px]:max-w-full">
       <p class="home-eyebrow"><span></span> ORIGINAL LIGHT NOVELS &amp; STORIES</p>
       <h1 id="home-title">Explore stories<br>across <em>genres.</em></h1>
-      <p class="home-lede">Browse original light novels featuring romance, friendship, coming-of-age, contemporary drama, and speculative fiction. Choose a series or start with a standalone volume.</p>
-      <div class="home-buttons">
-        <a class="home-button home-button-primary" href="/library/">Browse the Library <span aria-hidden="true">↗</span></a>
-        <a class="home-button home-button-quiet" href="#start-reading">Featured titles <span aria-hidden="true">↓</span></a>
+      <p class="home-lede max-w-[460px] text-[15px] leading-[1.9] text-[var(--text-secondary)] max-[680px]:max-w-[520px] max-[680px]:text-[14px]">Browse original light novels featuring romance, friendship, coming-of-age, contemporary drama, and speculative fiction. Choose a series or start with a standalone volume.</p>
+      <div class="home-buttons mt-[29px] flex flex-wrap items-center gap-[14px] max-[420px]:gap-[9px]">
+        <a class="home-button home-button-primary inline-flex min-h-[47px] items-center justify-center gap-[15px] rounded-full border border-[var(--accent)] px-[19px] text-xs font-bold no-underline transition-[transform,border-color,box-shadow,background] duration-[250ms] hover:-translate-y-[3px] max-[420px]:min-h-11 max-[420px]:px-[14px] max-[420px]:text-[11px]" href="/library/">Browse the Library <span aria-hidden="true">↗</span></a>
+        <a class="home-button home-button-quiet inline-flex min-h-[47px] items-center justify-center gap-[15px] rounded-full border border-[var(--border-light)] bg-[rgba(12,32,43,.3)] px-[19px] text-xs font-bold text-[var(--text-primary)] no-underline transition-[transform,border-color,box-shadow,background] duration-[250ms] hover:-translate-y-[3px] max-[420px]:min-h-11 max-[420px]:px-[14px] max-[420px]:text-[11px]" href="#start-reading">Featured titles <span aria-hidden="true">↓</span></a>
       </div>
       
     </div>
-    <div class="float-hero-art" aria-hidden="true">
+    <div class="float-hero-art relative isolate grid min-h-[390px] place-items-center max-[680px]:min-h-[310px] max-[680px]:mt-3 max-[420px]:min-h-[275px]" aria-hidden="true">
       <div class="float-water">
         <span class="water-layer layer-one"></span><span class="water-layer layer-two"></span><span class="water-layer layer-three"></span><span class="water-light"></span>
       </div>
@@ -37,15 +37,15 @@ const homeSeriesData = groups.map(group => ({
     <div class="hero-scroll-cue"><span>01</span><span class="scroll-line"></span><span>EXPLORE THE COLLECTION</span></div>
   </section>
 
-  <section class="home-section start-section" id="start-reading">
-    <div class="home-section-heading">
+  <section class="home-section start-section py-[82px] pb-[76px] pt-16 max-[680px]:py-[58px] max-[680px]:pb-[50px] max-[680px]:pt-[45px]" id="start-reading">
+    <div class="home-section-heading mb-[30px] flex items-end justify-between gap-7 max-[680px]:block">
       <div><p class="home-eyebrow">FEATURED TITLES</p><h2>Explore the <em>collection.</em></h2></div>
       <p>Browse a rotating selection of volumes from the Tidewritten catalogue.</p>
     </div>
-    <div class="random-story-stage" id="randomStoryStage" aria-live="polite" aria-atomic="true">
-      <a class="random-story-card" id="randomStoryCard" href="/library/">
-        <span class="random-story-art" id="randomStoryArt" aria-hidden="true"><span class="random-art-orb"></span><span class="random-art-ring"></span><span class="random-art-line"></span></span>
-        <span class="random-story-copy">
+    <div class="random-story-stage relative isolate min-h-[265px] overflow-hidden rounded-[22px] border border-[var(--border)] bg-[linear-gradient(115deg,var(--bg-secondary),var(--bg-card))] max-[680px]:min-h-0" id="randomStoryStage" aria-live="polite" aria-atomic="true">
+      <a class="random-story-card relative grid min-h-[265px] grid-cols-[minmax(180px,.72fr)_minmax(0,1.28fr)] items-stretch text-[var(--text-primary)] no-underline transition-[opacity,transform] duration-[420ms] ease-in-out max-[680px]:min-h-0 max-[680px]:grid-cols-1 max-[680px]:grid-rows-[155px_auto] max-[420px]:grid-rows-[135px_auto]" id="randomStoryCard" href="/library/">
+        <span class="random-story-art relative isolate block min-h-[265px] overflow-hidden bg-[radial-gradient(ellipse_at_50%_50%,rgba(54,228,232,.18),transparent_65%),linear-gradient(145deg,#102c3b,#081824)] max-[680px]:min-h-[155px] max-[420px]:min-h-[135px]" id="randomStoryArt" aria-hidden="true"><span class="random-art-orb"></span><span class="random-art-ring"></span><span class="random-art-line"></span></span>
+        <span class="random-story-copy flex min-w-0 flex-col items-start justify-center p-[clamp(25px,4vw,48px)] max-[680px]:px-5 max-[680px]:py-[22px] max-[420px]:px-[17px] max-[420px]:py-[19px]">
           <span class="random-story-kicker" id="randomStoryKicker">FEATURED TITLE</span>
           <strong id="randomStoryTitle">Finding your next story…</strong>
           <span class="random-story-summary" id="randomStorySummary">Select this title to view its volume.</span>
@@ -54,7 +54,7 @@ const homeSeriesData = groups.map(group => ({
         <span class="random-story-index" id="randomStoryIndex" aria-hidden="true">01</span>
       </a>
     </div>
-    <div class="random-story-controls">
+    <div class="random-story-controls mt-[13px] flex items-center justify-between gap-[15px] text-[10px] text-[var(--text-muted)] max-[420px]:items-start max-[420px]:flex-col">
       <span><span class="random-live-dot" aria-hidden="true"></span> Featured title updates every 5 seconds</span>
       <button type="button" id="randomStoryNext">Show another title ↗</button>
     </div>
@@ -66,21 +66,21 @@ const homeSeriesData = groups.map(group => ({
   </section>
 
   <section class="recently-read-section home-recent" id="recentlyRead" style="display:none;">
-    <div class="home-section-heading recent-heading"><div><p class="home-eyebrow">READING HISTORY</p><h2>Continue <em>reading.</em></h2></div><p>Reopen a title from your recent reading history on this browser.</p></div>
-    <div class="recently-read-list" id="recentlyReadList"></div>
+    <div class="home-section-heading recent-heading mb-[22px] flex items-end justify-between gap-7 max-[680px]:block"><div><p class="home-eyebrow">READING HISTORY</p><h2>Continue <em>reading.</em></h2></div><p>Reopen a title from your recent reading history on this browser.</p></div>
+    <div class="recently-read-list grid gap-[9px]" id="recentlyReadList"></div>
   </section>
 
   <section class="home-end-card">
     <span class="end-orb end-orb-one" aria-hidden="true"></span><span class="end-orb end-orb-two" aria-hidden="true"></span>
     <div><p class="home-eyebrow">TIDEWRITTEN</p><h2>Explore the<br><em>catalogue.</em></h2><p>Browse available volumes, read the usage guide, or learn more about the project.</p></div>
     <div class="home-end-links"><a href="/about/">About Tidewritten <span>↗</span></a><a href="/reading-guide/">Reader's guide <span>↗</span></a></div>
-  </section><dialog class="home-volume-dialog" id="homeVolumeDialog" aria-labelledby="homeVolumeDialogTitle">
-    <div class="home-volume-dialog-inner">
-      <div class="home-volume-dialog-head">
-        <div><h2 id="homeVolumeDialogTitle">Choose a volume</h2><p id="homeVolumeDialogDescription">Choose a volume to open.</p></div>
-        <button class="home-volume-dialog-close" id="closeHomeVolumeDialog" type="button" aria-label="Close volume chooser">×</button>
+  </section><dialog class="home-volume-dialog fixed inset-0 m-auto max-h-[min(80vh,700px)] w-[min(92vw,520px)] overflow-auto rounded-[22px] border border-[rgba(156,228,220,.3)] bg-[#0d202c] p-0 text-[#e9f1f2] shadow-[0_24px_100px_rgba(0,0,0,.55)]" id="homeVolumeDialog" aria-labelledby="homeVolumeDialogTitle">
+    <div class="home-volume-dialog-inner p-[26px]">
+      <div class="home-volume-dialog-head flex items-start justify-between gap-4">
+        <div><h2 class="mb-2 text-2xl leading-[1.25]" id="homeVolumeDialogTitle">Choose a volume</h2><p class="mb-5 text-[13px] text-[#a1b6bf]" id="homeVolumeDialogDescription">Choose a volume to open.</p></div>
+        <button class="home-volume-dialog-close h-[34px] w-[34px] shrink-0 cursor-pointer rounded-full border border-[rgba(160,218,215,.22)] bg-transparent text-[20px] text-[#e9f1f2]" id="closeHomeVolumeDialog" type="button" aria-label="Close volume chooser">×</button>
       </div>
-      <div class="home-volume-options" id="homeVolumeOptions"></div>
+      <div class="home-volume-options grid gap-[10px]" id="homeVolumeOptions"></div>
     </div>
   </dialog>
   <script type="application/json" id="homeSeriesData" set:html={JSON.stringify(homeSeriesData).replace(/</g, "\\u003c")}></script>
@@ -89,18 +89,7 @@ const homeSeriesData = groups.map(group => ({
 
 
   <style>
-    .home-volume-dialog{position:fixed;inset:0;margin:auto;max-height:min(80vh,700px);overflow:auto;width:min(92vw,520px);border:1px solid rgba(156,228,220,.3);border-radius:22px;padding:0;background:#0d202c;color:#e9f1f2;box-shadow:0 24px 100px rgba(0,0,0,.55)}
     .home-volume-dialog::backdrop{background:rgba(2,9,15,.72);backdrop-filter:blur(5px)}
-    .home-volume-dialog-inner{padding:26px}
-    .home-volume-dialog-head{display:flex;align-items:start;justify-content:space-between;gap:16px}
-    .home-volume-dialog h2{font-size:24px;line-height:1.25;margin:0 0 8px}
-    .home-volume-dialog p{color:#a1b6bf;font-size:13px;margin:0 0 20px}
-    .home-volume-dialog-close{border:1px solid rgba(160,218,215,.22);border-radius:50%;width:34px;height:34px;background:transparent;color:#e9f1f2;font-size:20px;cursor:pointer;flex:none}
-    .home-volume-options{display:grid;gap:10px}
-    .home-volume-option{display:block;border:1px solid rgba(160,218,215,.18);border-radius:12px;padding:14px 16px;color:#e9f1f2;text-decoration:none!important;background:rgba(255,255,255,.025)}
-    .home-volume-option:hover,.home-volume-option:focus-visible{border-color:#9ce4dc;background:rgba(156,228,220,.07);outline:none}
-    .home-volume-option small{display:block;color:#9ce4dc;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
-    .home-volume-option strong{font-weight:500;font-size:14px}
   </style>
 
 <script is:inline>
@@ -139,11 +128,13 @@ const homeSeriesData = groups.map(group => ({
     volumeOptions.replaceChildren();
     series.volumes.forEach(function(volume){
       var link=document.createElement('a');
-      link.className='home-volume-option';
+      link.className='home-volume-option block rounded-xl border border-[rgba(160,218,215,.18)] bg-white/[.025] px-4 py-[14px] text-[#e9f1f2] no-underline transition-colors hover:border-[#9ce4dc] hover:bg-[rgba(156,228,220,.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ce4dc]';
       link.href=volume.url;
       var label=document.createElement('small');
+      label.className='mb-1 block text-[10px] uppercase tracking-[.12em] text-[#9ce4dc]';
       label.textContent='Volume '+volume.number;
       var name=document.createElement('strong');
+      name.className='text-[14px] font-medium';
       name.textContent=volume.title;
       link.append(label,name);
       volumeOptions.append(link);
@@ -261,7 +252,7 @@ const homeSeriesData = groups.map(group => ({
       };
       var target=routes[String(h.slug||'')]||h.url||h.path||'/library/';
       if(!/^\//.test(target))target='/'+target;
-      return '<a href="'+safe(target)+'" class="recent-item"><span class="recent-title">'+safe(titles[String(h.slug||'')]||h.title||'Untitled story')+'</span><span class="recent-time">'+safe(ago)+' ↗</span></a>';
+      return '<a href="'+safe(target)+'" class="recent-item flex items-center justify-between gap-[15px] rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-[17px] py-[15px] text-[var(--text-primary)] no-underline transition-[border-color,transform] duration-200 hover:translate-x-[3px] hover:border-[var(--accent)]"><span class="recent-title text-[13px] font-semibold">'+safe(titles[String(h.slug||'')]||h.title||'Untitled story')+'</span><span class="recent-time whitespace-nowrap text-[11px] text-[var(--text-muted)]">'+safe(ago)+' ↗</span></a>';
     }).join('');
     section.style.display='';
   }catch(e){}

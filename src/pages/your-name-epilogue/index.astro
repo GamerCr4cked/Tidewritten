@@ -2,299 +2,279 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 ---
 <SiteLayout title="Your Name — A Little More Time" description="An unofficial, three-chapter fan-made epilogue.">
-<style>
-  .yn-epilogue{width:min(100% - 32px,820px);margin:clamp(34px,7vw,76px) auto 90px}
-  .yn-notice{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--border-light);border-radius:999px;color:var(--text-secondary);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
-  .yn-heading{text-align:center;margin:22px auto 42px}
-  .yn-heading h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,3.5rem);line-height:1.16;letter-spacing:-.025em}
-  .yn-heading h1 span{color:var(--accent)}
-  .yn-subtitle{color:var(--text-secondary);margin-top:14px;font-size:.98rem}
-  .yn-disclaimer{max-width:660px;margin:0 auto 56px;padding:16px 19px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;background:var(--bg-card);color:var(--text-secondary);font-size:.9rem}
-  .yn-chapter{margin:0 auto 64px;max-width:690px}
-  .yn-chapter-kicker{color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-  .yn-chapter h2{font-family:'Playfair Display',serif;font-size:clamp(1.55rem,4vw,2.1rem);font-weight:600;margin:7px 0 25px}
-  .yn-chapter p{font-size:1.02rem;line-height:1.95;color:var(--text-primary);margin:0 0 18px}
-  .yn-chapter p.dialogue{padding-left:17px;border-left:2px solid var(--border-light)}
-  .yn-scene-break{text-align:center;color:var(--accent);letter-spacing:.5em;margin:30px 0;font-size:.9rem}
-  .yn-end{text-align:center;border-top:1px solid var(--border);padding-top:35px;margin-top:20px}
-  .yn-end strong{display:block;font-family:'Playfair Display',serif;font-size:1.65rem;color:var(--accent);font-weight:600}
-  .yn-end p{color:var(--text-secondary);margin-top:10px}
-  .yn-back{display:inline-block;margin-top:24px;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--border-light);padding-bottom:3px}
-  @media(max-width:600px){.yn-epilogue{width:min(100% - 26px,820px)}.yn-chapter p{font-size:.98rem;line-height:1.85}}
-</style>
 
-<article class="yn-epilogue">
-  <div class="yn-heading">
-    <span class="yn-notice">A personal fan-made epilogue · Unofficial</span>
-    <h1>Your Name <span>— A Little More Time</span></h1>
-    <p class="yn-subtitle">Three chapters imagining the days after one simple question.</p>
+<article class="yn-epilogue mx-auto mt-[clamp(34px,7vw,76px)] mb-[90px] w-[calc(100%_-_32px)] max-w-[820px] max-[600px]:w-[calc(100%_-_26px)]">
+  <div class="yn-heading mx-auto mt-[22px] mb-[42px] text-center">
+    <span class="yn-notice inline-flex items-center gap-2 rounded-full border border-[var(--border-light)] px-3 py-[7px] text-[.76rem] uppercase tracking-[.08em] text-[var(--text-secondary)]">A personal fan-made epilogue · Unofficial</span>
+    <h1 class="font-editorial text-[clamp(2rem,6vw,3.5rem)] leading-[1.16] tracking-[-.025em]">Your Name <span class="text-[var(--accent)]">— A Little More Time</span></h1>
+    <p class="yn-subtitle mt-[14px] text-[.98rem] text-[var(--text-secondary)]">Three chapters imagining the days after one simple question.</p>
   </div>
 
-  <div class="yn-disclaimer">
+  <div class="yn-disclaimer mx-auto mb-14 max-w-[660px] rounded-xl border border-[var(--border)] border-l-[3px] border-l-[var(--accent)] bg-[var(--bg-card)] px-[19px] py-4 text-[.9rem] text-[var(--text-secondary)]">
     This is an unofficial, non-canonical fan-made continuation written for personal enjoyment. It begins immediately after the film's final encounter: Taki and Mitsuha do not recover their memories, do not remember their body-swapping, and do not know why the other feels familiar. They only have the chance to meet as two strangers who feel they should not remain strangers.
   </div>
 
-  <section class="yn-chapter" id="chapter-1">
-    <span class="yn-chapter-kicker">Chapter One</span>
-    <h2>Two Strangers, One More Minute</h2>
+  <section class="yn-chapter mx-auto mb-16 max-w-[690px]" id="chapter-1">
+    <span class="yn-chapter-kicker text-[.75rem] font-bold uppercase tracking-[.16em] text-[var(--accent)]">Chapter One</span>
+    <h2 class="mt-[7px] mb-[25px] font-editorial text-[clamp(1.55rem,4vw,2.1rem)] font-semibold">Two Strangers, One More Minute</h2>
 
-    <p>“Your name?”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Your name?”</p>
 
-    <p>The question hung between them. The young woman blinked, as though she had only just realized she had been holding her breath.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">The question hung between them. The young woman blinked, as though she had only just realized she had been holding her breath.</p>
 
-    <p>“Mitsuha,” she answered. “Mitsuha Miyamizu.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Mitsuha,” she answered. “Mitsuha Miyamizu.”</p>
 
-    <p>“I'm Taki. Taki Tachibana.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I'm Taki. Taki Tachibana.”</p>
 
-    <p>They repeated the names quietly, almost testing how they sounded. Taki. Mitsuha. There was no sudden flash of recognition, no missing memory returning, no explanation for the strange ache that had brought them to that staircase. There was only the fact that neither wanted to walk away.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">They repeated the names quietly, almost testing how they sounded. Taki. Mitsuha. There was no sudden flash of recognition, no missing memory returning, no explanation for the strange ache that had brought them to that staircase. There was only the fact that neither wanted to walk away.</p>
 
-    <p>“Do you live around here?” Taki asked.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Do you live around here?” Taki asked.</p>
 
-    <p>“Not far. What about you?”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Not far. What about you?”</p>
 
-    <p>“A train ride away.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“A train ride away.”</p>
 
-    <p>A pause followed. It was an ordinary question, an ordinary answer. Somehow, both of them were nervous.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">A pause followed. It was an ordinary question, an ordinary answer. Somehow, both of them were nervous.</p>
 
-    <p>“This might sound strange,” Mitsuha began, “but… would you mind if we talked for a little longer?”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“This might sound strange,” Mitsuha began, “but… would you mind if we talked for a little longer?”</p>
 
-    <p>Taki's answer came quickly. “I was about to ask you the same thing.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Taki's answer came quickly. “I was about to ask you the same thing.”</p>
 
-    <p>They left the stairs and found a small café nearby. At first, they spoke about safe things: the weather, the city, the difficulty of finding a quiet place on a weekend. Their conversation stumbled now and then, but neither seemed bothered by it.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">They left the stairs and found a small café nearby. At first, they spoke about safe things: the weather, the city, the difficulty of finding a quiet place on a weekend. Their conversation stumbled now and then, but neither seemed bothered by it.</p>
 
-    <p>When the server brought their drinks, Mitsuha looked at Taki over the rim of her cup.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">When the server brought their drinks, Mitsuha looked at Taki over the rim of her cup.</p>
 
-    <p class="dialogue">“Have we met somewhere before?”</p>
+    <p class="dialogue mb-[18px] border-l-2 border-[var(--border-light)] pl-[17px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Have we met somewhere before?”</p>
 
-    <p>Taki considered the question. “I don't think so. But I had the same feeling when I saw you.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Taki considered the question. “I don't think so. But I had the same feeling when I saw you.”</p>
 
-    <p>“It's frustrating, isn't it? Feeling like you should know someone, but having no idea why.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“It's frustrating, isn't it? Feeling like you should know someone, but having no idea why.”</p>
 
-    <p>“Maybe we just have one of those faces.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Maybe we just have one of those faces.”</p>
 
-    <p>She gave him a doubtful look.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">She gave him a doubtful look.</p>
 
-    <p>“That was a terrible explanation,” he admitted.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“That was a terrible explanation,” he admitted.</p>
 
-    <p>“It really was.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“It really was.”</p>
 
-    <p>They laughed, and the awkwardness loosened.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">They laughed, and the awkwardness loosened.</p>
 
-    <p>They talked until the afternoon light began to change. Taki learned that Mitsuha liked quiet places and had a habit of looking at the sky when she was thinking. Mitsuha learned that Taki was studying, worked part-time, and was surprisingly bad at choosing what to order.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">They talked until the afternoon light began to change. Taki learned that Mitsuha liked quiet places and had a habit of looking at the sky when she was thinking. Mitsuha learned that Taki was studying, worked part-time, and was surprisingly bad at choosing what to order.</p>
 
-    <p>When they finally stood outside the café, the city seemed louder than before.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">When they finally stood outside the café, the city seemed louder than before.</p>
 
-    <p>“I should go,” Mitsuha said. “My family will wonder where I am.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I should go,” Mitsuha said. “My family will wonder where I am.”</p>
 
-    <p>“Right. Of course.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Right. Of course.”</p>
 
-    <p>Neither moved immediately.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Neither moved immediately.</p>
 
-    <p>Taki took out his phone. “Would it be okay if I asked for your number?”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Taki took out his phone. “Would it be okay if I asked for your number?”</p>
 
-    <p>Mitsuha smiled. “I was wondering when you'd ask.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Mitsuha smiled. “I was wondering when you'd ask.”</p>
 
-    <p>They exchanged contacts. No promises about destiny, no dramatic declarations. Just a message sent while they were still standing a few steps apart.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">They exchanged contacts. No promises about destiny, no dramatic declarations. Just a message sent while they were still standing a few steps apart.</p>
 
-    <p><em>It's Taki. So you have my number too.</em></p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]"><em>It's Taki. So you have my number too.</em></p>
 
-    <p>Her phone chimed. She typed a reply.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Her phone chimed. She typed a reply.</p>
 
-    <p><em>Got it. Don't lose mine.</em></p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]"><em>Got it. Don't lose mine.</em></p>
 
-    <p>“I won't,” he said.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I won't,” he said.</p>
 
-    <p>She started toward the station, then turned back once. “It was nice meeting you, Taki.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">She started toward the station, then turned back once. “It was nice meeting you, Taki.”</p>
 
-    <p>“You too, Mitsuha.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“You too, Mitsuha.”</p>
 
-    <p>For the first time that day, their goodbye felt less like an ending and more like an invitation.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">For the first time that day, their goodbye felt less like an ending and more like an invitation.</p>
   </section>
 
-  <div class="yn-scene-break" aria-hidden="true">✦ ✦ ✦</div>
+  <div class="yn-scene-break my-[30px] text-center text-[.9rem] tracking-[.5em] text-[var(--accent)]" aria-hidden="true">✦ ✦ ✦</div>
 
   <section class="yn-chapter" id="chapter-2">
-    <span class="yn-chapter-kicker">Chapter Two</span>
-    <h2>A Familiar Stranger</h2>
+    <span class="yn-chapter-kicker text-[.75rem] font-bold uppercase tracking-[.16em] text-[var(--accent)]">Chapter Two</span>
+    <h2 class="mt-[7px] mb-[25px] font-editorial text-[clamp(1.55rem,4vw,2.1rem)] font-semibold">A Familiar Stranger</h2>
 
-    <p>Their first messages were polite. The second day, they were less so. By the third, Mitsuha had already learned that Taki sometimes replied late because he forgot to check his phone, and Taki had learned that Mitsuha used far too many exclamation marks when she was excited.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Their first messages were polite. The second day, they were less so. By the third, Mitsuha had already learned that Taki sometimes replied late because he forgot to check his phone, and Taki had learned that Mitsuha used far too many exclamation marks when she was excited.</p>
 
-    <p>They met again the following weekend, this time by the entrance to a bookshop. Mitsuha arrived first. Taki spotted her looking at the window display and approached quietly.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">They met again the following weekend, this time by the entrance to a bookshop. Mitsuha arrived first. Taki spotted her looking at the window display and approached quietly.</p>
 
-    <p>“You came early.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“You came early.”</p>
 
-    <p>She turned. “You sound surprised.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">She turned. “You sound surprised.”</p>
 
-    <p>“I was expecting you to make me wait.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I was expecting you to make me wait.”</p>
 
-    <p>“I can still leave.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I can still leave.”</p>
 
-    <p>“Please don't.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Please don't.”</p>
 
-    <p>She laughed and they went inside.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">She laughed and they went inside.</p>
 
-    <p>They spent the afternoon wandering through shops, sharing snacks, and talking about the little things that made up their lives. They did not try to solve the strange feeling between them. Whenever it surfaced, they let it pass without forcing an answer.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">They spent the afternoon wandering through shops, sharing snacks, and talking about the little things that made up their lives. They did not try to solve the strange feeling between them. Whenever it surfaced, they let it pass without forcing an answer.</p>
 
-    <p>At one point, a familiar tune drifted from a shop speaker. Mitsuha stopped walking. For a second she felt a tug of emotion she couldn't explain—something like nostalgia for a place she couldn't picture.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">At one point, a familiar tune drifted from a shop speaker. Mitsuha stopped walking. For a second she felt a tug of emotion she couldn't explain—something like nostalgia for a place she couldn't picture.</p>
 
-    <p>Taki noticed. “Are you okay?”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Taki noticed. “Are you okay?”</p>
 
-    <p>“Yeah. That song just feels… familiar.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Yeah. That song just feels… familiar.”</p>
 
-    <p>“I know what you mean.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I know what you mean.”</p>
 
-    <p>Neither could say where they had heard it. The feeling faded as quickly as it had come.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Neither could say where they had heard it. The feeling faded as quickly as it had come.</p>
 
-    <p>Later, they sat by a window with warm drinks. Taki watched the people passing outside.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Later, they sat by a window with warm drinks. Taki watched the people passing outside.</p>
 
-    <p class="dialogue">“Can I tell you something without making it weird?”</p>
+    <p class="dialogue mb-[18px] border-l-2 border-[var(--border-light)] pl-[17px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Can I tell you something without making it weird?”</p>
 
-    <p>“That depends on what it is.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“That depends on what it is.”</p>
 
-    <p>“When we met on the stairs, I felt relieved. I don't know why. It was like I had been looking for someone, but I couldn't have told you who.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“When we met on the stairs, I felt relieved. I don't know why. It was like I had been looking for someone, but I couldn't have told you who.”</p>
 
-    <p>Mitsuha looked down at her cup. “I felt that too.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Mitsuha looked down at her cup. “I felt that too.”</p>
 
-    <p>“It's a little embarrassing.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“It's a little embarrassing.”</p>
 
-    <p>“A little.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“A little.”</p>
 
-    <p>“You could at least pretend to disagree.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“You could at least pretend to disagree.”</p>
 
-    <p>She smiled. “I think it's nice. We don't have to understand it right away.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">She smiled. “I think it's nice. We don't have to understand it right away.”</p>
 
-    <p>Taki nodded. He liked that answer.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Taki nodded. He liked that answer.</p>
 
-    <p>They began meeting more often. Sometimes they planned an entire afternoon; sometimes it was only a short walk after one of them finished work or class. They discovered small differences, too. Mitsuha liked to plan ahead. Taki was better at improvising. She teased him for being indecisive about food. He teased her for taking photographs of every pretty sky.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">They began meeting more often. Sometimes they planned an entire afternoon; sometimes it was only a short walk after one of them finished work or class. They discovered small differences, too. Mitsuha liked to plan ahead. Taki was better at improvising. She teased him for being indecisive about food. He teased her for taking photographs of every pretty sky.</p>
 
-    <p>One evening, Mitsuha sent him a picture of the sunset.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">One evening, Mitsuha sent him a picture of the sunset.</p>
 
-    <p><em>The sky looked too pretty not to share.</em></p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]"><em>The sky looked too pretty not to share.</em></p>
 
-    <p>He replied with a photograph from his own window. The colors were already fading, but a thin line of orange remained between the buildings.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">He replied with a photograph from his own window. The colors were already fading, but a thin line of orange remained between the buildings.</p>
 
-    <p><em>Same sky, I guess.</em></p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]"><em>Same sky, I guess.</em></p>
 
-    <p>She looked at the message for a while. It was a simple sentence. Still, it made her smile.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">She looked at the message for a while. It was a simple sentence. Still, it made her smile.</p>
 
-    <p>They were not recovering a lost story. They were making a new one, one ordinary day at a time.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">They were not recovering a lost story. They were making a new one, one ordinary day at a time.</p>
   </section>
 
   <div class="yn-scene-break" aria-hidden="true">✦ ✦ ✦</div>
 
   <section class="yn-chapter" id="chapter-3">
     <span class="yn-chapter-kicker">Chapter Three</span>
-    <h2>A Day to Remember</h2>
+    <h2 class="mt-[7px] mb-[25px] font-editorial text-[clamp(1.55rem,4vw,2.1rem)] font-semibold">A Day to Remember</h2>
 
-    <p>By the time the next month arrived, Taki had stopped wondering whether it was too soon to ask Mitsuha to spend an entire day with him. He had a plan, though he had rewritten the message several times before finally sending it.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">By the time the next month arrived, Taki had stopped wondering whether it was too soon to ask Mitsuha to spend an entire day with him. He had a plan, though he had rewritten the message several times before finally sending it.</p>
 
-    <p><em>Are you free this Saturday? I'd like to take you somewhere.</em></p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]"><em>Are you free this Saturday? I'd like to take you somewhere.</em></p>
 
-    <p>Her reply came a minute later.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Her reply came a minute later.</p>
 
-    <p><em>Somewhere? That sounds suspiciously like a date.</em></p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]"><em>Somewhere? That sounds suspiciously like a date.</em></p>
 
-    <p><em>Would that be a problem?</em></p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]"><em>Would that be a problem?</em></p>
 
-    <p><em>Not at all. Saturday sounds good.</em></p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]"><em>Not at all. Saturday sounds good.</em></p>
 
-    <p>On Saturday, they met near the station. Taki had chosen a small place for lunch, followed by a walk through a neighborhood with a lovely view of the city. Mitsuha approved of the plan, although she informed him that she had already researched three dessert shops nearby.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">On Saturday, they met near the station. Taki had chosen a small place for lunch, followed by a walk through a neighborhood with a lovely view of the city. Mitsuha approved of the plan, although she informed him that she had already researched three dessert shops nearby.</p>
 
-    <p>“Three?” he asked.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Three?” he asked.</p>
 
-    <p>“I don't know how long we'll want to stay at each one.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I don't know how long we'll want to stay at each one.”</p>
 
-    <p>“You planned a dessert route?”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“You planned a dessert route?”</p>
 
-    <p>“Obviously.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Obviously.”</p>
 
-    <p>“I should have known.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I should have known.”</p>
 
-    <p>The day passed more quickly than either expected. They tried a dessert they couldn't pronounce, took photographs, and got slightly lost after Taki confidently chose the wrong street. Mitsuha laughed at him for nearly ten minutes.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">The day passed more quickly than either expected. They tried a dessert they couldn't pronounce, took photographs, and got slightly lost after Taki confidently chose the wrong street. Mitsuha laughed at him for nearly ten minutes.</p>
 
-    <p>“You said you knew the way!”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“You said you knew the way!”</p>
 
-    <p>“I knew the general direction.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I knew the general direction.”</p>
 
-    <p>“That is not the same thing!”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“That is not the same thing!”</p>
 
-    <p>“We're still having fun, aren't we?”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“We're still having fun, aren't we?”</p>
 
-    <p>She tried to look annoyed, but her smile gave her away.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">She tried to look annoyed, but her smile gave her away.</p>
 
-    <p>Near sunset, they found a quiet place overlooking the city. The sky was slowly turning gold. Mitsuha stood beside Taki, watching the lights begin to appear in the buildings below.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Near sunset, they found a quiet place overlooking the city. The sky was slowly turning gold. Mitsuha stood beside Taki, watching the lights begin to appear in the buildings below.</p>
 
-    <p>“Can I ask you something?” she said.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Can I ask you something?” she said.</p>
 
-    <p>“Of course.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Of course.”</p>
 
-    <p>“Do you still feel that strange familiarity? Like we should have known each other already?”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Do you still feel that strange familiarity? Like we should have known each other already?”</p>
 
-    <p>Taki thought about it. “Sometimes. But it's different now.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Taki thought about it. “Sometimes. But it's different now.”</p>
 
-    <p>“Different how?”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Different how?”</p>
 
-    <p>“Before, it felt like I was missing something. Now I just look forward to seeing you.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Before, it felt like I was missing something. Now I just look forward to seeing you.”</p>
 
-    <p>Mitsuha lowered her eyes. A quiet smile appeared on her face.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Mitsuha lowered her eyes. A quiet smile appeared on her face.</p>
 
-    <p>“I think I feel the same.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I think I feel the same.”</p>
 
-    <p>For a while, they watched the sunset without speaking. Taki wondered whether the feeling would ever have an explanation. Perhaps it would. Perhaps it wouldn't. For once, he didn't feel that he needed an answer immediately.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">For a while, they watched the sunset without speaking. Taki wondered whether the feeling would ever have an explanation. Perhaps it would. Perhaps it wouldn't. For once, he didn't feel that he needed an answer immediately.</p>
 
-    <p>“Mitsuha?”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Mitsuha?”</p>
 
-    <p>“Hmm?”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Hmm?”</p>
 
-    <p>“I'd like to see you again. Not just next weekend. I mean… I'd like to keep spending time with you. Properly.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I'd like to see you again. Not just next weekend. I mean… I'd like to keep spending time with you. Properly.”</p>
 
-    <p>She turned toward him. “Are you asking me out?”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">She turned toward him. “Are you asking me out?”</p>
 
-    <p>“I think I am.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I think I am.”</p>
 
-    <p>“Then you should probably ask more clearly.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Then you should probably ask more clearly.”</p>
 
-    <p>Taki took a breath. “Mitsuha Miyamizu, would you like to go on a date with me?”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">Taki took a breath. “Mitsuha Miyamizu, would you like to go on a date with me?”</p>
 
-    <p>She pretended to consider it for a moment longer than necessary.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">She pretended to consider it for a moment longer than necessary.</p>
 
-    <p>“Yes, Taki Tachibana. I'd like that.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Yes, Taki Tachibana. I'd like that.”</p>
 
-    <p>He smiled. She did too. No memories returned. No mysterious voice explained their connection. The past remained somewhere beyond their reach.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">He smiled. She did too. No memories returned. No mysterious voice explained their connection. The past remained somewhere beyond their reach.</p>
 
-    <p>But the future was right there: a dinner they hadn't chosen yet, another place to visit, messages waiting on their phones, and the promise of meeting again.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">But the future was right there: a dinner they hadn't chosen yet, another place to visit, messages waiting on their phones, and the promise of meeting again.</p>
 
-    <p>As they walked toward the station, Mitsuha reached for his hand. Taki looked down, surprised, then gently held it.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">As they walked toward the station, Mitsuha reached for his hand. Taki looked down, surprised, then gently held it.</p>
 
-    <p>“You know,” she said, “when we first met, I was afraid that if I walked away, I'd never see you again.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“You know,” she said, “when we first met, I was afraid that if I walked away, I'd never see you again.”</p>
 
-    <p>“I'm glad you didn't.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I'm glad you didn't.”</p>
 
-    <p>“Me too.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Me too.”</p>
 
-    <p>They reached the ticket gates. Their trains were in different directions, but this time they knew exactly when they would see each other again.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">They reached the ticket gates. Their trains were in different directions, but this time they knew exactly when they would see each other again.</p>
 
-    <p>“Tomorrow?” Taki asked.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Tomorrow?” Taki asked.</p>
 
-    <p>“Tomorrow,” Mitsuha answered. “And don't be late.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Tomorrow,” Mitsuha answered. “And don't be late.”</p>
 
-    <p>“I'll try.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I'll try.”</p>
 
-    <p>“Taki!”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“Taki!”</p>
 
-    <p>“I'll be early. I promise.”</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">“I'll be early. I promise.”</p>
 
-    <p>She laughed, and he carried that sound with him all the way home.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">She laughed, and he carried that sound with him all the way home.</p>
 
-    <p>They might never remember why their paths had crossed, or why the sight of a stranger had once felt like finding something precious. They didn't need to pretend otherwise. They had met, they had chosen to stay, and now they could choose each other again tomorrow.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">They might never remember why their paths had crossed, or why the sight of a stranger had once felt like finding something precious. They didn't need to pretend otherwise. They had met, they had chosen to stay, and now they could choose each other again tomorrow.</p>
 
-    <p>This time, they would get to know every little thing.</p>
+    <p class="mb-[18px] text-[1.02rem] leading-[1.95] text-[var(--text-primary)] max-[600px]:text-[.98rem] max-[600px]:leading-[1.85]">This time, they would get to know every little thing.</p>
   </section>
 
-  <div class="yn-end">
-    <strong>Your Name</strong>
-    <p>They didn't remember how they found each other. They chose to find each other again.</p>
-    <a class="yn-back" href="/library/">Return to the Tidewritten Library</a>
+  <div class="yn-end mt-5 border-t border-[var(--border)] pt-[35px] text-center">
+    <strong class="block font-editorial text-[1.65rem] font-semibold text-[var(--accent)]">Your Name</strong>
+    <p class="mt-[10px] text-[var(--text-secondary)]">They didn't remember how they found each other. They chose to find each other again.</p>
+    <a class="yn-back mt-[24px] inline-block border-b border-[var(--border-light)] pb-[3px] text-[var(--accent)] no-underline" href="/library/">Return to the Tidewritten Library</a>
   </div>
 </article>
 

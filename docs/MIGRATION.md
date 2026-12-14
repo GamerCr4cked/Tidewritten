@@ -21,9 +21,9 @@ This is a technology-only transfer. The original Tidewritten site on `main` is t
 | --- | --- |
 | Jekyll page/layout rendering | Astro pages and layouts |
 | Liquid page metadata and loops | TypeScript catalogue data and Astro rendering |
-| Original global `assets/css/style.css` | `public/assets/css/style.css` (copied unchanged) |
-| Original reader layout's embedded stylesheet | `public/assets/css/reader.css` (extracted unchanged) |
-| Original Library page's embedded stylesheet | `src/styles/legacy-library.css` (extracted unchanged) |
+| Original global `assets/css/style.css` | `src/styles/legacy-site.css` (curated; 111.6 KB reduced to 40.5 KB) |
+| Original reader layout's embedded stylesheet | `src/styles/legacy-reader.css` (extracted into the reader-only legacy layer) |
+| Original Library page's embedded stylesheet | `src/styles/legacy-library.css` (isolated in the legacy layer and loaded only on the Library route) |
 | Browser scripts | TypeScript modules where logic is migrated; original script retained where its behavior is still the source of truth |
 | GitHub Pages build/deploy | Cloudflare Workers Static Assets preview and gated production deployment |
 
@@ -71,3 +71,17 @@ This is a technology-only transfer. The original Tidewritten site on `main` is t
 
 - The migration branch and Cloudflare preview are isolated from production.
 - Production DNS, the current production site, and the open migration pull request must remain unchanged until the full acceptance checklist is complete and the owner explicitly approves cutover.
+
+
+## Tailwind CSS 4 migration
+
+The Tailwind migration is a separate styling phase after the Astro/TypeScript/Cloudflare transfer. It is not a redesign.
+
+- Astro integrates Tailwind CSS 4 through `@tailwindcss/vite`.
+- `src/styles/tokens.css` exposes the existing Tidewritten aquatic palette and typography as Tailwind theme tokens.
+- `src/styles/site.css` and `src/styles/reader.css` compile Tailwind separately for the site shell/pages and reader.
+- Retained site, reader, and Library styles are isolated in the `legacy` cascade layer. Tailwind utility classes can override migrated presentation without rewriting story markup or changing the current appearance all at once.
+- Custom CSS is retained only where it still owns specialized story typography, dialogue and character presentation, artwork, pseudo-elements, reader effects, animations, or browser-specific behavior. Remove redundant legacy rules after their utility replacements pass visual and interaction checks.
+- Unused intermediate stylesheets are removed once confirmed unreferenced.
+
+The migration must preserve the full visual identity, page routes, canonical URLs, story content, language switching, per-volume language memory, browser storage contracts, reader settings, progress, bookshelf, and statistics. Production deployment remains unchanged until the full preview acceptance checklist passes.

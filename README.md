@@ -4,23 +4,28 @@ Tidewritten is being transferred from Jekyll/GitHub Pages to Astro + TypeScript 
 
 **This is a technology-only migration, not a redesign.** The original site on `main` is the visual and behavioral source of truth. The migrated site must retain the original pages, reader layout, controls, typography, colours, artwork, responsive behavior, animations, and interactions. Any design changes belong to a separate phase and require a separate request.
 
-**Migration status:** the Astro + TypeScript migration is merged into `main` and deployed to the Cloudflare Worker `tidewritten`. The canonical hostname `tidewritten.gcr4cked.dpdns.org` is attached to that production Worker, and its custom-hostname smoke test passed. The GitHub Pages `CNAME` file has been removed; GitHub Pages hosting itself may still be enabled on the default `github.io` address until it is unpublished in repository settings.
+**Migration status:** the Astro + TypeScript migration is merged into `main` and deployed to the Cloudflare Worker `tidewritten`. The Tailwind CSS 4 styling migration is in progress on `refactor/tailwind-css-4`; production remains unchanged until the full visual and behavior checks pass. The canonical hostname `tidewritten.gcr4cked.dpdns.org` is attached to that production Worker, and its custom-hostname smoke test passed. The GitHub Pages `CNAME` file has been removed; GitHub Pages hosting itself may still be enabled on the default `github.io` address until it is unpublished in repository settings.
 
 ## Technology
 
 - Astro static-site generation
+- Tailwind CSS 4 utilities and theme tokens via `@tailwindcss/vite`
 - TypeScript browser modules
 - gray-matter for existing YAML front matter
 - Cloudflare Workers Static Assets for edge delivery
 - GitHub Actions for validation and preview deployment
 
+## Styling architecture
+
+Tailwind CSS 4 is the primary styling system for migrated page and component UI. The existing Tidewritten palette and type families are exposed as Tailwind theme tokens in `src/styles/tokens.css`. Site and reader styles are compiled separately. Remaining specialized CSS is isolated in a lower-priority `legacy` cascade layer; shared navigation, page layouts, cards, forms, statistics, bookshelf UI, and reader shell are being migrated to utilities. Story typography, cover artwork, pseudo-element illustration, and animation treatments remain custom CSS where that is the clearer implementation. The former 111.6 KB site stylesheet has been reduced to a 40.5 KB curated file.
+
 ## Technology mapping
 
 - Jekyll layouts and page rendering → Astro layouts and routes.
 - Liquid metadata and loops → typed catalogue data and Astro rendering.
-- Original global stylesheet → retained unchanged as `public/assets/css/style.css`.
-- Original reader stylesheet → retained unchanged as `public/assets/css/reader.css`.
-- Original Library styles → retained unchanged in `src/styles/legacy-library.css`.
+- The site stylesheet is curated into `src/styles/legacy-site.css` and isolated in the `legacy` cascade layer; redundant legacy page styles and duplicate public copies have been removed.
+- Reader-specific presentation is isolated in `src/styles/legacy-reader.css` and loaded through the separate reader entry stylesheet.
+- Library-only visual treatments remain in `src/styles/legacy-library.css`, also isolated in the `legacy` layer and loaded only by the Library route.
 - Browser-side behavior → TypeScript ports that preserve the original interaction contracts.
 
 ## Local development
