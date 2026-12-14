@@ -1,8 +1,10 @@
 # Tidewritten 2.0
 
-Tidewritten 2.0 is being migrated from Jekyll to Astro + TypeScript. The target hosting platform is Cloudflare Workers Static Assets; GitHub remains the source-control and review platform.
+Tidewritten is being transferred from Jekyll/GitHub Pages to Astro + TypeScript on Cloudflare Workers Static Assets.
 
-**Migration status:** implementation is in progress on the `migration/astro-cloudflare` branch. Production cutover is blocked until the route, content, browser-storage, accessibility, and Cloudflare preview checks pass. Cloudflare preview uses a separate Worker; the current canonical hostname is not changed by preview deployments.
+**This is a technology-only migration, not a redesign.** The original site on `main` is the visual and behavioral source of truth. The migrated site must retain the original pages, reader layout, controls, typography, colours, artwork, responsive behavior, animations, and interactions. Any design changes belong to a separate phase and require a separate request.
+
+**Migration status:** implementation is in progress on `migration/astro-cloudflare`. Production cutover remains blocked until the original experience has passed route, content, visual-parity, browser-storage, accessibility, and Cloudflare preview checks. Preview deployments use a separate Worker; production DNS and the current canonical hostname remain untouched.
 
 ## Technology
 
@@ -10,7 +12,16 @@ Tidewritten 2.0 is being migrated from Jekyll to Astro + TypeScript. The target 
 - TypeScript browser modules
 - gray-matter for existing YAML front matter
 - Cloudflare Workers Static Assets for edge delivery
-- GitHub Actions for validation
+- GitHub Actions for validation and preview deployment
+
+## Technology mapping
+
+- Jekyll layouts and page rendering → Astro layouts and routes.
+- Liquid metadata and loops → typed catalogue data and Astro rendering.
+- Original global stylesheet → retained unchanged as `public/assets/css/style.css`.
+- Original reader stylesheet → retained unchanged as `public/assets/css/reader.css`.
+- Original Library styles → retained unchanged in `src/styles/legacy-library.css`.
+- Browser-side behavior → TypeScript ports that preserve the original interaction contracts.
 
 ## Local development
 
@@ -30,12 +41,16 @@ Build output: `dist/`.
 
 ## Content model
 
-The original English, Hinglish, and Banglish HTML edition files are kept as source content under `src/content/editions/`. Playwright exercises the primary reader, language, bookshelf, statistics, and routing flows; the bookshelf re-reads browser storage when the page opens. Their front matter and chapter body are retained. Astro builds one static route for each edition and the reader loads alternate language editions in place while keeping the canonical English URL.
+The original English, Hinglish, and Banglish HTML edition files are kept as source content under `src/content/editions/`. Their front matter and chapter body are retained. Astro builds one static route for each edition, and the reader loads alternate language editions in place while keeping the canonical English URL.
 
 ## Preservation requirements
 
-- Do not rewrite story prose or translations as part of framework migration.
-- Keep every published edition and existing public story permalink.
+- Do not rewrite story prose, translations, titles, chapter headings, or character names as part of the framework migration.
+- Keep every published edition, public permalink, legacy redirect, and chapter anchor.
+- Preserve the complete original page structure and appearance; do not introduce redesigns or new visual features.
+- Preserve original reader controls, menus, responsive behavior, animations, transitions, and easing.
 - Keep local browser-storage keys and data contracts compatible.
-- Preserve per-volume language memory and canonical volume identity.
-- Do not switch production hosting until route, content, storage, and browser checks pass.
+- Keep per-volume language memory and canonical volume identity.
+- Keep production hosting and DNS unchanged until all acceptance checks pass and the owner explicitly approves cutover.
+
+See [docs/MIGRATION.md](docs/MIGRATION.md) for the parity checklist and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for preview, cutover, and rollback procedures.
