@@ -99,14 +99,20 @@ test("Mobile reader controls collapse and expand using the original mobile menu"
 
 test("Statistics page reads browser-local metrics and reset leaves reading progress alone", async ({ page }) => {
   await page.addInitScript(({ statsKey, progressStorageKey, path }) => {
-    if (!localStorage.getItem(statsKey)) localStorage.setItem(statsKey, JSON.stringify({
+    if (!localStorage.getItem("__tw_test_stats_seeded")) {
+      localStorage.setItem("__tw_test_stats_seeded", "1");
+      localStorage.setItem(statsKey, JSON.stringify({
       version: 2,
       totalReadingMs: 3600000,
       chapters: { [path]: { "chapter-1": { title: "Chapter One", completedAt: Date.now() }, "chapter-2": { title: "Chapter Two", completedAt: Date.now() } } },
       volumes: { [path]: { title: "Somewhere Between Friends and Love", chapterCount: 2 } },
       activity: {}, chapterReadingMs: {}
-    }));
-    if (!localStorage.getItem(progressStorageKey)) localStorage.setItem(progressStorageKey, JSON.stringify({ url: path, title: "Saved progress", scrollY: 500, updatedAt: Date.now() }));
+      }));
+    }
+    if (!localStorage.getItem("__tw_test_progress_seeded")) {
+      localStorage.setItem("__tw_test_progress_seeded", "1");
+      localStorage.setItem(progressStorageKey, JSON.stringify({ url: path, title: "Saved progress", scrollY: 500, updatedAt: Date.now() }));
+    }
   }, { statsKey: "tidewritten-reading-stats-v1", progressStorageKey: progressKey, path: canonical });
   await page.goto("/reading-stats/");
   await expect(page.locator("#statTime")).toHaveText("1h 0m");
