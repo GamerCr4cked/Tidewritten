@@ -25,7 +25,7 @@ const illustrations = presentation.illustrations.filter(item =>
   !item.image.startsWith("//")
 );
 ---
-<ReaderLayout title={edition.title} description={presentation.tagline || presentation.synopsis} htmlLang={edition.htmlLang}>
+<ReaderLayout title={edition.title} description={presentation.tagline || presentation.synopsis} htmlLang={edition.htmlLang} canonical={edition.canonicalUrl}>
   <div class="reading-edge-fade reading-edge-fade-top" aria-hidden="true"></div>
   <div class="reading-edge-fade reading-edge-fade-bottom" aria-hidden="true"></div>
 
