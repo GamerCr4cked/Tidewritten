@@ -1,3 +1,4 @@
+@layer legacy {
 .novel-library{--lib-line:rgba(160,218,215,.16);--lib-text:#e9f1f2;--lib-muted:#a1b6bf;--lib-accent:#9ce4dc;color:var(--lib-text);padding:10px 0 48px}
   .novel-hero{position:relative;overflow:hidden;border:1px solid var(--lib-line);border-radius:26px;padding:clamp(30px,6vw,68px);background:radial-gradient(ellipse at 85% 10%,rgba(100,188,195,.18),transparent 38%),linear-gradient(135deg,#102b39,#0b1925 70%);margin-bottom:30px}
   .novel-hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(156,228,220,.13);border-radius:50%;right:-70px;top:-80px;box-shadow:0 0 0 32px rgba(156,228,220,.025),0 0 0 66px rgba(156,228,220,.02);pointer-events:none}
@@ -213,3 +214,5 @@
   .volume-option-synopsis{color:var(--text-secondary)}
   .volume-option img{border-color:var(--border-light);background:var(--bg-secondary)}
   .volume-option-row .volume-option{background:transparent}
+
+}

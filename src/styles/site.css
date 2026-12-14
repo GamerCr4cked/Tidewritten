@@ -2,4 +2,3 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "../../assets/css/style.css" layer(legacy);
-@import "./legacy-library.css" layer(legacy);

@@ -22,7 +22,7 @@ const canonicalUrl=new URL(canonical,Astro.site||"https://tidewritten.gcr4cked.d
 </head>
 <body class="m-0 min-h-screen min-w-[320px] font-sans text-[15px] leading-[1.7] antialiased">
   <div class="site-wrapper relative z-[1] flex min-h-screen flex-col">
-    <header class="site-header sticky top-0 z-[200] flex h-auto min-h-[76px] items-center justify-between gap-6 border-b border-[rgba(54,228,232,.12)] bg-[rgba(7,19,29,.82)] px-[clamp(18px,5vw,64px)] py-[14px] backdrop-blur-[20px]">
+    <header class="site-header sticky top-0 z-[200] flex h-auto min-h-[76px] items-center justify-between gap-6 border-b border-[rgba(54,228,232,.12)] px-[clamp(18px,5vw,64px)] py-[14px] backdrop-blur-[20px]">
       <a href="/" class="brand-link inline-flex items-center gap-[10px] whitespace-nowrap text-[var(--text-primary)] no-underline transition-colors duration-200" aria-label="Tidewritten home"><span class="brand-mark grid h-[35px] w-[35px] shrink-0 place-items-center rounded-[12px] border border-[rgba(54,228,232,.38)] bg-[linear-gradient(145deg,rgba(54,228,232,.12),rgba(54,228,232,.015))] text-[25px] leading-none text-[var(--accent)] shadow-[0_0_22px_rgba(54,228,232,.08)]" aria-hidden="true">≈</span><span class="brand-word font-display text-[19px] font-extrabold tracking-[-.8px]">Tidewritten</span></a>
       <nav class="site-nav flex items-center gap-[clamp(14px,3vw,34px)]" aria-label="Main navigation">
         <a class="relative text-[13px] font-semibold text-[var(--text-secondary)] no-underline transition-colors duration-200 hover:text-[var(--accent)]" href="/" aria-current={active==="home"?"page":undefined}>Home</a>

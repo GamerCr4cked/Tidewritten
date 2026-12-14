@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import "../../styles/legacy-library.css";
 import { getSeries, getEditionsForBook } from "../../lib/catalog";
 const groups = getSeries().map(group => {
   const books = [...group.books].sort((a, b) => a.volume - b.volume);
@@ -34,20 +35,20 @@ const totalVolumes = groups.reduce((total, group) => total + group.books.length,
 const datedVolumeCount = groups.flatMap(group => group.books).filter(book => book.contentUpdated).length;
 ---
 <SiteLayout title="Library" description="Browse the Tidewritten light-novel catalogue by series and volume." active="library">
-<div class="novel-library">
-  <section class="novel-hero">
+<div class="novel-library relative w-full min-w-0 py-[10px] pb-12">
+  <section class="novel-hero relative mb-[30px] overflow-hidden rounded-[26px] border border-[var(--lib-line)] p-[clamp(30px,6vw,68px)]">
     <p class="novel-kicker">TIDEWRITTEN · LIGHT NOVEL CATALOGUE</p>
     <h1>Browse light novels<br>by <em>series.</em></h1>
     <p>Explore the English editions in the Tidewritten catalogue. Select a series to open a standalone volume or choose from its available volumes.</p>
   </section>
-  <div class="novel-section-head">
+  <div class="novel-section-head mt-9 mb-4 flex items-end justify-between gap-[18px] max-[600px]:items-start max-[600px]:flex-col max-[600px]:gap-1.5">
     <h2>Series collection</h2>
     <p><span id="libraryResultCount" aria-live="polite" aria-atomic="true">{groups.length} series</span> · {totalVolumes} volumes available</p>
   </div>
-  <section class="library-tools" aria-label="Search and filter the Library">
+  <section class="library-tools mb-[22px] rounded-[18px] border border-[var(--lib-line)] bg-[rgba(10,29,41,.72)] p-[18px] max-[600px]:p-[14px]" aria-label="Search and filter the Library">
     <label class="library-search-label" for="librarySearch">Search the Library</label>
     <input id="librarySearch" class="library-search" type="search" placeholder="Search series, titles, or descriptions" autocomplete="off"/>
-    <div class="library-filter-row">
+    <div class="library-filter-row mt-[14px] grid grid-cols-4 gap-3 max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
       <label>Genre<select id="libraryGenre"><option value="">All genres</option></select></label>
       <label>Publication status<select id="libraryStatus"><option value="">All statuses</option><option value="completed">Completed</option><option value="standalone">Standalone</option><option value="unspecified">Not specified</option></select></label>
       <label>Available edition<select id="libraryLanguage"><option value="">All editions</option><option value="english">English</option><option value="hinglish">Hinglish</option><option value="banglish">Banglish</option></select></label>
@@ -57,7 +58,7 @@ const datedVolumeCount = groups.flatMap(group => group.books).filter(book => boo
     </div>
     <button type="button" class="library-reset" id="libraryReset">Clear filters</button>
   </section>
-  <div class="series-grid" id="seriesGrid">
+  <div class="series-grid grid grid-cols-[repeat(auto-fit,minmax(min(100%,290px),1fr))] gap-[18px]" id="seriesGrid">
     {groups.map(group => {
       const Card = group.books.length === 1 ? "a" : "div";
       return (
@@ -93,7 +94,7 @@ const datedVolumeCount = groups.flatMap(group => group.books).filter(book => boo
     </div>
   </dialog>
   <p class="library-empty" id="libraryEmpty" role="status" aria-live="polite" hidden>No series match these search and filter settings. Try changing a filter or clearing your search.</p>
-  <div class="library-note"><strong>Browse by series and volume.</strong> Select a series to open its available edition or choose a specific volume. Edition filters reflect translations currently published for each volume. Reading status and favorites are saved only in this browser profile; they are not synced across devices.</div>
+  <div class="library-note mt-[22px] rounded-2xl border border-dashed border-[var(--lib-line)] px-5 py-[18px] text-[13px] leading-[1.7] text-[var(--lib-muted)]"><strong>Browse by series and volume.</strong> Select a series to open its available edition or choose a specific volume. Edition filters reflect translations currently published for each volume. Reading status and favorites are saved only in this browser profile; they are not synced across devices.</div>
   <p class="library-empty" id="bookshelfUnavailable" role="status" hidden>Bookshelf storage is unavailable or contains unreadable data. Existing data has been left untouched.</p>
 </div>
 <script is:inline src="/assets/js/bookshelf.js"></script>
