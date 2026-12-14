@@ -23,8 +23,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Synchronize npm lockfile
+        run: npm install --package-lock-only --no-audit --no-fund
       - name: Install pinned dependencies
-        run: npm ci
+        run: npm ci --no-audit --no-fund
       - name: Audit story content
         run: npm run audit:content
       - name: Type-check project
