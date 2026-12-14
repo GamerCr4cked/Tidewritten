@@ -1,7 +1,7 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getEnglishBooks } from "../../lib/catalog";
-const catalogue=getEnglishBooks().map(book=>({path:book.url,title:book.title,series:book.series,volume:book.volume,cover:book.cover}));
+const catalogue=getEnglishBooks().map(book=>({path:book.url,title:book.bookTitle,series:book.series,volume:book.volume,cover:book.cover}));
 ---
 <SiteLayout title="Bookshelf" description="Your private reading list, reading statuses, and favorites." active="bookshelf">
 <section class="page-wrap"><p class="eyebrow">YOUR READING COLLECTION</p><h1 class="page-title">My Bookshelf</h1><p class="page-lede">Keep track of volumes you want to read, are reading now, have completed, or want to revisit. Your bookshelf stays in this browser and is not synced between devices.</p>
