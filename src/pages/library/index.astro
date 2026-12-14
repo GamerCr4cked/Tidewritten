@@ -75,7 +75,7 @@ const datedVolumeCount = groups.flatMap(group => group.books).filter(book => boo
           <div class="series-art-fallback"><span class="art-orb"></span><span class="art-horizon"></span><span class="art-symbol"></span><span class="art-detail"></span><span class="art-cover-copy"><small>Tidewritten · Series edition</small><strong>{group.name}</strong></span></div>
         </div>
         <div class="series-badges">
-          <span class="series-badge">{(group.first?.genre || "Light Novel").split("·")[0].trim()}</span>
+          <span class="series-badge">{(group.first?.genre || "Light Novel").split("·")[0]?.trim() || "Light Novel"}</span>
           <span class="series-badge muted">{group.books.length} Volume{group.books.length === 1 ? "" : "s"}</span>
           <span class="series-badge muted">{group.status === "completed" ? "Completed" : group.status === "standalone" ? "Standalone" : "Status not set"}</span>
         </div>
