@@ -1,77 +1,54 @@
-export {};
-const root = document.documentElement;
-const themeButton = document.querySelector<HTMLButtonElement>("#themeToggle");
-const navButton = document.querySelector<HTMLButtonElement>(".mobile-nav-toggle");
-const nav = document.querySelector<HTMLElement>("#primary-navigation");
-
-const applyTheme = (theme: string) => {
-  if (theme === "light") root.dataset.theme = "light";
-  else delete root.dataset.theme;
-  themeButton?.setAttribute("aria-pressed", String(theme === "light"));
-};
-let currentTheme = "dark";
-try {
-  currentTheme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-} catch {}
-applyTheme(currentTheme);
-themeButton?.addEventListener("click", () => {
-  currentTheme = currentTheme === "light" ? "dark" : "light";
-  try { localStorage.setItem("theme", currentTheme); } catch {}
-  applyTheme(currentTheme);
-  document.dispatchEvent(new CustomEvent("tidewritten:theme-change"));
-});
-
-navButton?.addEventListener("click", () => {
-  const open = navButton.getAttribute("aria-expanded") === "true";
-  navButton.setAttribute("aria-expanded", String(!open));
-  nav?.classList.toggle("is-open", !open);
-});
-nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  navButton?.setAttribute("aria-expanded", "false");
-  nav?.classList.remove("is-open");
-}));
-
-const resumeCard = document.querySelector<HTMLElement>("#readingResumeCard");
-const resumeStory = document.querySelector<HTMLElement>("#readingResumeStory");
-const resumeChapter = document.querySelector<HTMLElement>("#readingResumeChapter");
-const resumeLink = document.querySelector<HTMLAnchorElement>("#readingResumeLink");
-const resumeDismiss = document.querySelector<HTMLButtonElement>("#readingResumeDismiss");
-const progressKey = "tidewritten-reading-progress-v1";
-const renderResume = () => {
-  if (!resumeCard || !resumeStory || !resumeChapter || !resumeLink) return;
+const resumeCard = document.getElementById("readingResumeCard");
+if (resumeCard) {
   try {
-    const record = JSON.parse(localStorage.getItem(progressKey) || "null");
-    if (!record || typeof record.url !== "string" || !record.url.startsWith("/book/")) {
-      resumeCard.hidden = true;
-      return;
+    const saved = JSON.parse(localStorage.getItem("tidewritten-reading-progress-v1") || "null");
+    if (saved && saved.url && saved.title) {
+      const story = document.getElementById("readingResumeStory");
+      const chapter = document.getElementById("readingResumeChapter");
+      const link = document.getElementById("readingResumeLink") as HTMLAnchorElement | null;
+      if (story && chapter && link) {
+        story.textContent = saved.title;
+        chapter.textContent = saved.chapterTitle || "Continue from your last position";
+        link.href = saved.url + "?resume=1";
+        resumeCard.hidden = false;
+        let hoverCloseTimer: number | undefined;
+        resumeCard.addEventListener("pointerenter", event => {
+          if (event.pointerType === "touch") return;
+          window.clearTimeout(hoverCloseTimer);
+          resumeCard.classList.add("is-hover-expanded");
+        });
+        resumeCard.addEventListener("pointerleave", event => {
+          if (event.pointerType === "touch") return;
+          window.clearTimeout(hoverCloseTimer);
+          hoverCloseTimer = window.setTimeout(() => resumeCard.classList.remove("is-hover-expanded"), 180);
+        });
+        document.getElementById("readingResumeDismiss")?.addEventListener("click", () => {
+          resumeCard.hidden = true;
+        });
+      }
     }
-    resumeStory.textContent = record.title || "Recently opened story";
-    resumeChapter.textContent = record.chapterTitle || "Saved reading position";
-    resumeLink.href = record.url + "?resume=1";
-    resumeCard.hidden = false;
   } catch {
-    resumeCard.hidden = true;
+    // Keep the original layout usable if local reading history is unreadable.
   }
-};
-renderResume();
-document.addEventListener("tidewritten:reading-progress-change", renderResume);
-window.addEventListener("storage", event => { if (event.key === progressKey) renderResume(); });
-let closeTimer: number | undefined;
-resumeCard?.addEventListener("pointerenter", event => {
-  if (event.pointerType === "touch") return;
-  window.clearTimeout(closeTimer);
-  resumeCard.classList.add("is-hover-expanded");
-});
-resumeCard?.addEventListener("pointerleave", event => {
-  if (event.pointerType === "touch") return;
-  window.clearTimeout(closeTimer);
-  closeTimer = window.setTimeout(() => resumeCard.classList.remove("is-hover-expanded"), 180);
-});
-resumeCard?.addEventListener("focusin", () => {
-  window.clearTimeout(closeTimer);
-  resumeCard.classList.add("is-hover-expanded");
-});
-resumeCard?.addEventListener("focusout", event => {
-  if (!resumeCard.contains(event.relatedTarget as Node | null)) resumeCard.classList.remove("is-hover-expanded");
-});
-resumeDismiss?.addEventListener("click", () => { if (resumeCard) resumeCard.hidden = true; });
+}
+
+const themeButton = document.getElementById("themeToggle");
+if (themeButton) {
+  const paint = () => {
+    const light = document.documentElement.getAttribute("data-theme") === "light";
+    themeButton.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true">' + (light ? "☼" : "◐") + "</span>";
+    themeButton.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+  };
+  paint();
+  themeButton.addEventListener("click", () => {
+    const light = document.documentElement.getAttribute("data-theme") === "light";
+    if (light) {
+      document.documentElement.removeAttribute("data-theme");
+      try { localStorage.setItem("theme", "dark"); } catch {}
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+      try { localStorage.setItem("theme", "light"); } catch {}
+    }
+    paint();
+  });
+}
