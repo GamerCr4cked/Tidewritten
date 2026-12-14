@@ -10,45 +10,45 @@ const catalogue = getEnglishBooks().map(book => ({
 }));
 ---
 <SiteLayout title="Bookshelf" description="Your saved Tidewritten volumes, reading statuses, and favorites on this browser." active="bookshelf">
-<div class="personal-bookshelf-page">
-  <section class="bookshelf-hero">
-    <p class="bookshelf-kicker">YOUR TIDEWRITTEN COLLECTION</p>
-    <h1>My Bookshelf</h1>
-    <p>Your saved volumes in one place. Open any title to continue reading or revisit a book you've marked for later. This bookshelf is stored in this browser and is not synced across devices.</p>
+<div class="personal-bookshelf-page min-w-0 text-[var(--text-primary)]">
+  <section class="bookshelf-hero relative mb-7 overflow-hidden rounded-[20px] border border-[var(--border)] bg-[radial-gradient(ellipse_at_88%_12%,rgba(54,228,232,.12),transparent_42%),linear-gradient(125deg,var(--bg-secondary),var(--bg-card))] p-[clamp(26px,5vw,46px)]">
+    <p class="bookshelf-kicker mb-3 text-[10px] font-extrabold tracking-[2px] uppercase text-[var(--accent)]">YOUR TIDEWRITTEN COLLECTION</p>
+    <h1 class="mb-[10px] text-[clamp(34px,5vw,54px)] leading-[1.1] tracking-[-.055em] text-[var(--text-primary)]">My Bookshelf</h1>
+    <p class="max-w-[650px] text-[13px] leading-[1.8] text-[var(--text-secondary)]">Your saved volumes in one place. Open any title to continue reading or revisit a book you've marked for later. This bookshelf is stored in this browser and is not synced across devices.</p>
   </section>
-  <div class="bookshelf-summary-row" aria-label="Bookshelf summary">
-    <div class="bookshelf-stat"><strong id="bookshelfTotal">0</strong><span>Saved volumes</span></div>
-    <div class="bookshelf-stat"><strong id="bookshelfReading">0</strong><span>Currently reading</span></div>
-    <div class="bookshelf-stat"><strong id="bookshelfWant">0</strong><span>Want to read</span></div>
-    <div class="bookshelf-stat"><strong id="bookshelfCompleted">0</strong><span>Completed</span></div>
-    <div class="bookshelf-stat"><strong id="bookshelfFavorites">0</strong><span>Favorites</span></div>
+  <div class="bookshelf-summary-row mb-6 grid grid-cols-5 gap-[10px] max-[700px]:grid-cols-2" aria-label="Bookshelf summary">
+    <div class="bookshelf-stat min-w-0 rounded-[13px] border border-[var(--border)] bg-[var(--bg-card)] px-4 py-[14px]"><strong class="block text-[23px] leading-[1.2] text-[var(--accent)]" id="bookshelfTotal">0</strong><span class="mt-1 block text-[10px] leading-[1.4] text-[var(--text-muted)]">Saved volumes</span></div>
+    <div class="bookshelf-stat"><strong class="block text-[23px] leading-[1.2] text-[var(--accent)]" id="bookshelfReading">0</strong><span class="mt-1 block text-[10px] leading-[1.4] text-[var(--text-muted)]">Currently reading</span></div>
+    <div class="bookshelf-stat"><strong class="block text-[23px] leading-[1.2] text-[var(--accent)]" id="bookshelfWant">0</strong><span class="mt-1 block text-[10px] leading-[1.4] text-[var(--text-muted)]">Want to read</span></div>
+    <div class="bookshelf-stat"><strong class="block text-[23px] leading-[1.2] text-[var(--accent)]" id="bookshelfCompleted">0</strong><span class="mt-1 block text-[10px] leading-[1.4] text-[var(--text-muted)]">Completed</span></div>
+    <div class="bookshelf-stat"><strong class="block text-[23px] leading-[1.2] text-[var(--accent)]" id="bookshelfFavorites">0</strong><span class="mt-1 block text-[10px] leading-[1.4] text-[var(--text-muted)]">Favorites</span></div>
   </div>
-  <p class="bookshelf-unavailable" id="bookshelfUnavailable" role="status" hidden>Bookshelf storage is unavailable or contains unreadable data. Existing data has been left untouched.</p>
-  <div class="bookshelf-toolbar">
-    <label class="bookshelf-search-label" for="bookshelfSearch">Find a saved volume
-      <input class="bookshelf-search" id="bookshelfSearch" type="search" placeholder="Search title or series…" autocomplete="off">
+  <p class="bookshelf-unavailable mb-4 rounded-[10px] border border-[rgba(224,170,94,.35)] px-[14px] py-3 text-xs text-[var(--text-secondary)]" id="bookshelfUnavailable" role="status" hidden>Bookshelf storage is unavailable or contains unreadable data. Existing data has been left untouched.</p>
+  <div class="bookshelf-toolbar mb-4 grid grid-cols-[minmax(0,1fr)_minmax(190px,260px)] items-end gap-[14px] max-[520px]:grid-cols-1">
+    <label class="bookshelf-search-label grid gap-[7px] text-[10px] font-bold uppercase tracking-[.08em] text-[var(--text-muted)]" for="bookshelfSearch">Find a saved volume
+      <input class="bookshelf-search min-h-[43px] w-full min-w-0 rounded-[10px] border border-[var(--border-light)] bg-[var(--bg-card)] px-3 py-[9px] text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)] focus:ring-[3px] focus:ring-[var(--accent-subtle)]" id="bookshelfSearch" type="search" placeholder="Search title or series…" autocomplete="off">
     </label>
-    <label class="bookshelf-filter-label" for="bookshelfSort">Sort volumes
-      <select class="bookshelf-filter" id="bookshelfSort">
+    <label class="bookshelf-filter-label grid gap-[7px] text-[10px] font-bold uppercase tracking-[.08em] text-[var(--text-muted)]" for="bookshelfSort">Sort volumes
+      <select class="bookshelf-filter min-h-[43px] w-full min-w-0 rounded-[10px] border border-[var(--border-light)] bg-[var(--bg-card)] px-3 py-[9px] text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)] focus:ring-[3px] focus:ring-[var(--accent-subtle)]" id="bookshelfSort">
         <option value="series">Series name (A–Z)</option>
         <option value="series-desc">Series name (Z–A)</option>
         <option value="recent">Recently saved</option>
       </select>
     </label>
   </div>
-  <div class="bookshelf-tabs" role="group" aria-label="Filter bookshelf">
-    <button class="bookshelf-tab" type="button" data-shelf-filter="all" aria-pressed="true">All saved</button>
+  <div class="bookshelf-tabs mb-5 flex gap-2 overflow-x-auto overscroll-x-contain border-b border-[var(--border)] px-0.5 pt-0.5 pb-3 [scrollbar-width:thin]" role="group" aria-label="Filter bookshelf">
+    <button class="bookshelf-tab min-h-9 flex-none cursor-pointer rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-[13px] py-[7px] text-[11px] font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent-subtle)] aria-pressed:text-[var(--accent)]" type="button" data-shelf-filter="all" aria-pressed="true">All saved</button>
     <button class="bookshelf-tab" type="button" data-shelf-filter="currently-reading" aria-pressed="false">Currently Reading</button>
     <button class="bookshelf-tab" type="button" data-shelf-filter="want-to-read" aria-pressed="false">Want to Read</button>
     <button class="bookshelf-tab" type="button" data-shelf-filter="completed" aria-pressed="false">Completed</button>
     <button class="bookshelf-tab" type="button" data-shelf-filter="favorites" aria-pressed="false">Favorites</button>
   </div>
-  <p class="bookshelf-result-line"><span id="bookshelfResultCount" aria-live="polite">0 saved volumes</span><span>Choose a volume to open it.</span></p>
-  <div class="bookshelf-grid" id="bookshelfGrid"></div>
-  <section class="bookshelf-empty" id="bookshelfEmpty" hidden>
-    <h2 id="bookshelfEmptyTitle">Your bookshelf is empty.</h2>
-    <p id="bookshelfEmptyText">Mark a volume as Want to Read, Currently Reading, Completed, or Favorite from the Library or a reader page. It will appear here automatically.</p>
-    <a href="/library/">Explore the Library ↗</a>
+  <p class="bookshelf-result-line mb-[13px] flex justify-between gap-3 text-[11px] text-[var(--text-muted)]"><span id="bookshelfResultCount" aria-live="polite">0 saved volumes</span><span>Choose a volume to open it.</span></p>
+  <div class="bookshelf-grid grid grid-cols-2 gap-[13px] max-[700px]:grid-cols-1" id="bookshelfGrid"></div>
+  <section class="bookshelf-empty rounded-2xl border border-dashed border-[var(--border-light)] px-5 py-9 text-center text-[var(--text-secondary)]" id="bookshelfEmpty" hidden>
+    <h2 class="mb-[7px] font-reading text-[21px] text-[var(--text-primary)]" id="bookshelfEmptyTitle">Your bookshelf is empty.</h2>
+    <p class="mx-auto mb-[17px] max-w-[480px] text-xs leading-[1.8]" id="bookshelfEmptyText">Mark a volume as Want to Read, Currently Reading, Completed, or Favorite from the Library or a reader page. It will appear here automatically.</p>
+    <a class="text-xs font-bold text-[var(--accent)] no-underline" href="/library/">Explore the Library ↗</a>
   </section>  <script type="application/json" id="bookshelfCatalogue" set:html={JSON.stringify(catalogue).replace(/</g, "\\u003c")}></script>
 </div>
 <script is:inline src="/assets/js/bookshelf.js"></script>
@@ -104,18 +104,18 @@ const catalogue = getEnglishBooks().map(book => ({
     visible.forEach(record => {
       const book = record.book;
       const card = document.createElement(book ? "a" : "article");
-      card.className = "bookshelf-book";
+      card.className = "bookshelf-book grid min-w-0 grid-cols-[86px_minmax(0,1fr)] gap-[15px] rounded-[15px] border border-[var(--border)] bg-[var(--bg-card)] p-[13px] text-inherit no-underline transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[var(--border-light)] hover:shadow-[var(--shadow-md)] max-[520px]:grid-cols-[72px_minmax(0,1fr)] max-[520px]:gap-3 max-[520px]:p-[11px]";
       if (book) card.href = book.path;
       if (book?.cover) {
         const cover = document.createElement("img");
-        cover.className = "bookshelf-cover";
+        cover.className = "bookshelf-cover block w-[86px] aspect-[2/3] rounded-lg object-cover max-[520px]:w-[72px]";
         cover.src = book.cover;
         cover.alt = "";
         cover.loading = "lazy";
         cover.decoding = "async";
         cover.addEventListener("error", () => {
           const fallback = document.createElement("span");
-          fallback.className = "bookshelf-cover-fallback";
+          fallback.className = "bookshelf-cover-fallback grid w-[86px] aspect-[2/3] place-items-center overflow-hidden rounded-lg bg-[linear-gradient(145deg,#123747,#0a1c2a_65%,#164a56)] text-center text-[9px] font-bold tracking-[.08em] text-[#9ce4dc] max-[520px]:w-[72px]";
           fallback.textContent = "TIDEWRITTEN";
           cover.replaceWith(fallback);
         }, { once: true });
@@ -127,34 +127,34 @@ const catalogue = getEnglishBooks().map(book => ({
         card.append(fallback);
       }
       const copy = document.createElement("span");
-      copy.className = "bookshelf-book-copy";
+      copy.className = "bookshelf-book-copy flex min-w-0 flex-col items-start justify-center gap-1.5";
       const series = document.createElement("span");
-      series.className = "bookshelf-series";
+      series.className = "bookshelf-series text-[9px] font-bold uppercase tracking-[.09em] leading-[1.45] text-[var(--accent)]";
       series.textContent = book?.series || "Saved volume";
       const name = document.createElement("strong");
-      name.className = "bookshelf-book-title";
+      name.className = "bookshelf-book-title break-words font-reading text-base font-semibold leading-[1.35] text-[var(--text-primary)] max-[520px]:text-[15px]";
       name.textContent = book?.title || "This volume is no longer in the published catalogue";
       const volume = document.createElement("span");
-      volume.className = "bookshelf-volume";
+      volume.className = "bookshelf-volume text-[10px] text-[var(--text-muted)]";
       volume.textContent = book ? "Volume " + book.volume : record.path;
       const badges = document.createElement("span");
-      badges.className = "bookshelf-book-badges";
+      badges.className = "bookshelf-book-badges mt-[3px] flex flex-wrap gap-[6px]";
       if (record.status) {
         const badge = document.createElement("span");
-        badge.className = "bookshelf-book-badge";
+        badge.className = "bookshelf-book-badge rounded-full border border-[var(--border-light)] px-[7px] py-1 text-[9px] leading-[1.2] text-[var(--text-secondary)]";
         badge.textContent = labels[record.status] || "Saved";
         badges.append(badge);
       }
       if (record.favorite) {
         const badge = document.createElement("span");
-        badge.className = "bookshelf-book-badge favorite";
+        badge.className = "bookshelf-book-badge favorite rounded-full border border-[rgba(54,228,232,.3)] px-[7px] py-1 text-[9px] leading-[1.2] text-[var(--accent)]";
         badge.textContent = "★ Favorite";
         badges.append(badge);
       }
       copy.append(series,name,volume,badges);
       if (book) {
         const hint = document.createElement("span");
-        hint.className = "bookshelf-open-hint";
+        hint.className = "bookshelf-open-hint mt-[5px] text-[10px] font-bold text-[var(--accent)]";
         hint.textContent = "Open volume ↗";
         copy.append(hint);
       }
