@@ -4,7 +4,7 @@ Tidewritten is being transferred from Jekyll/GitHub Pages to Astro + TypeScript 
 
 **This is a technology-only migration, not a redesign.** The original site on `main` is the visual and behavioral source of truth. The migrated site must retain the original pages, reader layout, controls, typography, colours, artwork, responsive behavior, animations, and interactions. Any design changes belong to a separate phase and require a separate request.
 
-**Migration status:** implementation is in progress on `migration/astro-cloudflare`. Production cutover remains blocked until the original experience has passed route, content, visual-parity, browser-storage, accessibility, and Cloudflare preview checks. Preview deployments use a separate Worker; production DNS and the current canonical hostname remain untouched.
+**Migration status:** the Astro + TypeScript migration is merged into `main` and deployed to the Cloudflare Worker `tidewritten`. The canonical hostname `tidewritten.gcr4cked.dpdns.org` is attached to that production Worker. GitHub Pages is retained temporarily as a rollback option while the custom-hostname smoke test completes.
 
 ## Technology
 
