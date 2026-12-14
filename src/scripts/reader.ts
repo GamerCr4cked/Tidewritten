@@ -21,12 +21,16 @@ if (!page) {
     toolsToggle.setAttribute("aria-expanded", String(!open));
     page.querySelector(".reader-tools")?.classList.toggle("is-open", !open);
   });
-  const languageOptions = [...(languageSelect?.options || [])].map(option => ({
-    language: option.value,
-    url: option.dataset.url || "",
-    htmlLang: option.dataset.htmlLang || "en",
-    label: option.textContent || option.value
-  }));
+  const languageOptionNodes = [...document.querySelectorAll<HTMLAnchorElement>(".language-option")];
+  const languageOptions = [...new Map(languageOptionNodes.map(option => {
+    const language = option.dataset.language || "";
+    return [language, {
+      language,
+      url: option.href,
+      htmlLang: option.dataset.htmlLang || "en",
+      label: option.dataset.languageLabel || option.textContent?.trim() || language
+    }];
+  })).values()];
   let activeLanguage = page.dataset.language || "english";
 
   const headings = () => story ? [...story.querySelectorAll<HTMLElement>("h2[id]")] : [];
@@ -155,6 +159,12 @@ if (!page) {
 
       const label = document.querySelector<HTMLElement>("#readerEditionLabel");
       if (label) label.textContent = option.label + " edition";
+      languageOptionNodes.forEach(node => {
+        const selected = node.dataset.language === language;
+        node.classList.toggle("is-selected", selected);
+        if (selected) node.setAttribute("aria-current", "page");
+        else node.removeAttribute("aria-current");
+      });
       root.lang = option.htmlLang;
       page.dataset.language = language;
       activeLanguage = language;
@@ -189,6 +199,86 @@ if (!page) {
   renderIllustrations(readIllustrations(document));
   const languageReady = setReaderLanguage(preferredLanguage, false);
   languageSelect?.addEventListener("change", () => { void setReaderLanguage(languageSelect.value, true); });
+  const closeLanguageMenus = () => {
+    [["languageMenu", "translateToggle"], ["mobileLanguageMenu", "mobileTranslateToggle"]].forEach(([menuId, buttonId]) => {
+      const menu = document.getElementById(menuId);
+      const button = document.getElementById(buttonId);
+      if (menu) menu.hidden = true;
+      button?.setAttribute("aria-expanded", "false");
+    });
+  };
+  const wireLanguageMenu = (pickerId: string, buttonId: string, menuId: string) => {
+    const picker = document.getElementById(pickerId);
+    const button = document.getElementById(buttonId);
+    const menu = document.getElementById(menuId);
+    if (!picker || !button || !menu) return;
+    button.addEventListener("click", () => {
+      const opening = menu.hidden;
+      closeLanguageMenus();
+      menu.hidden = !opening;
+      button.setAttribute("aria-expanded", String(opening));
+    });
+    document.addEventListener("click", event => {
+      if (!picker.contains(event.target as Node)) {
+        menu.hidden = true;
+        button.setAttribute("aria-expanded", "false");
+      }
+    });
+  };
+  wireLanguageMenu("languagePicker", "translateToggle", "languageMenu");
+  wireLanguageMenu("mobileLanguagePicker", "mobileTranslateToggle", "mobileLanguageMenu");
+  languageOptionNodes.forEach(node => node.addEventListener("click", event => {
+    event.preventDefault();
+    const targetLanguage = node.dataset.language || "";
+    void setReaderLanguage(targetLanguage, true);
+    closeLanguageMenus();
+    const mobileMenu = document.getElementById("mobileReaderMenu");
+    const mobileButton = document.getElementById("mobileMenuToggle");
+    if (mobileMenu) mobileMenu.hidden = true;
+    mobileButton?.setAttribute("aria-expanded", "false");
+  }));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeLanguageMenus();
+  });
+  const mobileMenuButton = document.getElementById("mobileMenuToggle");
+  const mobileMenu = document.getElementById("mobileReaderMenu");
+  mobileMenuButton?.addEventListener("click", () => {
+    const opening = mobileMenu?.hidden ?? false;
+    if (mobileMenu) mobileMenu.hidden = !opening;
+    mobileMenuButton.setAttribute("aria-expanded", String(opening));
+  });
+  document.addEventListener("click", event => {
+    const panel = document.querySelector(".reader-panel");
+    if (mobileMenu && !mobileMenu.hidden && panel && !panel.contains(event.target as Node)) {
+      mobileMenu.hidden = true;
+      mobileMenuButton?.setAttribute("aria-expanded", "false");
+    }
+  });
+  const settingsMenus = [...document.querySelectorAll<HTMLDetailsElement>(".reader-settings")];
+  const closeSettings = (restoreFocus = false) => settingsMenus.forEach(menu => {
+    if (!menu.open) return;
+    menu.open = false;
+    if (restoreFocus) menu.querySelector("summary")?.focus();
+  });
+  document.addEventListener("click", event => {
+    settingsMenus.forEach(menu => { if (menu.open && !menu.contains(event.target as Node)) menu.open = false; });
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeSettings(true);
+  });
+  const themeButton = document.getElementById("themeToggle");
+  themeButton?.addEventListener("click", () => {
+    const light = root.getAttribute("data-theme") === "light";
+    if (light) {
+      root.removeAttribute("data-theme");
+      try { localStorage.setItem("theme", "dark"); } catch {}
+    } else {
+      root.setAttribute("data-theme", "light");
+      try { localStorage.setItem("theme", "light"); } catch {}
+    }
+    document.dispatchEvent(new CustomEvent("tidewritten:theme-change"));
+    themeButton.setAttribute("aria-label", light ? "Switch to light theme" : "Switch to dark theme");
+  });
 
   const defaultPreferences = { theme: "ocean", accent: "default", line: "1.95", width: "720" };
   const allowed: Record<string, string[]> = {
@@ -217,10 +307,12 @@ if (!page) {
     root.style.setProperty("--reader-size", Math.max(16, Math.min(25, size)) + "px");
     root.style.setProperty("--reader-line-height", preferences.line || "1.95");
     root.style.setProperty("--reader-measure", (preferences.width || "720") + "px");
+    root.style.setProperty("--measure", (preferences.width || "720") + "px");
     const accent = preferences.accent === "default"
       ? (accents[preferences.theme || "ocean"] || accents.ocean)[root.dataset.theme === "light" ? "light" : "dark"]
       : preferences.accent;
     root.style.setProperty("--reader-accent", accent);
+    root.style.setProperty("--accent", accent);
     document.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-reader-pref]").forEach(control => {
       const key = control.dataset.readerPref || "";
       if (key in preferences) control.value = preferences[key] || "";
@@ -396,8 +488,8 @@ if (!page) {
   function updateProgress() {
     const max = document.documentElement.scrollHeight - innerHeight;
     const percent = max > 0 ? Math.min(100, Math.max(0, Math.round(scrollY / max * 100))) : 100;
-    document.querySelectorAll<HTMLElement>("[data-reading-percent]").forEach(node => node.textContent = percent + "%");
-    document.querySelectorAll<HTMLElement>("[data-reading-fill]").forEach(node => node.style.width = percent + "%");
+    document.querySelectorAll<HTMLElement>("[data-reading-percent], #readingPercentage, #mobileReadingPercentage, #mobileProgress").forEach(node => node.textContent = percent + "%");
+    document.querySelectorAll<HTMLElement>("[data-reading-fill], #readingProgressFill, #mobileReadingProgressFill").forEach(node => node.style.width = percent + "%");
   }
   addEventListener("scroll", updateProgress, { passive: true });
   addEventListener("resize", updateProgress);
