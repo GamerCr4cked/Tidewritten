@@ -21,9 +21,9 @@ This is a technology-only transfer. The original Tidewritten site on `main` is t
 | --- | --- |
 | Jekyll page/layout rendering | Astro pages and layouts |
 | Liquid page metadata and loops | TypeScript catalogue data and Astro rendering |
-| Original global `assets/css/style.css` | `public/assets/css/style.css` (copied unchanged) |
-| Original reader layout's embedded stylesheet | `public/assets/css/reader.css` (extracted unchanged) |
-| Original Library page's embedded stylesheet | `src/styles/legacy-library.css` (extracted unchanged) |
+| Original global `assets/css/style.css` | `src/styles/legacy-site.css` (curated; 111.6 KB reduced to 40.5 KB) |
+| Original reader layout's embedded stylesheet | `src/styles/legacy-reader.css` (extracted into the reader-only legacy layer) |
+| Original Library page's embedded stylesheet | `src/styles/legacy-library.css` (isolated in the legacy layer and loaded only on the Library route) |
 | Browser scripts | TypeScript modules where logic is migrated; original script retained where its behavior is still the source of truth |
 | GitHub Pages build/deploy | Cloudflare Workers Static Assets preview and gated production deployment |
 

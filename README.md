@@ -17,15 +17,15 @@ Tidewritten is being transferred from Jekyll/GitHub Pages to Astro + TypeScript 
 
 ## Styling architecture
 
-Tailwind CSS 4 is the primary styling system for migrated page and component UI. The existing Tidewritten palette and type families are exposed as Tailwind theme tokens in `src/styles/tokens.css`. Site and reader styles are compiled separately. Remaining legacy CSS is isolated in a lower-priority `legacy` cascade layer while page-by-page utility migration proceeds; specialized story typography, dialogue presentation, artwork, and animation treatments remain custom CSS until they can be replaced without visual regression.
+Tailwind CSS 4 is the primary styling system for migrated page and component UI. The existing Tidewritten palette and type families are exposed as Tailwind theme tokens in `src/styles/tokens.css`. Site and reader styles are compiled separately. Remaining specialized CSS is isolated in a lower-priority `legacy` cascade layer; shared navigation, page layouts, cards, forms, statistics, bookshelf UI, and reader shell are being migrated to utilities. Story typography, cover artwork, pseudo-element illustration, and animation treatments remain custom CSS where that is the clearer implementation. The former 111.6 KB site stylesheet has been reduced to a 40.5 KB curated file.
 
 ## Technology mapping
 
 - Jekyll layouts and page rendering → Astro layouts and routes.
 - Liquid metadata and loops → typed catalogue data and Astro rendering.
-- Original global stylesheet → retained unchanged as `public/assets/css/style.css`.
-- Original reader stylesheet → retained unchanged as `public/assets/css/reader.css`.
-- Original Library styles → retained unchanged in `src/styles/legacy-library.css`.
+- The site stylesheet is curated into `src/styles/legacy-site.css` and isolated in the `legacy` cascade layer; redundant legacy page styles and duplicate public copies have been removed.
+- Reader-specific presentation is isolated in `src/styles/legacy-reader.css` and loaded through the separate reader entry stylesheet.
+- Library-only visual treatments remain in `src/styles/legacy-library.css`, also isolated in the `legacy` layer and loaded only by the Library route.
 - Browser-side behavior → TypeScript ports that preserve the original interaction contracts.
 
 ## Local development
