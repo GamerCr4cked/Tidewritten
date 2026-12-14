@@ -1,17 +1,17 @@
 @theme {
-  --color-tide: #36e4e8;
-  --color-tide-hover: #9afbff;
-  --color-ocean-950: #07131d;
-  --color-ocean-900: #0a1a25;
-  --color-ocean-850: #0c202b;
-  --color-ocean-800: #102b38;
-  --color-paper: #e5f7fb;
-  --color-muted: #9ab7c4;
-  --color-muted-strong: #668493;
-  --color-line: #173342;
+  --color-tide: var(--accent);
+  --color-tide-hover: var(--accent-hover);
+  --color-ocean-950: var(--bg-primary);
+  --color-ocean-900: var(--bg-secondary);
+  --color-ocean-850: var(--bg-card);
+  --color-ocean-800: var(--bg-card-hover);
+  --color-paper: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-muted-strong: var(--text-muted);
+  --color-line: var(--border);
   --font-sans: "DM Sans", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: "Manrope", Inter, sans-serif;
   --font-reading: "Literata", Georgia, serif;
   --font-editorial: "Playfair Display", Georgia, serif;
-  --shadow-tide: 0 0 24px rgba(54, 228, 232, .18);
+  --shadow-tide: 0 0 24px var(--accent-glow);
 }
