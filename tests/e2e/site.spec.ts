@@ -35,7 +35,7 @@ test("Reader switches language in place and remembers the choice per volume", as
   await page.locator("#translateToggle").click();
   await page.locator('#languageMenu .language-option[data-language="hinglish"]').click();
   await expect(page.locator("#story-content")).toContainText("Akito Mori ke paas college survive karne ka ek fixed system tha");
-  await expect(page).toHaveURL(new RegExp(englishPath.replace(/[.*+?^$\{\}()|[\]\\]/g, "\\$&") + "$"));
+  await expect(page).toHaveURL(/\/book\/Meet-Again-Trilogy-Vol\.1\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "hi-Latn");
   await page.reload();
   await expect(page.locator('#languageMenu .language-option[data-language="hinglish"]')).toHaveClass(/is-selected/);
