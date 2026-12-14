@@ -20,10 +20,11 @@ The production Worker is deployed from `main` by `.github/workflows/deploy-produ
 - [x] Cloudflare-managed DNS record created for the Worker hostname.
 - [x] Main-branch production workflow created.
 - [x] Build, content audit, type-check, route verification, and browser tests passed in the first production workflow run.
-- [ ] Final smoke test against the custom hostname completes.
-- [ ] Remove the GitHub Pages custom-domain configuration and its root `CNAME` file after the smoke test passes.
+- [x] Final smoke test against the custom hostname passed in GitHub Actions.
+- [x] Remove the root `CNAME` file from `main` after the production hostname passed verification.
+- [ ] Unpublish GitHub Pages hosting in repository settings if the default `github.io` site is no longer wanted.
 
-GitHub Pages is retained only as a temporary rollback option until the custom-hostname smoke test is confirmed. Do not delete the GitHub repository or disable source control.
+The GitHub Pages custom-domain file has been removed. GitHub Pages itself may still serve the repository at its default `github.io` URL until it is unpublished in repository settings. Do not delete the GitHub repository or disable source control.
 
 ## Preview Worker
 
