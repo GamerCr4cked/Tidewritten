@@ -324,7 +324,9 @@ if (!page) {
   try {
     const stored = JSON.parse(localStorage.getItem(preferenceKey) || "null");
     if (stored && typeof stored === "object") {
-      for (const key of Object.keys(allowed)) if (allowed[key]?.includes(String(stored[key]))) preferences[key] = String(stored[key]);
+      (["theme", "line", "width"] as const).forEach(key => {
+        if (allowed[key]?.includes(String(stored[key]))) preferences[key] = String(stored[key]);
+      });
       if (stored.accent === "default" || /^#[0-9a-f]{6}$/i.test(stored.accent)) preferences.accent = stored.accent;
     }
     size = Number(localStorage.getItem(sizeKey)) || 19;
@@ -373,7 +375,10 @@ if (!page) {
     document.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-reader-pref]").forEach(control => {
       const key = control.dataset.readerPref || "";
       if (key === "accent") control.value = preferences.accent === "default" ? defaultAccent : preferences.accent;
-      else if (key in preferences) control.value = preferences[key] || "";
+      else {
+        const value = (preferences as Record<string, string>)[key];
+        if (value !== undefined) control.value = value;
+      }
     });
   };
   const applyPreferences = () => {
@@ -405,7 +410,10 @@ if (!page) {
       if (key === "accent") {
         if (!/^#[0-9a-f]{6}$/i.test(value)) return;
         preferences.accent = value;
-      } else if (allowed[key]?.includes(value)) preferences[key] = value;
+      } else {
+        const preferenceName = key as "theme" | "line" | "width";
+        if (allowed[preferenceName]?.includes(value)) preferences[preferenceName] = value;
+      }
       applyPreferences();
       savePreferences();
     });
