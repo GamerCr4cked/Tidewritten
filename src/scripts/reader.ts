@@ -48,11 +48,12 @@ if (!page) {
     return { scrollY, chapterId: heading?.id || "", headingOffset: heading?.getBoundingClientRect().top ?? 0 };
   };
 
-  const updateText = (doc: Document, selector: string, targetSelector: string) => {
+  const updateText = (doc: Document, selector: string, targetSelector: string, fallback = "") => {
     const source = doc.querySelector(selector);
     const target = document.querySelector<HTMLElement>(targetSelector);
     if (!target) return;
-    const value = source?.textContent?.trim() || "";
+    const translatedValue = source?.textContent?.trim() || "";
+    const value = translatedValue || fallback;
     target.textContent = value;
     const section = target.closest<HTMLElement>("[data-presentation-section]");
     if (section) section.hidden = !value;
@@ -67,6 +68,16 @@ if (!page) {
     } catch {
       return [];
     }
+  };
+  const presentationFallbacks = {
+    tagline: document.querySelector<HTMLElement>("#readerTagline")?.textContent || "",
+    volumeNote: document.querySelector<HTMLElement>("#readerVolumeNote")?.textContent || "",
+    seriesDescription: document.querySelector<HTMLElement>("#seriesDescription")?.textContent || "",
+    synopsis: document.querySelector<HTMLElement>("#volumeSynopsis")?.textContent || "",
+    authorNote: document.querySelector<HTMLElement>("#authorNote")?.textContent || "",
+    closingNote: document.querySelector<HTMLElement>("#closingNote")?.textContent || "",
+    coverAlt: document.querySelector<HTMLImageElement>("#volumeCover img")?.alt || "",
+    illustrations: readIllustrations(document)
   };
 
   const renderIllustrations = (items: any[]) => {
@@ -149,19 +160,19 @@ if (!page) {
       if (!translatedStory) throw new Error("The selected edition has no story content.");
 
       story.innerHTML = translatedStory.innerHTML;
-      updateText(translated, "#readerTagline", "#readerTagline");
-      updateText(translated, "#seriesDescription", "#seriesDescription");
-      updateText(translated, "#volumeSynopsis", "#volumeSynopsis");
-      updateText(translated, "#authorNote", "#authorNote");
-      updateText(translated, "#closingNote", "#closingNote");
+      updateText(translated, "#readerTagline", "#readerTagline", presentationFallbacks.tagline);
+      updateText(translated, "#seriesDescription", "#seriesDescription", presentationFallbacks.seriesDescription);
+      updateText(translated, "#volumeSynopsis", "#volumeSynopsis", presentationFallbacks.synopsis);
+      updateText(translated, "#authorNote", "#authorNote", presentationFallbacks.authorNote);
+      updateText(translated, "#closingNote", "#closingNote", presentationFallbacks.closingNote);
 
       const sourceNote = translated.querySelector("#readerVolumeNote");
       const targetNote = document.querySelector<HTMLElement>("#readerVolumeNote");
-      if (sourceNote && targetNote) targetNote.textContent = sourceNote.textContent || "";
+      if (targetNote) targetNote.textContent = sourceNote?.textContent?.trim() || presentationFallbacks.volumeNote;
 
       const sourceCover = translated.querySelector<HTMLImageElement>("#volumeCover img");
       const targetCover = document.querySelector<HTMLImageElement>("#volumeCover img");
-      if (sourceCover && targetCover) targetCover.alt = sourceCover.alt;
+      if (sourceCover && targetCover) targetCover.alt = sourceCover.alt.trim() || presentationFallbacks.coverAlt;
 
       const label = document.querySelector<HTMLElement>("#readerEditionLabel");
       if (label) label.textContent = option.label + " edition";
@@ -175,7 +186,8 @@ if (!page) {
       page.dataset.language = language;
       activeLanguage = language;
       if (languageSelect) languageSelect.value = language;
-      renderIllustrations(readIllustrations(translated));
+      const translatedIllustrations = readIllustrations(translated);
+      renderIllustrations(translatedIllustrations.length ? translatedIllustrations : presentationFallbacks.illustrations);
 
       requestAnimationFrame(() => {
         const restored = position.chapterId ? document.getElementById(position.chapterId) : null;
