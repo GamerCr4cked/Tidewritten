@@ -1,4 +1,5 @@
 ---
+import "../styles/site.css";
 const {title="Tidewritten",description="An independent multilingual light-novel library.",active="",canonical=Astro.url.pathname,htmlLang="en"}=Astro.props;
 const canonicalUrl=new URL(canonical,Astro.site||"https://tidewritten.gcr4cked.dpdns.org").toString();
 ---
@@ -13,18 +14,17 @@ const canonicalUrl=new URL(canonical,Astro.site||"https://tidewritten.gcr4cked.d
   <link rel="canonical" href={canonicalUrl}>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="icon" type="image/png" href="/icon.png">
   <title>{title} | Tidewritten</title>
   <script is:inline>
     (function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();
   </script>
 </head>
-<body>
-  <div class="site-wrapper">
-    <header class="site-header">
-      <a href="/" class="brand-link" aria-label="Tidewritten home"><span class="brand-mark" aria-hidden="true">≈</span><span class="brand-word">Tidewritten</span></a>
-      <nav class="site-nav" aria-label="Main navigation">
+<body class="m-0 min-h-screen min-w-[320px] font-sans text-[15px] leading-[1.7] antialiased">
+  <div class="site-wrapper relative z-[1] flex min-h-screen flex-col">
+    <header class="site-header sticky top-0 z-[200] flex h-[60px] items-center justify-center border-b border-[var(--border)] bg-[rgba(10,14,20,.85)] px-10 py-4 backdrop-blur-[20px]">
+      <a href="/" class="brand-link font-display text-[22px] font-bold tracking-[.5px] text-[var(--accent)] no-underline transition-colors duration-200" aria-label="Tidewritten home"><span class="brand-mark" aria-hidden="true">≈</span><span class="brand-word">Tidewritten</span></a>
+      <nav class="site-nav flex items-center gap-3" aria-label="Main navigation">
         <a href="/" aria-current={active==="home"?"page":undefined}>Home</a>
         <a href="/library/" aria-current={active==="library"?"page":undefined}>Library</a>
         <a href="/bookshelf/" aria-current={active==="bookshelf"?"page":undefined}>Bookshelf</a>
@@ -33,7 +33,7 @@ const canonicalUrl=new URL(canonical,Astro.site||"https://tidewritten.gcr4cked.d
       </nav>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
     </header>
-    <main class="content-area">
+    <main class="content-area relative z-[1] w-full flex-1">
       <aside class="reading-resume-card" id="readingResumeCard" aria-label="Continue reading" hidden>
         <div class="reading-resume-topline">
           <span class="reading-resume-kicker">READING HISTORY</span>
@@ -51,7 +51,7 @@ const canonicalUrl=new URL(canonical,Astro.site||"https://tidewritten.gcr4cked.d
       </aside>
       <slot />
     </main>
-    <footer class="site-footer">
+    <footer class="site-footer mt-auto border-t border-[var(--border)] px-6 py-8 text-center text-[var(--text-secondary)]">
       <span class="footer-wave" aria-hidden="true">〰</span>
       <p><strong>Tidewritten</strong> <span>— an independent light-novel reading project.</span></p>
       <nav class="footer-links" aria-label="Project links">

@@ -1,0 +1,4 @@
+@layer theme, base, legacy, components, utilities;
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./legacy-reader.css" layer(legacy);

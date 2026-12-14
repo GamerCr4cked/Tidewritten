@@ -1,0 +1,16 @@
+@theme {
+  --color-tide: #36e4e8;
+  --color-tide-hover: #9afbff;
+  --color-ocean-950: #07131d;
+  --color-ocean-900: #0a1a25;
+  --color-ocean-850: #0c202b;
+  --color-ocean-800: #102b38;
+  --color-paper: #e5f7fb;
+  --color-muted: #9ab7c4;
+  --color-muted-strong: #668493;
+  --color-line: #173342;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-reading: "Literata", Georgia, serif;
+  --shadow-tide: 0 0 24px rgba(54, 228, 232, .18);
+}

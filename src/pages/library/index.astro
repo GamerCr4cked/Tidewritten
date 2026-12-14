@@ -1,6 +1,5 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import "../../styles/legacy-library.css";
 import { getSeries, getEditionsForBook } from "../../lib/catalog";
 const groups = getSeries().map(group => {
   const books = [...group.books].sort((a, b) => a.volume - b.volume);
