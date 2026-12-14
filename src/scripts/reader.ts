@@ -96,6 +96,7 @@ if (!page) {
           typeof item.alt !== "string") continue;
 
       const figure = document.createElement("figure");
+      figure.className = "story-illustration";
       figure.dataset.twIllustration = "true";
       const image = document.createElement("img");
       image.src = item.image;
@@ -109,7 +110,10 @@ if (!page) {
         caption.textContent = item.caption;
         figure.append(caption);
       }
-      image.addEventListener("error", () => figure.remove());
+      image.addEventListener("error", () => {
+        figure.remove();
+        gallery.hidden = galleryGrid.childElementCount === 0;
+      });
 
       if (item.placement === "before-story") {
         figure.dataset.twBeforeStory = "true";
@@ -220,6 +224,15 @@ if (!page) {
   } catch {}
   if (languageSelect) languageSelect.value = activeLanguage;
   renderIllustrations(readIllustrations(document));
+  const volumeCoverImage = document.querySelector<HTMLImageElement>("#volumeCover img");
+  if (volumeCoverImage) {
+    const showCoverFallback = () => {
+      volumeCoverImage.closest(".volume-cover")?.classList.add("is-fallback");
+      volumeCoverImage.hidden = true;
+    };
+    volumeCoverImage.addEventListener("error", showCoverFallback, { once: true });
+    if (volumeCoverImage.complete && volumeCoverImage.naturalWidth === 0) showCoverFallback();
+  }
   const languageReady = setReaderLanguage(preferredLanguage, false);
   languageSelect?.addEventListener("change", () => { void setReaderLanguage(languageSelect.value, true); });
   const closeLanguageMenus = () => {
