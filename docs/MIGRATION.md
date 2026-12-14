@@ -1,28 +1,73 @@
 # Jekyll to Astro migration record
 
-## Invariants
-1. Every published English, Hinglish, and Banglish edition remains available.
-2. Existing public permalinks remain unchanged.
-3. Story prose and translation text remain unchanged during the initial migration.
-4. Cover art and site icon are retained.
-5. Browser data remains readable under the original local-storage keys.
-6. The old production deployment remains available until acceptance tests pass.
+## Migration objective
+
+This is a technology-only transfer. The original Tidewritten site on `main` is the visual and behavioral source of truth. Astro, TypeScript, and Cloudflare replace the build and hosting stack; they must not introduce a redesign.
+
+## Non-negotiable fidelity invariants
+
+1. Preserve the original page structure, content hierarchy, copy, typography, spacing, colours, artwork, responsive breakpoints, and navigation.
+2. Preserve original animations, easing, transitions, hover states, control placement, menus, and keyboard/touch interactions.
+3. Preserve the original reader panel, language picker, Customize menus, mobile reader menu, progress indicators, theme toggle, volume introduction, bookshelf controls, illustrations, author note, volume navigation, and endnote.
+4. Preserve every published English, Hinglish, and Banglish edition and its original story wording.
+5. Preserve existing public permalinks and legacy redirect routes.
+6. Preserve the original browser-local storage keys and their existing data contracts.
+7. Do not add visual features, change wording, or redesign a page during the technology-transfer phase. Any design work is a separate later phase and requires a separate request.
+8. Keep the production deployment and DNS untouched until the migrated preview passes parity and functional acceptance.
+
+## Technology mapping
+
+| Original | Migrated |
+| --- | --- |
+| Jekyll page/layout rendering | Astro pages and layouts |
+| Liquid page metadata and loops | TypeScript catalogue data and Astro rendering |
+| Original global `assets/css/style.css` | `public/assets/css/style.css` (copied unchanged) |
+| Original reader layout's embedded stylesheet | `public/assets/css/reader.css` (extracted unchanged) |
+| Original Library page's embedded stylesheet | `src/styles/legacy-library.css` (extracted unchanged) |
+| Browser scripts | TypeScript modules where logic is migrated; original script retained where its behavior is still the source of truth |
+| GitHub Pages build/deploy | Cloudflare Workers Static Assets preview and gated production deployment |
+
+## Content and asset invariants
+
+- All 56 original edition files were migrated byte-for-byte.
+- All 17 original cover files were migrated byte-for-byte.
+- The original site stylesheet and bookshelf script are retained as compatibility assets.
+- Story prose and translation text are not to be rewritten during this phase.
 
 ## Storage contracts
-- tidewritten-personal-bookshelf-v1: statuses and favorites keyed by canonical volume path.
-- tidewritten-reading-progress-v1: last position, volume, chapter and scroll offset.
-- tidewritten-reader-preferences-v1: reader theme, accent, line spacing and width.
-- tidewritten-reader-size: reader text size.
-- tidewritten-reading-stats-v1: active time, chapter/volume completion and daily activity.
-- readingHistory: recently opened editions.
-- theme: global appearance preference.
+
+- `tidewritten-personal-bookshelf-v1`: statuses and favorites keyed by canonical volume path.
+- `tidewritten-reading-progress-v1`: last position, volume, chapter and scroll offset.
+- `tidewritten-reader-preferences-v1`: reader theme, accent, line spacing and width.
+- `tidewritten-reader-size`: reader text size.
+- `tidewritten-reading-stats-v1`: active time, chapter/volume completion and daily activity.
+- `readingHistory`: recently opened editions.
+- `theme`: global appearance preference.
+- `tidewritten-language:<canonical-volume-path>`: selected edition for each volume.
 
 ## Acceptance checklist
-- [ ] Build from a clean dependency install.
-- [ ] Verify every edition permalink and chapter anchor.
-- [ ] Compare migrated story content with source files.
-- [ ] Verify language switching and edition availability.
-- [ ] Test bookshelf and progress with real legacy browser data.
-- [ ] Test chapter tracking, reading-time accounting, and statistics.
-- [ ] Check mobile, keyboard, reduced-motion, and colour contrast behavior.
-- [ ] Verify Cloudflare preview and custom-domain routing before cutover.
+
+### Technology and content
+- [ ] Clean dependency install, type-check, content audit, and static build pass.
+- [ ] Every original route, permalink, redirect, and chapter anchor is present.
+- [ ] Every edition and story body matches the original source.
+- [ ] Cloudflare preview deployment and remote browser tests pass.
+
+### Visual parity
+- [ ] Compare Home, Library, Bookshelf, About, Statistics, Coming Soon, 404, and the epilogue against the original site.
+- [ ] Compare reader pages on desktop and mobile, including the floating control panel and mobile menu.
+- [ ] Verify original typography, spacing, colour tokens, artwork, and responsive breakpoints.
+- [ ] Verify original animation timing, easing, transitions, and hover states.
+- [ ] Confirm no migration-only redesign styles are active.
+
+### Behavior
+- [ ] Verify in-place language switching, canonical URLs, and per-volume language persistence.
+- [ ] Test bookshelf and progress using real legacy browser data.
+- [ ] Test text size, theme, accent, line spacing, reading width, and reset behavior.
+- [ ] Test chapter tracking, active reading-time accounting, and statistics.
+- [ ] Check keyboard, touch, reduced-motion, and accessibility behavior.
+
+## Deployment safety
+
+- The migration branch and Cloudflare preview are isolated from production.
+- Production DNS, the current production site, and the open migration pull request must remain unchanged until the full acceptance checklist is complete and the owner explicitly approves cutover.
