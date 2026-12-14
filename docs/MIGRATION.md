@@ -1,87 +1,65 @@
-# Jekyll to Astro migration record
+# Tidewritten migration record
 
-## Migration objective
+## Status: complete
 
-This is a technology-only transfer. The original Tidewritten site on `main` is the visual and behavioral source of truth. Astro, TypeScript, and Cloudflare replace the build and hosting stack; they must not introduce a redesign.
+The Jekyll/GitHub Pages application was migrated to Astro + TypeScript with Cloudflare Workers Static Assets. The separate Tailwind CSS 4 migration is also complete and merged into `main`.
 
-## Non-negotiable fidelity invariants
+- Astro migration: PR #94.
+- Tailwind CSS 4 migration: PR #95.
+- Current production Worker: `tidewritten`.
+- Canonical production URL: https://tidewritten.gcr4cked.dpdns.org/
+- Production deployment after the Tailwind merge: [GitHub Actions run 49258849018](https://github.com/GamerCr4cked/Tidewritten/actions/runs/49258849018).
 
-1. Preserve the original page structure, content hierarchy, copy, typography, spacing, colours, artwork, responsive breakpoints, and navigation.
-2. Preserve original animations, easing, transitions, hover states, control placement, menus, and keyboard/touch interactions.
-3. Preserve the original reader panel, language picker, Customize menus, mobile reader menu, progress indicators, theme toggle, volume introduction, bookshelf controls, illustrations, author note, volume navigation, and endnote.
-4. Preserve every published English, Hinglish, and Banglish edition and its original story wording.
-5. Preserve existing public permalinks and legacy redirect routes.
-6. Preserve the original browser-local storage keys and their existing data contracts.
-7. Do not add visual features, change wording, or redesign a page during the technology-transfer phase. Any design work is a separate later phase and requires a separate request.
-8. Keep the production deployment and DNS untouched until the migrated preview passes parity and functional acceptance.
+## Preservation requirements
+
+The migration preserved the original content and user-facing contracts:
+
+1. Keep published English, Hinglish, and Banglish editions.
+2. Keep story prose, titles, chapter headings, character names, and translation wording unchanged.
+3. Preserve canonical English volume URLs and in-place edition switching.
+4. Preserve per-volume language memory.
+5. Preserve browser-local bookshelf, reading progress, reader preferences, reading statistics, recent history, and global theme storage contracts.
+6. Preserve reader controls, responsive layouts, artwork, typography, and specialized presentation.
+7. Keep static content and assets available without introducing a server-side account or database dependency.
 
 ## Technology mapping
 
-| Original | Migrated |
+| Previous implementation | Current implementation |
 | --- | --- |
 | Jekyll page/layout rendering | Astro pages and layouts |
-| Liquid page metadata and loops | TypeScript catalogue data and Astro rendering |
-| Original global `assets/css/style.css` | `src/styles/legacy-site.css` (curated; 111.6 KB reduced to 40.5 KB) |
-| Original reader layout's embedded stylesheet | `src/styles/legacy-reader.css` (extracted into the reader-only legacy layer) |
-| Original Library page's embedded stylesheet | `src/styles/legacy-library.css` (isolated in the legacy layer and loaded only on the Library route) |
-| Browser scripts | TypeScript modules where logic is migrated; original script retained where its behavior is still the source of truth |
-| GitHub Pages build/deploy | Cloudflare Workers Static Assets preview and gated production deployment |
+| Liquid metadata and loops | Typed TypeScript catalogue and Astro rendering |
+| Jekyll story pages | Static routes generated from `src/content/editions/` |
+| Original site CSS | Curated site/reader/library styles in the Tailwind `legacy` cascade layer |
+| Browser scripts | TypeScript modules and retained compatibility script where still used |
+| GitHub Pages production hosting | Cloudflare Workers Static Assets |
+| Manual static output | GitHub Actions validation and deployment |
 
-## Content and asset invariants
+## Tailwind CSS 4 phase
 
-- All 56 original edition files were migrated byte-for-byte.
-- All 17 original cover files were migrated byte-for-byte.
-- The original site stylesheet and bookshelf script are retained as compatibility assets.
-- Story prose and translation text are not to be rewritten during this phase.
+PR #95 completed the styling-system migration without treating it as a redesign.
 
-## Storage contracts
+- Added Tailwind CSS 4 through `@tailwindcss/vite`.
+- Added theme tokens that map to the existing Tidewritten CSS variables.
+- Split site and reader CSS entry points.
+- Migrated shared layouts, page shells, cards, forms, controls, and reader wrappers to utilities.
+- Retained custom CSS for story typography, cover artwork, decorative effects, and specialized reader presentation.
+- Consolidated the former site stylesheet from approximately 111.6 KB to a curated stylesheet of approximately 40.5 KB.
+- Removed duplicate public CSS copies and confirmed-unused intermediate stylesheets/scripts.
 
-- `tidewritten-personal-bookshelf-v1`: statuses and favorites keyed by canonical volume path.
-- `tidewritten-reading-progress-v1`: last position, volume, chapter and scroll offset.
-- `tidewritten-reader-preferences-v1`: reader theme, accent, line spacing and width.
-- `tidewritten-reader-size`: reader text size.
-- `tidewritten-reading-stats-v1`: active time, chapter/volume completion and daily activity.
-- `readingHistory`: recently opened editions.
-- `theme`: global appearance preference.
-- `tidewritten-language:<canonical-volume-path>`: selected edition for each volume.
+## Validation evidence
 
-## Acceptance checklist
+The migration PR validation and preview workflows passed. The production workflow after the merge also completed successfully, including:
 
-### Technology and content
-- [ ] Clean dependency install, type-check, content audit, and static build pass.
-- [ ] Every original route, permalink, redirect, and chapter anchor is present.
-- [ ] Every edition and story body matches the original source.
-- [ ] Cloudflare preview deployment and remote browser tests pass.
+- Dependency installation.
+- Story content audit.
+- Astro and TypeScript checks.
+- Static build and generated-route verification.
+- Playwright browser acceptance tests.
+- Cloudflare Worker deployment.
+- Production hostname smoke check.
 
-### Visual parity
-- [ ] Compare Home, Library, Bookshelf, About, Statistics, Coming Soon, 404, and the epilogue against the original site.
-- [ ] Compare reader pages on desktop and mobile, including the floating control panel and mobile menu.
-- [ ] Verify original typography, spacing, colour tokens, artwork, and responsive breakpoints.
-- [ ] Verify original animation timing, easing, transitions, and hover states.
-- [ ] Confirm no migration-only redesign styles are active.
+The production run is recorded at [GitHub Actions run 49258849018](https://github.com/GamerCr4cked/Tidewritten/actions/runs/49258849018).
 
-### Behavior
-- [ ] Verify in-place language switching, canonical URLs, and per-volume language persistence.
-- [ ] Test bookshelf and progress using real legacy browser data.
-- [ ] Test text size, theme, accent, line spacing, reading width, and reset behavior.
-- [ ] Test chapter tracking, active reading-time accounting, and statistics.
-- [ ] Check keyboard, touch, reduced-motion, and accessibility behavior.
+## Current maintenance rule
 
-## Deployment safety
-
-- The migration branch and Cloudflare preview are isolated from production.
-- Production DNS, the current production site, and the open migration pull request must remain unchanged until the full acceptance checklist is complete and the owner explicitly approves cutover.
-
-
-## Tailwind CSS 4 migration
-
-The Tailwind migration is a separate styling phase after the Astro/TypeScript/Cloudflare transfer. It is not a redesign.
-
-- Astro integrates Tailwind CSS 4 through `@tailwindcss/vite`.
-- `src/styles/tokens.css` exposes the existing Tidewritten aquatic palette and typography as Tailwind theme tokens.
-- `src/styles/site.css` and `src/styles/reader.css` compile Tailwind separately for the site shell/pages and reader.
-- Retained site, reader, and Library styles are isolated in the `legacy` cascade layer. Tailwind utility classes can override migrated presentation without rewriting story markup or changing the current appearance all at once.
-- Custom CSS is retained only where it still owns specialized story typography, dialogue and character presentation, artwork, pseudo-elements, reader effects, animations, or browser-specific behavior. Remove redundant legacy rules after their utility replacements pass visual and interaction checks.
-- Unused intermediate stylesheets are removed once confirmed unreferenced.
-
-The migration must preserve the full visual identity, page routes, canonical URLs, story content, language switching, per-volume language memory, browser storage contracts, reader settings, progress, bookshelf, and statistics. Production deployment remains unchanged until the full preview acceptance checklist passes.
+The technology migration is finished. Future work should be scoped as normal product maintenance, content publication/translation, accessibility/performance improvements, or an explicitly requested design phase. Do not reopen the migration checklist as if the Astro or Tailwind migration were still pending.

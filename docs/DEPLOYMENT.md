@@ -1,42 +1,22 @@
 # Cloudflare deployment
 
-## Production target
+## Production
 
-Tidewritten is served by Cloudflare Workers Static Assets. GitHub remains the source repository and validation platform; it is not the intended production host.
+- **Worker:** `tidewritten`
+- **Canonical hostname:** https://tidewritten.gcr4cked.dpdns.org/
+- **Build output:** `dist/`
+- **Configuration:** `wrangler.jsonc`
+- **Deployment workflow:** `.github/workflows/deploy-production.yml`
 
-- Production Worker: `tidewritten`
-- Production hostname: `https://tidewritten.gcr4cked.dpdns.org/`
-- Cloudflare zone: `gcr4cked.dpdns.org`
-- Static build output: `dist/`
-- Wrangler configuration: `wrangler.jsonc`
+GitHub remains the source repository and CI/CD platform. Cloudflare Workers Static Assets serves the production site. GitHub Pages is no longer the configured custom-domain production host.
 
-The production Worker is deployed from `main` by `.github/workflows/deploy-production.yml`. The workflow audits story content, type-checks, builds the site, verifies generated routes, runs Playwright acceptance tests, deploys the Worker, and checks the production hostname.
+The production workflow runs on pushes to `main` and manual dispatch. It installs the lockfile-defined dependencies, audits content, type-checks, builds, verifies generated routes, runs Playwright, deploys with Wrangler, and checks the canonical hostname.
 
-## Current cutover state
+The production deployment following the Tailwind CSS 4 merge completed successfully in [workflow run 49258849018](https://github.com/GamerCr4cked/Tidewritten/actions/runs/49258849018).
 
-- [x] Astro migration merged into `main`.
-- [x] Dedicated production Worker `tidewritten` created and deployed.
-- [x] Canonical hostname attached to the production Worker.
-- [x] Cloudflare-managed DNS record created for the Worker hostname.
-- [x] Main-branch production workflow created.
-- [x] Build, content audit, type-check, route verification, and browser tests passed in the first production workflow run.
-- [x] Final smoke test against the custom hostname passed in GitHub Actions.
-- [x] Remove the root `CNAME` file from `main` after the production hostname passed verification.
-- [ ] Unpublish GitHub Pages hosting in repository settings if the default `github.io` site is no longer wanted.
+## Local deployment
 
-The GitHub Pages custom-domain file has been removed. GitHub Pages itself may still serve the repository at its default `github.io` URL until it is unpublished in repository settings. Do not delete the GitHub repository or disable source control.
-
-## Preview Worker
-
-The isolated preview Worker remains available at:
-
-`https://tidewritten-migration-preview.gamercr4cked.workers.dev`
-
-It is separate from the production Worker and should not receive production custom-domain traffic.
-
-## Build and deployment
-
-Requires Node.js 22 or newer.
+Requires Node.js 22 or newer and a Wrangler-compatible Cloudflare API token/account configuration.
 
 ```sh
 npm ci
@@ -46,11 +26,40 @@ npm run build
 node scripts/verify-build.mjs
 npx playwright install chromium
 npm run test:e2e
-npx wrangler@4 deploy
+npx --yes wrangler@4 deploy
 ```
 
-The GitHub Actions workflow runs the same validation and deployment sequence automatically on pushes to `main`.
+Do not run the production deploy command from a feature branch unless you intentionally mean to publish that branch's build to the production Worker. Normal changes should be validated through a pull request first.
+
+## Pull-request previews
+
+The Cloudflare preview workflow builds and tests the PR, then deploys it to an isolated Worker named `tidewritten-pr-<number>`. The preview hostname is:
+
+`https://tidewritten-pr-<number>.gamercr4cked.workers.dev`
+
+The preview is not the production Worker and must not receive the production custom hostname. Preview deployments require the repository's `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` Actions secrets. Fork-originated PRs skip the deployment job because GitHub does not expose repository secrets to untrusted fork workflows; they still receive the normal validation workflow.
+
+A manually dispatched PR-preview workflow uses the `tidewritten-pr-manual` Worker.
+
+## Shared manual preview
+
+The repository also retains a separate manual static-preview target:
+
+- Worker: `tidewritten-migration-preview`
+- Configuration: `cloudflare.config.ts`
+- Command: `npm run cf:deploy`
+- Build prerequisite: run `npm run build` first; the command deploys the existing `dist/` directory.
+
+This target is not production and is not used by the per-PR preview workflow. It remains available for manual preview deployment and should not be confused with the production Worker.
 
 ## Rollback
 
-The original GitHub Pages deployment is being kept temporarily until the production hostname has passed its final smoke test. If a production deployment fails, use the previous Cloudflare Worker version or restore the previous GitHub Pages DNS target as a deliberate rollback. Do not change DNS casually; verify the active deployment first.
+Cloudflare Worker deployments are versioned. If a release introduces a production problem:
+
+1. Stop additional production deployments while investigating.
+2. Open the Cloudflare dashboard and select the `tidewritten` Worker.
+3. Review its deployment history and restore the last known-good version.
+4. Verify the canonical hostname and the affected pages.
+5. Record the incident and fix on a branch before attempting another release.
+
+Do not delete the production Worker, remove the custom hostname, or change DNS as a first response. Prefer a Worker-version rollback.

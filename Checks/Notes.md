@@ -1,46 +1,57 @@
-# Tidewritten — Current technical notes
+# Tidewritten — current technical notes
 
-## Architecture
-Tidewritten is being migrated from Jekyll/Liquid to Astro static output with TypeScript browser modules. Cloudflare Workers Static Assets is the target host. GitHub remains the source repository and GitHub Actions validates the build.
+## Current platform
 
-## Content model
-- Source editions live under src/content/editions/{en,hinglish,banglish}/.
-- Existing HTML chapter content and YAML front matter are retained.
-- gray-matter parses metadata; Astro generates one static page per edition permalink.
+- Production is Astro static output deployed to Cloudflare Workers Static Assets.
+- Worker name: `tidewritten`.
+- Canonical hostname: `tidewritten.gcr4cked.dpdns.org`.
+- Source of truth for active application code: `src/` and `public/`.
+- Node.js 22+ is used by CI.
+- Tailwind CSS 4 is the primary layout/component styling system.
+
+## Content
+
+- Active edition sources: `src/content/editions/{en,hinglish,banglish}/`.
+- HTML story bodies and YAML front matter are parsed with `gray-matter`.
 - English editions define canonical volume identity.
-- Translations point to the English volume through translation_of.
-- Optional presentation metadata includes cover_image, cover_alt, series_description, synopsis, author_note, and illustrations.
-- Missing translated presentation metadata falls back to the matching canonical English edition, then series metadata where applicable.
+- Translations point to the English volume through `translation_of`.
+- Astro generates one static page per edition.
+- The sitemap contains canonical English volume URLs, not duplicate translation URLs.
+- Optional presentation metadata includes `cover_image`, `cover_alt`, `series_description`, `synopsis`, `author_note`, and `illustrations`.
 
-## Canonical reader behaviour
-- English volume routes are canonical.
-- Direct translation routes remain available but normalize the visible URL to the canonical English route.
-- Language switching fetches the selected static edition in place, updates localized metadata and chapter content, and preserves scroll position.
-- Language choice is stored per canonical volume under the existing tidewritten-language: key prefix.
-- Reading progress uses tidewritten-reading-progress-v1.
-- Reader preferences use tidewritten-reader-preferences-v1 and tidewritten-reader-size.
-- Global appearance uses theme.
-- Recently opened volumes use readingHistory.
-- Statistics use tidewritten-reading-stats-v1 and preserve the v1-to-v2 time/activity migration.
+## Reader behavior
+
+- Language switching loads an edition in place and preserves the canonical English URL.
+- Language preference is stored per canonical volume under `tidewritten-language:<canonical-volume-path>`.
+- Reader settings are stored under `tidewritten-reader-preferences-v1` and `tidewritten-reader-size`.
+- Reading progress uses `tidewritten-reading-progress-v1`.
+- Global appearance uses `theme`.
+- Recent reading uses `readingHistory`.
+- Statistics use `tidewritten-reading-stats-v1`.
 
 ## Bookshelf
-- Existing key: tidewritten-personal-bookshelf-v1.
+
+- Storage key: `tidewritten-personal-bookshelf-v1`.
 - Data is browser-local and keyed by canonical English volume path.
-- Supported statuses: want-to-read, currently-reading, completed.
-- Favorite is independent from reading status.
+- Supported statuses: `want-to-read`, `currently-reading`, and `completed`.
+- Favorite is independent of reading status.
 - Invalid or unreadable existing data must not be overwritten.
 
-## Library
-- One card per canonical series.
-- Translation editions are shown as available language options, not duplicate catalogue entries.
-- Filters include search, genre, language, and publication status.
-- Recently Updated remains disabled while reliable content_updated metadata is absent.
-- Multi-volume series use a keyboard-accessible volume chooser; standalone volumes open directly.
+## Styling
 
-## Build and deploy
-- Node.js 22+
-- npm install
-- npm run check
-- npm run build
-- Output directory: dist/
-- Production cutover is blocked until content, route, storage, responsive, accessibility, and Cloudflare preview checks pass.
+- Tailwind CSS 4 is integrated through `@tailwindcss/vite`.
+- `src/styles/tokens.css` maps existing theme variables into Tailwind tokens.
+- `site.css` and `reader.css` are separate entry points.
+- Specialized site, reader, and Library styles remain isolated in the `legacy` cascade layer.
+- Do not remove custom CSS without checking theme behavior, reader presentation, artwork, responsive rules, and animation dependencies.
+
+## Validation
+
+- `npm ci`
+- `npm run audit:content`
+- `npm run check`
+- `npm run build`
+- `node scripts/verify-build.mjs`
+- `npm run test:e2e`
+
+Production deployment is handled by GitHub Actions on `main` using `wrangler.jsonc`. Pull requests receive validation; same-repository PRs also receive isolated Cloudflare preview Workers. The optional `npm run cf:deploy` command uses `cloudflare.config.ts` to deploy an already-built `dist/` directory to the separate `tidewritten-migration-preview` Worker.
