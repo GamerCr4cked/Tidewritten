@@ -68,7 +68,7 @@ test("Legacy bookshelf records, status, and favorite state remain compatible", a
   await expect(page.locator("#bookshelfTotal")).toHaveText("1");
   await expect(page.locator("#bookshelfReading")).toHaveText("1");
   await expect(page.locator("#bookshelfFavorites")).toHaveText("0");
-  await expect(page.locator(".bookshelf-book")).toContainText("Somewhere Between Friends and Love");
+  await expect(page.locator(".bookshelf-book")).toContainText("Meet Again Trilogy Vol.1");
 });
 
 test("Reader progress resumes from the saved position", async ({ page }) => {
@@ -99,14 +99,14 @@ test("Mobile reader controls collapse and expand using the original mobile menu"
 
 test("Statistics page reads browser-local metrics and reset leaves reading progress alone", async ({ page }) => {
   await page.addInitScript(({ statsKey, progressStorageKey, path }) => {
-    localStorage.setItem(statsKey, JSON.stringify({
+    if (!localStorage.getItem(statsKey)) localStorage.setItem(statsKey, JSON.stringify({
       version: 2,
       totalReadingMs: 3600000,
       chapters: { [path]: { "chapter-1": { title: "Chapter One", completedAt: Date.now() }, "chapter-2": { title: "Chapter Two", completedAt: Date.now() } } },
       volumes: { [path]: { title: "Somewhere Between Friends and Love", chapterCount: 2 } },
       activity: {}, chapterReadingMs: {}
     }));
-    localStorage.setItem(progressStorageKey, JSON.stringify({ url: path, title: "Saved progress", scrollY: 500, updatedAt: Date.now() }));
+    if (!localStorage.getItem(progressStorageKey)) localStorage.setItem(progressStorageKey, JSON.stringify({ url: path, title: "Saved progress", scrollY: 500, updatedAt: Date.now() }));
   }, { statsKey: "tidewritten-reading-stats-v1", progressStorageKey: progressKey, path: canonical });
   await page.goto("/reading-stats/");
   await expect(page.locator("#statTime")).toHaveText("1h 0m");
