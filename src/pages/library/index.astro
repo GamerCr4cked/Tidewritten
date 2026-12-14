@@ -54,7 +54,7 @@ const datedVolumeCount = groups.flatMap(group => group.books).filter(book => boo
       <label>Available edition<select id="libraryLanguage"><option value="">All editions</option><option value="english">English</option><option value="hinglish">Hinglish</option><option value="banglish">Banglish</option></select></label>
       <label>Reading status<select id="libraryBookshelfStatus"><option value="">Any reading status</option><option value="want-to-read">Want to Read</option><option value="currently-reading">Currently Reading</option><option value="completed">Completed</option></select></label>
       <label>Favorites<select id="libraryFavorites"><option value="">All books</option><option value="favorites">Favorites only</option></select></label>
-      <label>Sort by<select id="librarySort"><option value="title">Series name (A–Z)</option><option value="title-desc">Series name (Z–A)</option><option value="volumes">Volume count</option><option value="updated" ${datedVolumeCount===0?"disabled":""}>${datedVolumeCount===0?"Recently updated (dates unavailable)":"Recently updated"}</option></select></label>
+      <label>Sort by<select id="librarySort"><option value="title">Series name (A–Z)</option><option value="title-desc">Series name (Z–A)</option><option value="volumes">Volume count</option><option value="updated" disabled={datedVolumeCount === 0}>{datedVolumeCount === 0 ? "Recently updated (dates unavailable)" : "Recently updated"}</option></select></label>
     </div>
     <button type="button" class="library-reset" id="libraryReset">Clear filters</button>
   </section>
