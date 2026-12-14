@@ -70,7 +70,7 @@ const canonicalUrl=new URL(canonical,Astro.site||"https://tidewritten.gcr4cked.d
       if(!toggle)return;
       const paint=()=>{const light=document.documentElement.getAttribute("data-theme")==="light";toggle.innerHTML='<span class="theme-toggle-icon" aria-hidden="true">'+(light?'☼':'◐')+'</span>';toggle.setAttribute("aria-label",light?'Switch to dark theme':'Switch to light theme');};
       paint();
-      toggle.addEventListener("click",()=>{const light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("theme","light");}catch(e){}}paint();document.dispatchEvent(new CustomEvent("tidewritten:theme-change"));});
+      document.addEventListener("tidewritten:theme-change",paint);
     })();
   </script>
 </body>
