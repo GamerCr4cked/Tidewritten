@@ -130,6 +130,12 @@ if (!page) {
     }
     if (language === activeLanguage) {
       if (languageSelect) languageSelect.value = language;
+      languageOptionNodes.forEach(node => {
+        const selected = node.dataset.language === language;
+        node.classList.toggle("is-selected", selected);
+        if (selected) node.setAttribute("aria-current", "page");
+        else node.removeAttribute("aria-current");
+      });
       return;
     }
 
