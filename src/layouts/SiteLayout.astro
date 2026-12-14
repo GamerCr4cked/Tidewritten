@@ -4,7 +4,7 @@ const {title="Tidewritten",description="An independent multilingual light-novel 
 const canonicalUrl=new URL(canonical,Astro.site||"https://tidewritten.gcr4cked.dpdns.org").toString();
 ---
 <!doctype html>
-<html lang={htmlLang}>
+<html lang={htmlLang} class="scroll-smooth [scroll-padding-top:120px]">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,7 +25,7 @@ const canonicalUrl=new URL(canonical,Astro.site||"https://tidewritten.gcr4cked.d
     <header class="site-header sticky top-0 z-[200] flex h-auto min-h-[76px] items-center justify-between gap-6 border-b border-[rgba(54,228,232,.12)] px-[clamp(18px,5vw,64px)] py-[14px] backdrop-blur-[20px] max-[760px]:min-h-[68px] max-[760px]:gap-3 max-[520px]:min-h-0 max-[520px]:flex-wrap max-[520px]:gap-x-3 max-[520px]:gap-y-2 max-[520px]:px-[14px] max-[520px]:py-[10px]">
       <a href="/" class="brand-link inline-flex items-center gap-[10px] whitespace-nowrap text-[var(--text-primary)] no-underline transition-colors duration-200" aria-label="Tidewritten home"><span class="brand-mark grid h-[35px] w-[35px] shrink-0 place-items-center rounded-[12px] border border-[rgba(54,228,232,.38)] bg-[linear-gradient(145deg,rgba(54,228,232,.12),rgba(54,228,232,.015))] text-[25px] leading-none text-[var(--accent)] shadow-[0_0_22px_rgba(54,228,232,.08)] max-[760px]:h-[31px] max-[760px]:w-[31px] max-[520px]:h-7 max-[520px]:w-7" aria-hidden="true">≈</span><span class="brand-word font-display text-[19px] font-extrabold tracking-[-.8px] max-[760px]:text-[17px] max-[520px]:text-[15px]">Tidewritten</span></a>
       <nav class="site-nav flex items-center gap-[clamp(14px,3vw,34px)] max-[760px]:gap-[14px] max-[520px]:order-3 max-[520px]:w-full max-[520px]:justify-between max-[520px]:gap-2" aria-label="Main navigation">
-        <a class="relative text-[13px] font-semibold text-[var(--text-secondary)] no-underline transition-colors duration-200 hover:text-[var(--accent)] max-[760px]:text-[11px] max-[520px]:whitespace-nowrap max-[520px]:text-[10px]" href="/" aria-current={active==="home"?"page":undefined}>Home</a>
+        <a class="relative text-[13px] font-semibold text-[var(--text-secondary)] no-underline transition-colors duration-200 hover:text-[var(--accent)] aria-current:text-[var(--accent)] max-[760px]:text-[11px] max-[520px]:whitespace-nowrap max-[520px]:text-[10px]" href="/" aria-current={active==="home"?"page":undefined}>Home</a>
         <a class="relative text-[13px] font-semibold text-[var(--text-secondary)] no-underline transition-colors duration-200 hover:text-[var(--accent)] max-[760px]:text-[11px] max-[520px]:whitespace-nowrap max-[520px]:text-[10px]" href="/library/" aria-current={active==="library"?"page":undefined}>Library</a>
         <a class="relative text-[13px] font-semibold text-[var(--text-secondary)] no-underline transition-colors duration-200 hover:text-[var(--accent)] max-[760px]:text-[11px] max-[520px]:whitespace-nowrap max-[520px]:text-[10px]" href="/bookshelf/" aria-current={active==="bookshelf"?"page":undefined}>Bookshelf</a>
         <a class="relative text-[13px] font-semibold text-[var(--text-secondary)] no-underline transition-colors duration-200 hover:text-[var(--accent)] max-[760px]:text-[11px] max-[520px]:whitespace-nowrap max-[520px]:text-[10px]" href="/reading-stats/" aria-current={active==="stats"?"page":undefined}>Statistics</a>
@@ -52,8 +52,8 @@ const canonicalUrl=new URL(canonical,Astro.site||"https://tidewritten.gcr4cked.d
       <slot />
     </main>
     <footer class="site-footer relative z-[2] flex flex-wrap items-center justify-center gap-3 border-t border-[var(--border)] px-[clamp(18px,5vw,56px)] py-6 text-center text-[11px] text-[var(--text-muted)] max-[760px]:flex-col max-[760px]:gap-[7px]">
-      <span class="footer-wave" aria-hidden="true">〰</span>
-      <p><strong>Tidewritten</strong> <span>— an independent light-novel reading project.</span></p>
+      <span class="footer-wave text-[22px] leading-none text-[var(--accent)]" aria-hidden="true">〰</span>
+      <p><strong class="font-bold text-[var(--text-secondary)]">Tidewritten</strong> <span>— an independent light-novel reading project.</span></p>
       <nav class="footer-links" aria-label="Project links">
         <a class="ml-2 text-[var(--accent)] no-underline" href="/library/">Browse the Library <span aria-hidden="true">↗</span></a>
         <a class="ml-2 text-[var(--accent)] no-underline" href="/about/">About</a>
