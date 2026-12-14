@@ -3,7 +3,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 <SiteLayout title="Page not found" description="The requested page could not be found. Browse the Tidewritten Library or return Home." active="">
 
-<main class="not-found mx-auto max-w-[760px] py-[clamp(42px,9vw,100px)] text-center" aria-labelledby="not-found-title">
+<section class="not-found mx-auto max-w-[760px] py-[clamp(42px,9vw,100px)] text-center" aria-labelledby="not-found-title">
   <span class="not-found-code mb-[18px] inline-block text-[11px] font-bold tracking-[.22em] text-[var(--accent)]">ERROR 404</span>
   <h1 class="mb-[14px] text-[clamp(36px,7vw,62px)] leading-[1.08] tracking-[-.045em]" id="not-found-title">This page isn't here.</h1>
   <p class="mx-auto max-w-[520px] text-[15px] leading-[1.8] text-[var(--text-secondary)]">The address may be incorrect, or the page may have moved. Return to the Library to find a published title.</p>
@@ -12,6 +12,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--border-light)] px-[17px] py-[10px] text-[13px] font-bold text-[var(--text-primary)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]" href="/">Return Home</a>
   </nav>
   <div class="not-found-mark mx-auto mt-[30px] h-0.5 w-[76px] bg-[linear-gradient(90deg,transparent,var(--accent),transparent)]" aria-hidden="true"></div>
-</main>
+</section>
 
 </SiteLayout>

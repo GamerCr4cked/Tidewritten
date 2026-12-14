@@ -1,61 +1,86 @@
-# Tidewritten 2.0
+# Tidewritten
 
-Tidewritten is being transferred from Jekyll/GitHub Pages to Astro + TypeScript on Cloudflare Workers Static Assets.
+Tidewritten is an independent multilingual light-novel catalogue and reading site. It is built with **Astro, TypeScript, and Tailwind CSS 4**, and deployed as static assets on **Cloudflare Workers**.
 
-**This is a technology-only migration, not a redesign.** The original site on `main` is the visual and behavioral source of truth. The migrated site must retain the original pages, reader layout, controls, typography, colours, artwork, responsive behavior, animations, and interactions. Any design changes belong to a separate phase and require a separate request.
-
-**Migration status:** the Astro + TypeScript migration is merged into `main` and deployed to the Cloudflare Worker `tidewritten`. The Tailwind CSS 4 styling migration is in progress on `refactor/tailwind-css-4`; production remains unchanged until the full visual and behavior checks pass. The canonical hostname `tidewritten.gcr4cked.dpdns.org` is attached to that production Worker, and its custom-hostname smoke test passed. The GitHub Pages `CNAME` file has been removed; GitHub Pages hosting itself may still be enabled on the default `github.io` address until it is unpublished in repository settings.
+- **Live site:** https://tidewritten.gcr4cked.dpdns.org/
+- **Source:** https://github.com/GamerCr4cked/Tidewritten
+- **Production Worker:** `tidewritten`
+- **Status:** Astro migration and Tailwind CSS 4 migration are complete.
 
 ## Technology
 
-- Astro static-site generation
-- Tailwind CSS 4 utilities and theme tokens via `@tailwindcss/vite`
-- TypeScript browser modules
-- gray-matter for existing YAML front matter
-- Cloudflare Workers Static Assets for edge delivery
-- GitHub Actions for validation and preview deployment
+| Area | Implementation |
+| --- | --- |
+| Site generation | Astro static output |
+| Language | TypeScript and browser-native JavaScript |
+| Styling | Tailwind CSS 4 with project theme tokens and focused custom CSS |
+| Story metadata | YAML front matter parsed with `gray-matter` |
+| Story rendering | Static Astro routes generated from HTML edition files |
+| Hosting | Cloudflare Workers Static Assets |
+| CI/CD | GitHub Actions, Playwright, and Wrangler |
 
-## Styling architecture
-
-Tailwind CSS 4 is the primary styling system for migrated page and component UI. The existing Tidewritten palette and type families are exposed as Tailwind theme tokens in `src/styles/tokens.css`. Site and reader styles are compiled separately. Remaining specialized CSS is isolated in a lower-priority `legacy` cascade layer; shared navigation, page layouts, cards, forms, statistics, bookshelf UI, and reader shell are being migrated to utilities. Story typography, cover artwork, pseudo-element illustration, and animation treatments remain custom CSS where that is the clearer implementation. The former 111.6 KB site stylesheet has been reduced to a 40.5 KB curated file.
-
-## Technology mapping
-
-- Jekyll layouts and page rendering → Astro layouts and routes.
-- Liquid metadata and loops → typed catalogue data and Astro rendering.
-- The site stylesheet is curated into `src/styles/legacy-site.css` and isolated in the `legacy` cascade layer; redundant legacy page styles and duplicate public copies have been removed.
-- Reader-specific presentation is isolated in `src/styles/legacy-reader.css` and loaded through the separate reader entry stylesheet.
-- Library-only visual treatments remain in `src/styles/legacy-library.css`, also isolated in the `legacy` layer and loaded only by the Library route.
-- Browser-side behavior → TypeScript ports that preserve the original interaction contracts.
+Node.js 22 or newer is required.
 
 ## Local development
 
-Requires Node.js 22 or newer.
+```sh
+npm ci
+npm run dev
+```
+
+Useful project checks:
 
 ```sh
-npm install
-npm run dev
 npm run check
 npm run audit:content
 npm run build
+node scripts/verify-build.mjs
+npx playwright install chromium
 npm run test:e2e
 npm run preview
 ```
 
-Build output: `dist/`.
+The Playwright suite uses the built site through Astro's preview server when `BASE_URL` is not set. Build the project before running it locally.
 
 ## Content model
 
-The original English, Hinglish, and Banglish HTML edition files are kept as source content under `src/content/editions/`. Their front matter and chapter body are retained. Astro builds one static route for each edition, and the reader loads alternate language editions in place while keeping the canonical English URL.
+Published editions are stored under `src/content/editions/`:
 
-## Preservation requirements
+- `en/` — English
+- `hinglish/` — Romanized Hindi
+- `banglish/` — Romanized Bangla
 
-- Do not rewrite story prose, translations, titles, chapter headings, or character names as part of the framework migration.
-- Keep every published edition, public permalink, legacy redirect, and chapter anchor.
-- Preserve the complete original page structure and appearance; do not introduce redesigns or new visual features.
-- Preserve original reader controls, menus, responsive behavior, animations, transitions, and easing.
-- Keep local browser-storage keys and data contracts compatible.
-- Keep per-volume language memory and canonical volume identity.
-- Keep production hosting and DNS unchanged until all acceptance checks pass and the owner explicitly approves cutover.
+Each edition is an HTML document with YAML front matter. The English edition defines the canonical volume URL; translated editions point to it through `translation_of`. All edition routes are generated at build time. The reader switches language in place, keeps the canonical URL, and remembers the selected language separately for each volume.
 
-See [docs/MIGRATION.md](docs/MIGRATION.md) for the parity checklist and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for preview, cutover, and rollback procedures.
+Story text, titles, chapter headings, character names, and translations are content—not styling migration material. Do not rewrite them during technical maintenance.
+
+## Styling architecture
+
+- `src/styles/tokens.css` maps the existing Tidewritten palette and type families into Tailwind theme tokens.
+- `src/styles/site.css` is the entry point for shared site pages and components.
+- `src/styles/reader.css` is the separate reader entry point.
+- `src/styles/legacy-site.css`, `legacy-reader.css`, and `legacy-library.css` retain specialized visual treatments in the lower-priority `legacy` cascade layer.
+
+Tailwind utilities are the primary system for page and component layout. Custom CSS remains where it is clearer for story typography, artwork, decorative effects, animations, and reader-specific presentation. The migration is complete; these legacy-layer files are not an unfinished Tailwind migration.
+
+## Browser-local features
+
+The bookshelf, reading progress, reader preferences, reading statistics, recent history, theme, and per-volume language choice are stored in the current browser. They are not account-synced and do not automatically transfer between browsers or devices.
+
+The storage keys and compatibility contracts are documented in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Deployment
+
+Production is deployed to the Cloudflare Worker `tidewritten` from `main`. The production workflow installs dependencies, audits story content, type-checks, builds, verifies generated routes, runs Playwright, deploys with Wrangler, and checks the canonical hostname.
+
+Pull requests targeting `main` run validation. Same-repository pull requests also receive an isolated Cloudflare preview deployment.
+
+See:
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Deployment and rollback](docs/DEPLOYMENT.md)
+- [Migration record](docs/MIGRATION.md)
+
+## Repository preservation
+
+The current Astro application is built from `src/` and `public/`. Older Jekyll-era files, source manuscripts, translations, and project QA material remain in the repository as reference/archive material; they are not the active Astro application entry points. Do not delete those archives as part of routine cleanup without checking their contents and purpose first.

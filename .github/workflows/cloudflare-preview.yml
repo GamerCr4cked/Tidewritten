@@ -1,22 +1,31 @@
 name: Tidewritten Cloudflare preview
 
 on:
-  push:
+  pull_request:
     branches:
-      - migration/astro-cloudflare
-      - refactor/tailwind-css-4
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: tidewritten-preview-${{ github.event.pull_request.number || 'manual' }}
+  cancel-in-progress: true
+
 jobs:
   deploy-preview:
-    if: github.ref == 'refs/heads/refactor/tailwind-css-4' || github.ref == 'refs/heads/migration/astro-cloudflare'
+    # Fork PRs still run the validation workflow, but must not receive deployment secrets.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PREVIEW_WORKER_NAME: tidewritten-pr-${{ github.event.pull_request.number || 'manual' }}
     steps:
       - name: Check out preview source
         uses: actions/checkout@v4
@@ -24,8 +33,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Synchronize npm lockfile
-        run: npm install --package-lock-only --no-audit --no-fund
+          cache: npm
       - name: Install pinned dependencies
         run: npm ci --no-audit --no-fund
       - name: Audit story content
@@ -39,14 +47,14 @@ jobs:
       - name: Verify generated routes
         run: node scripts/verify-build.mjs
       - name: Install Chromium for browser tests
-        run: npx playwright install chromium
+        run: npx playwright install --with-deps chromium
       - name: Run browser acceptance tests
         run: npm run test:e2e
-      - name: Deploy separate preview Worker
-        run: npx --yes wrangler@4 deploy --name tidewritten-tailwind-preview
+      - name: Deploy isolated preview Worker
+        run: npx --yes wrangler@4 deploy --name "$PREVIEW_WORKER_NAME"
       - name: Wait for preview Worker
         env:
-          BASE_URL: https://tidewritten-tailwind-preview.gamercr4cked.workers.dev
+          BASE_URL: https://${{ env.PREVIEW_WORKER_NAME }}.gamercr4cked.workers.dev
         run: |
           for attempt in $(seq 1 24); do
             if curl --fail --silent "$BASE_URL/" >/dev/null; then
@@ -59,5 +67,5 @@ jobs:
           exit 1
       - name: Run browser tests against Cloudflare
         env:
-          BASE_URL: https://tidewritten-tailwind-preview.gamercr4cked.workers.dev
+          BASE_URL: https://${{ env.PREVIEW_WORKER_NAME }}.gamercr4cked.workers.dev
         run: npm run test:e2e
