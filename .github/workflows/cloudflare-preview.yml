@@ -41,7 +41,8 @@ jobs:
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
       - name: Run browser acceptance tests
-        run: npm run test:e2e\n      - name: Deploy separate preview Worker
+        run: npm run test:e2e
+      - name: Deploy separate preview Worker
         run: npx cf deploy ./dist
       - name: Wait for preview Worker
         env:
