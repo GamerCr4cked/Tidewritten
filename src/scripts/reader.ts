@@ -363,7 +363,7 @@ if (!page) {
     const target = root.getAttribute("data-theme") === "light" ? 0 : 255;
     for (let step = 0; step <= 20; step++) {
       const amount = step / 20;
-      const candidate = source.map(channel => Math.round(channel + (target - channel) * amount));
+      const candidate = source.map(channel => Math.round(channel + (target - channel) * amount)) as RGB;
       if (backgrounds.every(background => contrastRatio(candidate, background) >= 4.5)) {
         return "#" + candidate.map(channel => channel.toString(16).padStart(2, "0")).join("");
       }
@@ -371,7 +371,8 @@ if (!page) {
     return "#" + source.map(channel => channel.toString(16).padStart(2, "0")).join("");
   };
   const syncPreferenceControls = () => {
-    const defaultAccent = (accents[preferences.theme] || accents.ocean)[root.getAttribute("data-theme") === "light" ? "light" : "dark"];
+    const accentSet = accents[preferences.theme] || { dark: "#8edbd4", light: "#087f91" };
+    const defaultAccent = accentSet[root.getAttribute("data-theme") === "light" ? "light" : "dark"];
     document.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-reader-pref]").forEach(control => {
       const key = control.dataset.readerPref || "";
       if (key === "accent") control.value = preferences.accent === "default" ? defaultAccent : preferences.accent;
