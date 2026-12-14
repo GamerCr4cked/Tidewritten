@@ -71,7 +71,7 @@ The storage keys and compatibility contracts are documented in [docs/ARCHITECTUR
 
 ## Deployment
 
-Production is deployed to the Cloudflare Worker `tidewritten` from `main`. The production workflow installs dependencies, audits story content, type-checks, builds, verifies generated routes, runs Playwright, deploys with Wrangler, and checks the canonical hostname.
+Production is deployed to the Cloudflare Worker `tidewritten` from `main`. The production workflow installs dependencies, audits story content, type-checks, builds, verifies generated routes, runs Playwright, deploys with Wrangler, and checks the canonical hostname. A separate manual preview command, `npm run cf:deploy`, uses the pinned Cloudflare `cf` CLI configuration to deploy an already-built `dist/` directory to the isolated `tidewritten-migration-preview` Worker.
 
 Pull requests targeting `main` run validation. Same-repository pull requests also receive an isolated Cloudflare preview deployment.
 

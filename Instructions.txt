@@ -36,4 +36,5 @@ ENGINEERING
 - Validate local image paths and preserve artwork fallbacks.
 - Run npm ci, npm run audit:content, npm run check, npm run build, node scripts/verify-build.mjs, and npm run test:e2e before release.
 - Feature work must use a branch and pull request. Do not deploy a feature branch to the production Worker.
+- Production deployment uses Wrangler and wrangler.jsonc. The optional cf:deploy command is a separate manual preview target; never use it as production deployment.
 - Review the legacy Jekyll/source archive before deleting or moving files.

@@ -82,6 +82,14 @@ Site and reader styles compile through separate entry points. Retained specializ
 6. `npm run test:e2e` runs Playwright browser tests against the local preview server or a supplied `BASE_URL`.
 7. The production workflow deploys the validated output to Cloudflare and performs an HTTP smoke check.
 
+## Cloudflare configuration boundary
+
+- `wrangler.jsonc` is the production Worker configuration used by the main-branch deployment workflow.
+- `cloudflare.config.ts` is a separate configuration for the manual `cf:deploy` static preview Worker, `tidewritten-migration-preview`.
+- Pull-request previews use Wrangler with a per-PR Worker name override; they do not change the production Worker configuration.
+
+Keep these targets distinct. Do not run a preview command as a substitute for the production deployment, or vice versa.
+
 ## Archive boundary
 
 The root-level Jekyll-era pages/layouts and the `stories/`, `translation/`, `assets/`, and `bin/` trees are retained as historical/source material. They are not imported by the Astro application. Treat them as archives until their ownership and backup value have been checked; active published editions live under `src/content/editions/`.

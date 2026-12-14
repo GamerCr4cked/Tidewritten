@@ -54,4 +54,4 @@
 - `node scripts/verify-build.mjs`
 - `npm run test:e2e`
 
-Production deployment is handled by GitHub Actions on `main`. Pull requests receive validation; same-repository PRs also receive isolated Cloudflare previews.
+Production deployment is handled by GitHub Actions on `main` using `wrangler.jsonc`. Pull requests receive validation; same-repository PRs also receive isolated Cloudflare preview Workers. The optional `npm run cf:deploy` command uses `cloudflare.config.ts` to deploy an already-built `dist/` directory to the separate `tidewritten-migration-preview` Worker.

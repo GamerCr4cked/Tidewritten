@@ -39,7 +39,18 @@ The Cloudflare preview workflow builds and tests the PR, then deploys it to an i
 
 The preview is not the production Worker and must not receive the production custom hostname. Preview deployments require the repository's `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` Actions secrets. Fork-originated PRs skip the deployment job because GitHub does not expose repository secrets to untrusted fork workflows; they still receive the normal validation workflow.
 
-A manually dispatched preview uses the `tidewritten-pr-manual` Worker.
+A manually dispatched PR-preview workflow uses the `tidewritten-pr-manual` Worker.
+
+## Shared manual preview
+
+The repository also retains a separate manual static-preview target:
+
+- Worker: `tidewritten-migration-preview`
+- Configuration: `cloudflare.config.ts`
+- Command: `npm run cf:deploy`
+- Build prerequisite: run `npm run build` first; the command deploys the existing `dist/` directory.
+
+This target is not production and is not used by the per-PR preview workflow. It remains available for manual preview deployment and should not be confused with the production Worker.
 
 ## Rollback
 
