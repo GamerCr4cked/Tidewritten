@@ -42,10 +42,11 @@ function validateStoredValue(key: string, raw: unknown): raw is string {
       && typeof value.title === "string" && Number.isFinite(Number(value.scrollY)));
   }
   if (key === "tidewritten-reading-stats-v1") {
-    return isPlainObject(value) && [1, 2].includes(value.version)
-      && Number.isFinite(Number(value.totalReadingMs))
-      && isPlainObject(value.chapters) && isPlainObject(value.volumes)
-      && isPlainObject(value.activity);
+    if (!isPlainObject(value) || ![1, 2].includes(value.version)
+      || !Number.isFinite(Number(value.totalReadingMs))) return false;
+    if (value.version === 1) return value.activity === undefined || isPlainObject(value.activity);
+    return isPlainObject(value.chapters) && isPlainObject(value.volumes)
+      && isPlainObject(value.activity) && isPlainObject(value.chapterReadingMs);
   }
   if (key === "tidewritten-reader-preferences-v1") {
     return isPlainObject(value)
