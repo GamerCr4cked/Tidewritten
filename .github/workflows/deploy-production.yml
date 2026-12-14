@@ -57,11 +57,11 @@ jobs:
 
       - name: Verify Worker deployment
         env:
-          BASE_URL: https://tidewritten.gamercr4cked.workers.dev
+          BASE_URL: https://tidewritten.gcr4cked.dpdns.org
         run: |
           for attempt in $(seq 1 24); do
             if curl --fail --silent "$BASE_URL/" >/dev/null; then
-              echo "Tidewritten production Worker is responding."
+              echo "Tidewritten custom production domain is responding."
               exit 0
             fi
             sleep 5
