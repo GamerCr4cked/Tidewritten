@@ -1,13 +1,13 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 ---
-<SiteLayout title="About" description="Information about the Tidewritten project and its creator." active="about">
+<SiteLayout title="About" description="Learn about Tidewritten and how to use the reading site." active="about">
 
 <section class="info-page mx-auto max-w-[980px] pt-[34px] pb-16 max-[520px]:pt-[22px]">
   <header class="info-hero mb-[22px] rounded-[24px] border border-[var(--border)] bg-[radial-gradient(ellipse_at_85%_0%,var(--accent-glow),transparent_42%),var(--bg-secondary)] p-[clamp(28px,5vw,54px)]">
-    <p class="info-eyebrow mb-3 text-[11px] font-bold uppercase tracking-[.2em] text-[var(--accent)]">PROJECT INFORMATION</p>
+    <p class="info-eyebrow mb-3 text-[11px] font-bold uppercase tracking-[.2em] text-[var(--accent)]">ABOUT THE SITE</p>
     <h1 class="mb-4 text-[clamp(34px,6vw,54px)] leading-[1.1] tracking-[-.04em]">About <span class="text-[var(--accent)]">Tidewritten</span></h1>
-    <p class="max-w-[720px] text-base text-[var(--text-secondary)]">Tidewritten is an independent home for original light novels. Browse stories by series and volume, then read in the available language editions through one focused reader.</p>
+    <p class="max-w-[720px] text-base text-[var(--text-secondary)]">Tidewritten is a reading site for original light novels. Browse the catalogue, open a volume, and switch between available language editions.</p>
     <div class="info-actions mt-[22px] flex flex-wrap gap-[10px]">
       <a class="rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-[14px] py-[10px] text-[13px] font-semibold text-[var(--accent)] no-underline hover:underline" href="/library/">Browse the Library ↗</a>
       <a class="rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-[14px] py-[10px] text-[13px] font-semibold text-[var(--accent)] no-underline hover:underline" href="#reading-guide">Reading guide ↓</a>
@@ -16,9 +16,9 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
   </header>
 
   <section class="info-grid mb-[14px] grid grid-cols-3 gap-[14px] max-[700px]:grid-cols-2 max-[520px]:grid-cols-1" aria-label="About the Tidewritten project">
-    <article class="info-card rounded-[18px] border border-[var(--border)] bg-[var(--bg-card)] p-[clamp(20px,3vw,28px)]"><h2 class="mb-[9px] text-[19px]">A series-based Library</h2><p class="text-[14px] leading-[1.8] text-[var(--text-secondary)]">Related books are grouped into series. A standalone title opens directly, while a multi-volume series provides volume selection and navigation between available volumes.</p></article>
-    <article class="info-card"><h2 class="mb-[9px] text-[19px]">A focused reading experience</h2><p class="text-[14px] leading-[1.8] text-[var(--text-secondary)]">Individual books use a long-form layout with adjustable text size, typography, line spacing, reading width, and display theme. Available language editions can be selected from the reader.</p></article>
-    <article class="info-card"><h2 class="mb-[9px] text-[19px]">A distinct visual identity</h2><p class="text-[14px] leading-[1.8] text-[var(--text-secondary)]">The interface uses an aquatic cyan palette, restrained gradients, and clear typography. Decorative elements support navigation and reading rather than competing with the story.</p></article>
+    <article class="info-card rounded-[18px] border border-[var(--border)] bg-[var(--bg-card)] p-[clamp(20px,3vw,28px)]"><h2 class="mb-[9px] text-[19px]">Browse by series</h2><p class="text-[14px] leading-[1.8] text-[var(--text-secondary)]">Find related volumes together on each series page. Standalone titles open directly.</p></article>
+    <article class="info-card"><h2 class="mb-[9px] text-[19px]">Reader settings</h2><p class="text-[14px] leading-[1.8] text-[var(--text-secondary)]">Adjust text size, line spacing, reading width, and theme. Switch language editions when they are available.</p></article>
+    <article class="info-card"><h2 class="mb-[9px] text-[19px]">Languages</h2><p class="text-[14px] leading-[1.8] text-[var(--text-secondary)]">Some titles are available in English, Hinglish, or Banglish. Edition availability varies by volume.</p></article>
   </section>
 
   <section class="info-section mt-[14px] rounded-[18px] border border-[var(--border)] bg-[var(--bg-card)] p-[clamp(20px,3vw,28px)]" id="creator" aria-labelledby="creator-heading">
@@ -27,7 +27,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
       <div class="creator-mark grid h-[72px] w-[72px] shrink-0 place-items-center overflow-hidden rounded-[18px] border border-[var(--border-light)] bg-[var(--bg-secondary)] p-2 max-[520px]:mb-[14px]" aria-hidden="true"><img src="/icon.png" alt="" width="512" height="512" loading="lazy" decoding="async" class="h-full w-full object-contain"></div>
       <div>
         <h3 class="mb-1 text-[15px] font-semibold">GamerCr4cked</h3>
-        <p class="text-[14px] leading-[1.8] text-[var(--text-secondary)]">Tidewritten is created and maintained by GamerCr4cked. The project brings original stories, multilingual editions, and a quiet reading space together in one place.</p>
+        <p class="text-[14px] leading-[1.8] text-[var(--text-secondary)]">Created and maintained by GamerCr4cked.</p>
         <p><a class="info-link font-semibold text-[var(--accent)] no-underline hover:underline" href="https://github.com/GamerCr4cked/Tidewritten" target="_blank" rel="noopener noreferrer">View the public Tidewritten repository ↗</a></p>
       </div>
     </div>
@@ -48,25 +48,25 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
   <section class="info-section" id="editorial" aria-labelledby="editorial-heading">
     <h2 class="mb-[9px] text-[19px]" id="editorial-heading">Editorial principles</h2>
     <ul>
-      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]">Stories are organized by series and volume; language editions remain attached to the corresponding work.</li>
-      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]">Story wording, chapter titles, character names, and authorial intent are protected during site maintenance.</li>
-      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]">Translations are presented as editions of their source work and should preserve meaning, sequence, and tone.</li>
-      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]">Interface copy is concise and informative so the catalogue and reading experience remain the focus.</li>
-      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]">Story-specific authorship and rights belong to the respective work and its credited author or rights holder. Maintaining the platform does not imply ownership of story content.</li>
+      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]">Stories are organized by series and volume, with translations linked to their original edition.</li>
+      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]">Story text and chapter titles are kept separate from website interface updates.</li>
+      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]">Translations are listed as editions of the same work.</li>
+      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]"></li>
+      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]">Each work remains credited to its respective author or rights holder.</li>
     </ul>
-    <p class="info-note mt-[14px] text-xs leading-[1.7] text-[var(--text-muted)]">Tidewritten is an independent project. Story content should be understood according to the author and edition credited with each work.</p>
+    
   </section>
 
   <section class="info-section" id="credits" aria-labelledby="credits-heading">
     <h2 class="mb-[9px] text-[19px]" id="credits-heading">Credits &amp; acknowledgements</h2>
     <ul>
       <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]"><strong>GamerCr4cked</strong> — project creator and website maintainer.</li>
-      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]"><strong>GitHub Pages</strong> — website hosting and publication.</li>
-      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]"><strong>Jekyll</strong> — static-site generation.</li>
-      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]"><strong>Google Fonts</strong> — hosted typefaces used by the site's interface and reader.</li>
+      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]"><strong>Cloudflare Workers</strong> — website hosting.</li>
+      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]"><strong>Astro</strong> — site framework and static build.</li>
+      <li class="mt-[5px] text-[14px] leading-[1.8] text-[var(--text-secondary)]"><strong>Tailwind CSS</strong> — interface styling.</li>
     </ul>
-    <p class="text-[14px] leading-[1.8] text-[var(--text-secondary)]">Additional work-specific acknowledgements should be shown with that work when its source information is available.</p>
-    <p class="text-[14px] leading-[1.8] text-[var(--text-secondary)]">For implementation details and the public development history, consult the <a class="info-link" href="https://github.com/GamerCr4cked/Tidewritten" target="_blank" rel="noopener noreferrer">Tidewritten source repository ↗</a>.</p>
+    <p class="text-[14px] leading-[1.8] text-[var(--text-secondary)]"></p>
+    <p class="text-[14px] leading-[1.8] text-[var(--text-secondary)]">View the <a class="info-link" href="https://github.com/GamerCr4cked/Tidewritten" target="_blank" rel="noopener noreferrer">Tidewritten source repository ↗</a> for code and project updates.</p>
   </section>
 </section>
 
