@@ -75,12 +75,32 @@ Production is deployed to the Cloudflare Worker `tidewritten` from `main`. The p
 
 Pull requests targeting `main` run validation. Same-repository pull requests also receive an isolated Cloudflare preview deployment.
 
-See:
+## Repository layout
+
+```text
+Tidewritten/
+├── .github/workflows/   # Validation, preview, and production deployment
+├── docs/                # Architecture, deployment, migration, and project guidance
+├── public/              # Static files copied into the production build
+├── scripts/             # Content audit and build verification
+├── src/                 # Active Astro application and published editions
+├── tests/               # Browser acceptance tests
+├── Checks/              # Project QA notes and planning
+├── bin/                 # Archived original story material
+├── stories/              # Archived source manuscripts
+├── translation/          # Archived translation/source material
+├── assets/               # Retained legacy artwork/assets
+├── _layouts/             # Retained Jekyll-era layout archive
+├── package.json
+├── astro.config.mjs
+└── wrangler.jsonc
+```
+
+The root-level Jekyll-era pages and configuration, along with the archive directories above, are historical/source material. They are not active Astro entry points. Keep them intact unless their contents and references have been reviewed.
+
+## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Deployment and rollback](docs/DEPLOYMENT.md)
 - [Migration record](docs/MIGRATION.md)
-
-## Repository preservation
-
-The current Astro application is built from `src/` and `public/`. Older Jekyll-era files, source manuscripts, translations, and project QA material remain in the repository as reference/archive material; they are not the active Astro application entry points. Do not delete those archives as part of routine cleanup without checking their contents and purpose first.
+- [Project guidelines](docs/PROJECT_GUIDELINES.md)
