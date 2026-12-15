@@ -17,8 +17,8 @@ const homeSeriesData = groups.map(group => ({
     </div>
     <div class="float-hero-copy relative z-[2] max-w-[590px] max-[680px]:max-w-full">
       <p class="home-eyebrow"><span></span> ORIGINAL LIGHT NOVELS &amp; STORIES</p>
-      <h1 id="home-title">Find a story<br>worth <em>staying for.</em></h1>
-      <p class="home-lede max-w-[460px] text-[15px] leading-[1.9] text-[var(--text-secondary)] max-[680px]:max-w-[520px] max-[680px]:text-[14px]">Discover original light novels across romance, friendship, coming-of-age, contemporary drama, and speculative fiction. Browse by series, find a new favourite, and settle in to read.</p>
+      <h1 id="home-title">Original light novels.<br><em>Ready to read.</em></h1>
+      <p class="home-lede max-w-[460px] text-[15px] leading-[1.9] text-[var(--text-secondary)] max-[680px]:max-w-[520px] max-[680px]:text-[14px]">Browse original light novels across romance, friendship, coming-of-age, contemporary drama, and speculative fiction. Find a series or open a volume to start reading.</p>
       <div class="home-buttons mt-[29px] flex flex-wrap items-center gap-[14px] max-[420px]:gap-[9px]">
         <a class="home-button home-button-primary inline-flex min-h-[47px] items-center justify-center gap-[15px] rounded-full border border-[var(--accent)] px-[19px] text-xs font-bold no-underline transition-[transform,border-color,box-shadow,background] duration-[250ms] hover:-translate-y-[3px] max-[420px]:min-h-11 max-[420px]:px-[14px] max-[420px]:text-[11px]" href="/library/">Browse the Library <span aria-hidden="true">↗</span></a>
         <a class="home-button home-button-quiet inline-flex min-h-[47px] items-center justify-center gap-[15px] rounded-full border border-[var(--border-light)] bg-[rgba(12,32,43,.3)] px-[19px] text-xs font-bold text-[var(--text-primary)] no-underline transition-[transform,border-color,box-shadow,background] duration-[250ms] hover:-translate-y-[3px] max-[420px]:min-h-11 max-[420px]:px-[14px] max-[420px]:text-[11px]" href="#start-reading">Featured titles <span aria-hidden="true">↓</span></a>
@@ -30,7 +30,7 @@ const homeSeriesData = groups.map(group => ({
         <span class="home-brand-halo"></span>
         <img src="/icon.png" alt="" class="home-brand-emblem" width="512" height="512" fetchpriority="high" decoding="async">
       </div>
-      <div class="art-caption"><span></span> STORIES CARRIED BY THE TIDE</div>
+      <div class="art-caption"><span></span> TIDEWRITTEN</div>
     </div>
     <div class="hero-scroll-cue"><span>01</span><span class="scroll-line"></span><span>EXPLORE THE COLLECTION</span></div>
   </section>
@@ -38,7 +38,7 @@ const homeSeriesData = groups.map(group => ({
   <section class="home-section start-section py-[82px] pb-[76px] pt-16 max-[680px]:py-[58px] max-[680px]:pb-[50px] max-[680px]:pt-[45px]" id="start-reading">
     <div class="home-section-heading mb-[30px] flex items-end justify-between gap-7 max-[680px]:block">
       <div><p class="home-eyebrow">FEATURED TITLES</p><h2>Explore the <em>collection.</em></h2></div>
-      <p>A hand-picked window into the Tidewritten collection. Open a volume to explore its story and available editions.</p>
+      <p>Selected titles from the catalogue. Open a volume to view its details and available editions.</p>
     </div>
     <div class="random-story-stage relative isolate min-h-[265px] overflow-hidden rounded-[22px] border border-[var(--border)] bg-[linear-gradient(115deg,var(--bg-secondary),var(--bg-card))] max-[680px]:min-h-0" id="randomStoryStage" aria-live="polite" aria-atomic="true">
       <a class="random-story-card relative grid min-h-[265px] grid-cols-[minmax(180px,.72fr)_minmax(0,1.28fr)] items-stretch text-[var(--text-primary)] no-underline transition-[opacity,transform] duration-[420ms] ease-in-out max-[680px]:min-h-0 max-[680px]:grid-cols-1 max-[680px]:grid-rows-[155px_auto] max-[420px]:grid-rows-[135px_auto]" id="randomStoryCard" href="/library/">
@@ -53,24 +53,24 @@ const homeSeriesData = groups.map(group => ({
       </a>
     </div>
     <div class="random-story-controls mt-[13px] flex items-center justify-between gap-[15px] text-[10px] text-[var(--text-muted)] max-[420px]:items-start max-[420px]:flex-col">
-      <span><span class="random-live-dot" aria-hidden="true"></span> Featured title · updates automatically</span>
+      <span><span class="random-live-dot" aria-hidden="true"></span> Featured title · changes automatically</span>
       <div class="flex flex-wrap items-center gap-3"><button type="button" id="randomStoryPause" aria-pressed="false">Pause rotation</button><button type="button" id="randomStoryNext">Show another title ↗</button></div>
     </div>
     <div class="library-float-bar">
       <span class="library-float-icon" aria-hidden="true">〰</span>
-      <div><strong>Browse the full catalogue</strong><p>Explore every series, compare available volumes, and choose where to begin.</p></div>
+      <div><strong>Browse the full catalogue</strong><p>Browse series and choose an available volume.</p></div>
       <a href="/library/">View all series <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
   <section class="recently-read-section home-recent" id="recentlyRead" style="display:none;">
-    <div class="home-section-heading recent-heading mb-[22px] flex items-end justify-between gap-7 max-[680px]:block"><div><p class="home-eyebrow">READING HISTORY</p><h2>Continue <em>reading.</em></h2></div><p>Reopen a title from your recent reading history on this browser.</p></div>
+    <div class="home-section-heading recent-heading mb-[22px] flex items-end justify-between gap-7 max-[680px]:block"><div><p class="home-eyebrow">READING HISTORY</p><h2>Continue <em>reading.</em></h2></div><p>Recently opened titles on this browser.</p></div>
     <div class="recently-read-list grid gap-[9px]" id="recentlyReadList"></div>
   </section>
 
   <section class="home-end-card">
     <span class="end-orb end-orb-one" aria-hidden="true"></span><span class="end-orb end-orb-two" aria-hidden="true"></span>
-    <div><p class="home-eyebrow">TIDEWRITTEN</p><h2>Explore the<br><em>catalogue.</em></h2><p>Browse available volumes, read the usage guide, or learn more about the project.</p></div>
+    <div><p class="home-eyebrow">TIDEWRITTEN</p><h2>Explore the<br><em>catalogue.</em></h2><p>Browse the catalogue or read more about Tidewritten.</p></div>
     <div class="home-end-links"><a href="/about/">About Tidewritten <span>↗</span></a><a href="/reading-guide/">Reader's guide <span>↗</span></a></div>
   </section><dialog class="home-volume-dialog fixed inset-0 m-auto max-h-[min(80vh,700px)] w-[min(92vw,520px)] overflow-auto rounded-[22px] border border-[rgba(156,228,220,.3)] bg-[#0d202c] p-0 text-[#e9f1f2] shadow-[0_24px_100px_rgba(0,0,0,.55)]" id="homeVolumeDialog" aria-labelledby="homeVolumeDialogTitle">
     <div class="home-volume-dialog-inner p-[26px]">
