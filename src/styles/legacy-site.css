@@ -589,3 +589,51 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .home-redesign>*,.home-redesign .float-hero,.home-redesign .home-section,.home-redesign .home-end-card,.home-redesign .random-story-stage,.home-redesign .random-story-card{min-width:0}
 .home-redesign .random-story-copy,.home-redesign .random-story-summary{min-width:0;overflow-wrap:anywhere}
 
+/* Tidewritten visual refresh: shared editorial alignment and real cover imagery. */
+.home-redesign .float-hero-copy{max-width:620px}
+.home-redesign .home-lede{max-width:520px;line-height:1.85}
+.home-redesign .home-section-heading>p{max-width:390px;line-height:1.75;text-align:right}
+.home-redesign .home-brand-art{position:relative;display:grid;width:min(100%,390px);aspect-ratio:1;place-items:center;isolation:isolate}
+.home-redesign .home-brand-halo{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(54,228,232,.18),rgba(54,228,232,.045) 48%,transparent 72%);filter:blur(12px);z-index:-1}
+.home-redesign .home-brand-emblem{display:block;width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 18px 36px rgba(0,0,0,.24)) drop-shadow(0 0 28px var(--accent-glow))}
+.home-redesign .random-story-art{display:grid;place-items:center}
+.home-redesign .random-story-cover{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%;transition:transform .6s ease,opacity .35s ease}
+.home-redesign .random-story-card:hover .random-story-cover{transform:scale(1.035)}
+.home-redesign .random-story-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,16,25,.04),rgba(4,16,25,.18) 70%,rgba(4,16,25,.38));pointer-events:none}
+.home-redesign .random-story-copy{align-items:flex-start}
+.home-redesign .random-story-summary{max-width:54ch;line-height:1.75}
+.home-redesign .library-float-bar{align-items:center}
+.home-redesign .home-end-card>div:first-of-type{max-width:620px}
+.home-redesign .home-end-card p:not(.home-eyebrow){max-width:56ch;line-height:1.8}
+.info-page{line-height:1.75}
+.info-page .info-hero>p:not(.info-eyebrow){max-width:66ch;line-height:1.85}
+.info-page .info-grid .info-card p,.info-page .info-section p,.info-page .info-section li{max-width:72ch;line-height:1.8}
+.info-page .info-section{margin-top:16px}
+.info-page .creator-credit{align-items:center}
+.novel-library{--lib-line:var(--border);--lib-muted:var(--text-secondary);--lib-accent:var(--accent);color:var(--text-primary)}
+.novel-library .novel-hero{background:radial-gradient(ellipse at 84% 8%,var(--accent-glow),transparent 40%),linear-gradient(135deg,var(--bg-secondary),var(--bg-primary))}
+.novel-library .novel-hero p:not(.novel-kicker){color:var(--text-secondary);max-width:64ch}
+.novel-library .novel-section-head{align-items:baseline}
+.novel-library .series-card{background:linear-gradient(155deg,var(--bg-card),var(--bg-secondary));color:var(--text-primary)}
+.novel-library .series-card .series-desc{color:var(--text-secondary);max-width:58ch;line-height:1.8}
+.novel-library .library-tools{background:var(--bg-secondary)}
+.novel-library .library-search,.novel-library .library-filter-row select{background:var(--bg-card);color:var(--text-primary);border-color:var(--border-light)}
+.novel-library .volume-dialog{background:var(--bg-card);color:var(--text-primary);border-color:var(--border-light)}
+.novel-library .volume-dialog p{color:var(--text-secondary)}
+.novel-library .volume-option{background:var(--bg-secondary);color:var(--text-primary);border-color:var(--border)}
+.novel-library .volume-option small{color:var(--accent)}
+@media(max-width:680px){
+  .home-redesign .float-hero-copy{text-align:center;margin-inline:auto}
+  .home-redesign .float-hero-copy .home-eyebrow,.home-redesign .home-buttons{justify-content:center}
+  .home-redesign .home-lede{margin-inline:auto}
+  .home-redesign .float-hero-art{min-height:280px}
+  .home-redesign .home-brand-art{width:min(78vw,310px)}
+  .home-redesign .home-section-heading>p{text-align:left;margin-top:10px}
+  .home-redesign .random-story-copy{align-items:flex-start;text-align:left}
+  .info-page .info-hero{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-redesign .random-story-cover{transition:none}
+  .home-redesign .random-story-card:hover .random-story-cover{transform:none}
+}
+
