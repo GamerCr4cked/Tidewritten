@@ -31,7 +31,7 @@ const illustrations = presentation.illustrations.filter(item =>
 
   <aside class="reader-panel fixed left-[14px] top-[14px] z-[25] w-[var(--control-width)] rounded-2xl border border-[color-mix(in_srgb,var(--line)_90%,transparent)] p-[9px] shadow-[0_8px_28px_rgba(0,0,0,.16)] backdrop-blur-2xl min-[601px]:w-[135px] min-[601px]:rounded-[12px] max-[900px]:left-[10px] max-[900px]:top-[10px] max-[600px]:left-[10px] max-[600px]:top-[10px] max-[600px]:w-[min(250px,calc(100vw_-_28px))] max-[600px]:rounded-[14px] max-[600px]:px-3 max-[600px]:py-[10px]" aria-label="Reader controls">
     <a class="brand" href="/">Tidewritten</a>
-    <a class="panel-back mb-2 block text-center text-[13px] text-[var(--muted)]" href="/library/">← Back to Library</a>
+    <a class="panel-back mb-2 block text-center text-[13px] text-[var(--muted)]" href="/library/">← Library</a>
 
     <div class="language-picker relative mx-auto mb-[9px]" id="languagePicker">
       <button class="translate-toggle" id="translateToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="languageMenu">
@@ -74,7 +74,7 @@ const illustrations = presentation.illustrations.filter(item =>
             <button type="button" id="smaller" data-size-change="-1" aria-label="Decrease text size" title="Decrease text size">A−</button>
           </div>
         </div>
-        <button class="reader-settings-reset" type="button" data-reader-reset aria-label="Reset all reader settings" title="Reset all reader settings">Reset all</button>
+        <button class="reader-settings-reset" type="button" data-reader-reset aria-label="Reset reader settings" title="Reset reader settings">Reset settings</button>
       </div>
     </details>
 
@@ -139,7 +139,7 @@ const illustrations = presentation.illustrations.filter(item =>
     </div>
   </aside>
 
-  <button class="theme-toggle fixed top-[14px] right-4 z-[26] grid h-[42px] w-[42px] cursor-pointer place-items-center rounded-full border border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] text-[18px] text-[var(--text)] shadow-[0_6px_20px_rgba(0,0,0,.12)] backdrop-blur-[14px] max-[600px]:top-[10px] max-[600px]:right-[10px] max-[600px]:h-10 max-[600px]:w-10" id="themeToggle" type="button" aria-label="Switch theme" title="Toggle light/dark theme">☼</button>
+  <button class="theme-toggle fixed top-[14px] right-4 z-[26] grid h-[42px] w-[42px] cursor-pointer place-items-center rounded-full border border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] text-[18px] text-[var(--text)] shadow-[0_6px_20px_rgba(0,0,0,.12)] backdrop-blur-[14px] max-[600px]:top-[10px] max-[600px]:right-[10px] max-[600px]:h-10 max-[600px]:w-10" id="themeToggle" type="button" aria-label="Switch theme" title="Switch between light and dark themes">☼</button>
   <div class="mobile-progress" id="mobileProgress" aria-label="Reading progress">0%</div>
 
   <section class="hero relative mx-auto mt-[45px] mb-[42px] max-w-[900px] px-7 pt-10 pb-[54px] text-center max-[600px]:mt-[88px] max-[600px]:mb-7 max-[600px]:px-5 max-[600px]:pt-7 max-[600px]:pb-10">
@@ -180,7 +180,7 @@ const illustrations = presentation.illustrations.filter(item =>
         </label>
         <button class="bookshelf-favorite min-h-[38px] cursor-pointer rounded-[9px] border border-[var(--line)] bg-[var(--panel)] px-3 py-[7px] text-xs font-semibold text-[var(--text)] aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent-subtle)] aria-pressed:text-[var(--accent)]" id="readerFavorite" type="button" aria-pressed="false">☆ Add to favorites</button>
       </div>
-      <p class="reader-bookshelf-note mt-[9px] text-[11px] leading-[1.5] text-[var(--muted)]">Your reading status and favorites stay in this browser profile. They are not synced across devices.</p>
+      <p class="reader-bookshelf-note mt-[9px] text-[11px] leading-[1.5] text-[var(--muted)]">Reading status and favorites are saved in this browser only.</p>
       <p class="reader-bookshelf-unavailable mt-2 text-[11px] text-[#d5a66d]" id="readerBookshelfUnavailable" hidden>Bookshelf storage is unavailable or contains unreadable data. Existing data has been left untouched.</p>
     </section>
 

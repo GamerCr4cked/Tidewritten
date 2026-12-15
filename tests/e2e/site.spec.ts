@@ -8,7 +8,7 @@ const progressKey = "tidewritten-reading-progress-v1";
 
 test("Original Home page retains its rotating featured title and recent-reading section", async ({ page }) => {
   await page.goto("/home/");
-  await expect(page.getByRole("heading", { name: /explore stories across genres/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /original light novels/i })).toBeVisible();
   const title = page.locator("#randomStoryTitle");
   const before = await title.textContent();
   await page.locator("#randomStoryNext").click();

@@ -17,8 +17,8 @@ const homeSeriesData = groups.map(group => ({
     </div>
     <div class="float-hero-copy relative z-[2] max-w-[590px] max-[680px]:max-w-full">
       <p class="home-eyebrow"><span></span> ORIGINAL LIGHT NOVELS &amp; STORIES</p>
-      <h1 id="home-title">Explore stories<br>across <em>genres.</em></h1>
-      <p class="home-lede max-w-[460px] text-[15px] leading-[1.9] text-[var(--text-secondary)] max-[680px]:max-w-[520px] max-[680px]:text-[14px]">Browse original light novels featuring romance, friendship, coming-of-age, contemporary drama, and speculative fiction. Choose a series or start with a standalone volume.</p>
+      <h1 id="home-title">Original light novels.<br><em>Ready to read.</em></h1>
+      <p class="home-lede max-w-[460px] text-[15px] leading-[1.9] text-[var(--text-secondary)] max-[680px]:max-w-[520px] max-[680px]:text-[14px]">Browse original light novels across romance, friendship, coming-of-age, contemporary drama, and speculative fiction. Find a series or open a volume to start reading.</p>
       <div class="home-buttons mt-[29px] flex flex-wrap items-center gap-[14px] max-[420px]:gap-[9px]">
         <a class="home-button home-button-primary inline-flex min-h-[47px] items-center justify-center gap-[15px] rounded-full border border-[var(--accent)] px-[19px] text-xs font-bold no-underline transition-[transform,border-color,box-shadow,background] duration-[250ms] hover:-translate-y-[3px] max-[420px]:min-h-11 max-[420px]:px-[14px] max-[420px]:text-[11px]" href="/library/">Browse the Library <span aria-hidden="true">↗</span></a>
         <a class="home-button home-button-quiet inline-flex min-h-[47px] items-center justify-center gap-[15px] rounded-full border border-[var(--border-light)] bg-[rgba(12,32,43,.3)] px-[19px] text-xs font-bold text-[var(--text-primary)] no-underline transition-[transform,border-color,box-shadow,background] duration-[250ms] hover:-translate-y-[3px] max-[420px]:min-h-11 max-[420px]:px-[14px] max-[420px]:text-[11px]" href="#start-reading">Featured titles <span aria-hidden="true">↓</span></a>
@@ -26,13 +26,11 @@ const homeSeriesData = groups.map(group => ({
       
     </div>
     <div class="float-hero-art relative isolate grid min-h-[390px] place-items-center max-[680px]:min-h-[310px] max-[680px]:mt-3 max-[420px]:min-h-[275px]" aria-hidden="true">
-      <div class="float-water">
-        <span class="water-layer layer-one"></span><span class="water-layer layer-two"></span><span class="water-layer layer-three"></span><span class="water-light"></span>
+      <div class="home-brand-art">
+        <span class="home-brand-halo"></span>
+        <img src="/icon.png" alt="" class="home-brand-emblem" width="512" height="512" fetchpriority="high" decoding="async">
       </div>
-      
-      
-      <span class="float-dot dot-one"></span><span class="float-dot dot-two"></span><span class="float-dot dot-three"></span>
-      <div class="art-caption"><span></span> TIDEWRITTEN READING COLLECTION</div>
+      <div class="art-caption"><span></span> TIDEWRITTEN</div>
     </div>
     <div class="hero-scroll-cue"><span>01</span><span class="scroll-line"></span><span>EXPLORE THE COLLECTION</span></div>
   </section>
@@ -40,7 +38,7 @@ const homeSeriesData = groups.map(group => ({
   <section class="home-section start-section py-[82px] pb-[76px] pt-16 max-[680px]:py-[58px] max-[680px]:pb-[50px] max-[680px]:pt-[45px]" id="start-reading">
     <div class="home-section-heading mb-[30px] flex items-end justify-between gap-7 max-[680px]:block">
       <div><p class="home-eyebrow">FEATURED TITLES</p><h2>Explore the <em>collection.</em></h2></div>
-      <p>Browse a rotating selection of volumes from the Tidewritten catalogue.</p>
+      <p>Selected titles from the catalogue. Open a volume to view its details and available editions.</p>
     </div>
     <div class="random-story-stage relative isolate min-h-[265px] overflow-hidden rounded-[22px] border border-[var(--border)] bg-[linear-gradient(115deg,var(--bg-secondary),var(--bg-card))] max-[680px]:min-h-0" id="randomStoryStage" aria-live="polite" aria-atomic="true">
       <a class="random-story-card relative grid min-h-[265px] grid-cols-[minmax(180px,.72fr)_minmax(0,1.28fr)] items-stretch text-[var(--text-primary)] no-underline transition-[opacity,transform] duration-[420ms] ease-in-out max-[680px]:min-h-0 max-[680px]:grid-cols-1 max-[680px]:grid-rows-[155px_auto] max-[420px]:grid-rows-[135px_auto]" id="randomStoryCard" href="/library/">
@@ -55,24 +53,24 @@ const homeSeriesData = groups.map(group => ({
       </a>
     </div>
     <div class="random-story-controls mt-[13px] flex items-center justify-between gap-[15px] text-[10px] text-[var(--text-muted)] max-[420px]:items-start max-[420px]:flex-col">
-      <span><span class="random-live-dot" aria-hidden="true"></span> Featured title · changes every 5 seconds</span>
+      <span><span class="random-live-dot" aria-hidden="true"></span> Featured title · changes automatically</span>
       <div class="flex flex-wrap items-center gap-3"><button type="button" id="randomStoryPause" aria-pressed="false">Pause rotation</button><button type="button" id="randomStoryNext">Show another title ↗</button></div>
     </div>
     <div class="library-float-bar">
       <span class="library-float-icon" aria-hidden="true">〰</span>
-      <div><strong>Browse the full catalogue</strong><p>View all available series and select a volume to read.</p></div>
+      <div><strong>Browse the full catalogue</strong><p>Browse series and choose an available volume.</p></div>
       <a href="/library/">View all series <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
   <section class="recently-read-section home-recent" id="recentlyRead" style="display:none;">
-    <div class="home-section-heading recent-heading mb-[22px] flex items-end justify-between gap-7 max-[680px]:block"><div><p class="home-eyebrow">READING HISTORY</p><h2>Continue <em>reading.</em></h2></div><p>Reopen a title from your recent reading history on this browser.</p></div>
+    <div class="home-section-heading recent-heading mb-[22px] flex items-end justify-between gap-7 max-[680px]:block"><div><p class="home-eyebrow">READING HISTORY</p><h2>Continue <em>reading.</em></h2></div><p>Recently opened titles on this browser.</p></div>
     <div class="recently-read-list grid gap-[9px]" id="recentlyReadList"></div>
   </section>
 
   <section class="home-end-card">
     <span class="end-orb end-orb-one" aria-hidden="true"></span><span class="end-orb end-orb-two" aria-hidden="true"></span>
-    <div><p class="home-eyebrow">TIDEWRITTEN</p><h2>Explore the<br><em>catalogue.</em></h2><p>Browse available volumes, read the usage guide, or learn more about the project.</p></div>
+    <div><p class="home-eyebrow">TIDEWRITTEN</p><h2>Explore the<br><em>catalogue.</em></h2><p>Browse the catalogue or read more about Tidewritten.</p></div>
     <div class="home-end-links"><a href="/about/">About Tidewritten <span>↗</span></a><a href="/reading-guide/">Reader's guide <span>↗</span></a></div>
   </section><dialog class="home-volume-dialog fixed inset-0 m-auto max-h-[min(80vh,700px)] w-[min(92vw,520px)] overflow-auto rounded-[22px] border border-[rgba(156,228,220,.3)] bg-[#0d202c] p-0 text-[#e9f1f2] shadow-[0_24px_100px_rgba(0,0,0,.55)]" id="homeVolumeDialog" aria-labelledby="homeVolumeDialogTitle">
     <div class="home-volume-dialog-inner p-[26px]">
@@ -149,23 +147,23 @@ const homeSeriesData = groups.map(group => ({
   if(closeVolumeDialog)closeVolumeDialog.addEventListener('click',function(){volumeDialog.close();});
   if(volumeDialog)volumeDialog.addEventListener('click',function(event){if(event.target===volumeDialog)volumeDialog.close();});
   var stories=[
-    {title:'The Girl by the School Gate',url:"/book/The-Little-Bird-Chronicles-Vol.1/",genre:'THE LITTLE BIRD CHRONICLES · VOL. 1',summary:'A school-gate encounter introduces a quiet romance set across the school year.',art:'bird'},
-    {title:'When the Little Bird Returned',url:"/book/The-Little-Bird-Chronicles-Vol.2/",genre:'THE LITTLE BIRD CHRONICLES · VOL. 2',summary:'After a year apart, two students adjust to new routines and an unexpected reunion.',art:'bird'},
-    {title:'Where Our Story Begins',url:"/book/The-Little-Bird-Chronicles-Vol.3/",genre:'THE LITTLE BIRD CHRONICLES · VOL. 3',summary:'As graduation approaches, two students must decide what their years together mean for the future.',art:'bird'},
-    {title:'Somewhere Between Friends and Love',url:"/book/Meet-Again-Trilogy-Vol.1/",genre:'MEET AGAIN TRILOGY · VOL. 1',summary:'A reserved college student meets an outgoing classmate after she takes the only empty seat beside him.',art:'sunset'},
-    {title:'The Silence Between Us',url:"/book/Meet-Again-Trilogy-Vol.2/",genre:'MEET AGAIN TRILOGY · VOL. 2',summary:'A long-distance relationship strains as missed calls and withheld information undermine trust.',art:'letter'},
-    {title:'When We Meet Again',url:"/book/Meet-Again-Trilogy-Vol.3/",genre:'MEET AGAIN TRILOGY · VOL. 3',summary:'Two years after their breakup, Akito and Mio meet again and consider whether reconciliation is possible.',art:'sunset'},
-    {title:'Prismat: Fragments of the Fallen Sky',url:"/book/Prismat-Vol.1/",genre:'PRISMAT · VOL. 1',summary:'Seven unexplained signals lead a research team toward evidence that may change humanity’s understanding of Earth.',art:'prism'},
-    {title:'The Other Side of Us',url:"/book/The-Other-Side-of-Us-Vol.1/",genre:'CONTEMPORARY DRAMA · ROOMMATES',summary:'A rental mix-up forces two strangers to share an apartment and negotiate the boundaries of their new arrangement.',art:'orbit'},
-    {title:'The Face I Never Forgot',url:"/book/Before-the-Feelings-Fade-Vol.1/",genre:'SCHOOL LIFE · FIRST LOVE',summary:'A student who has admired his classmate for a year decides to tell her how he feels.',art:'face'},
-    {title:'The Messages We Mistook',url:"/book/Before-the-Feelings-Fade-Vol.2/",genre:'THE FACE I NEVER FORGOT · VOL. 2',summary:'Two years after his confession, Sota and Airi are friends, but a message makes him reconsider his feelings.',art:'face'},
-    {title:'Teaching Me How to Live',url:"/book/Teaching-Me-How-to-Live-Vol.1/",genre:'WORKPLACE ROMANCE · SLOW BURN',summary:'A tightly scheduled office worker meets a woman whose unexpected kindness challenges his daily routine.',art:'horizon'},
-    {title:'The Account That Never Came Back',url:"/book/The-Account-That-Never-Came-Back-Vol.1/",genre:'ONLINE FRIENDSHIP · GAMING',summary:"After a friend's account is suspended and his online identity changes, two former teammates try to reconnect with him.",art:'stars'},
-    {title:'When Everyone Went Offline',url:"/book/When-Everyone-Went-Offline-Vol.1/",genre:'ONLINE FRIENDSHIP · DIGITAL LIFE',summary:'Four friends build a community around a Minecraft server, then struggle when one of them begins to drift away.',art:'stars'},
-    {title:'The Words We Never Sent',url:"/book/The-Words-We-Never-Sent-Vol.1/",genre:'CONTEMPORARY DRAMA · ONLINE FRIENDSHIP',summary:'A close online friendship changes through late-night messages, misunderstandings, and an increasingly difficult silence.',art:'letter'},
-    {title:'One Can of Coffee and a Broken Pen',url:"/book/The-Student-Council-President-Hates-Everyone-Except-Apparently-Me-Vol.1/",genre:'STUDENT COUNCIL ROM-COM · VOL. 1',summary:'A blunt student council president and an unflappable classmate clash over coffee, school duties, and unexpected feelings.',art:'sunset'},
-    {title:'The Things We Never Said',url:"/book/The-Student-Council-President-Hates-Everyone-Except-Apparently-Me-Vol.2/",genre:'STUDENT COUNCIL ROM-COM · VOL. 2',summary:'As their relationship develops, Hanako and Kaito confront old identities, gaps in memory, and secrets from the past.',art:'letter'},
-    {title:"The President's Last Rule",url:"/book/The-Student-Council-President-Hates-Everyone-Except-Apparently-Me-Vol.3/",genre:'STUDENT COUNCIL ROM-COM · FINAL VOL.',summary:'In the final volume, Kaito and Hanako confront the remaining secrets and decide what future they want together.',art:'sunset'}
+    {title:'The Girl by the School Gate',url:"/book/The-Little-Bird-Chronicles-Vol.1/",cover:"/assets/images/covers/the-little-bird-chronicles-vol-1.webp",genre:'THE LITTLE BIRD CHRONICLES · VOL. 1',summary:'A school-gate encounter introduces a quiet romance set across the school year.',art:'bird'},
+    {title:'When the Little Bird Returned',url:"/book/The-Little-Bird-Chronicles-Vol.2/",cover:"/assets/images/covers/the-little-bird-chronicles-vol-2.webp",genre:'THE LITTLE BIRD CHRONICLES · VOL. 2',summary:'After a year apart, two students adjust to new routines and an unexpected reunion.',art:'bird'},
+    {title:'Where Our Story Begins',url:"/book/The-Little-Bird-Chronicles-Vol.3/",cover:"/assets/images/covers/the-little-bird-chronicles-vol-3.webp",genre:'THE LITTLE BIRD CHRONICLES · VOL. 3',summary:'As graduation approaches, two students must decide what their years together mean for the future.',art:'bird'},
+    {title:'Somewhere Between Friends and Love',url:"/book/Meet-Again-Trilogy-Vol.1/",cover:"/assets/images/covers/meet-again-trilogy-vol-1.webp",genre:'MEET AGAIN TRILOGY · VOL. 1',summary:'A reserved college student meets an outgoing classmate after she takes the only empty seat beside him.',art:'sunset'},
+    {title:'The Silence Between Us',url:"/book/Meet-Again-Trilogy-Vol.2/",cover:"/assets/images/covers/meet-again-trilogy-vol-2.webp",genre:'MEET AGAIN TRILOGY · VOL. 2',summary:'A long-distance relationship strains as missed calls and withheld information undermine trust.',art:'letter'},
+    {title:'When We Meet Again',url:"/book/Meet-Again-Trilogy-Vol.3/",cover:"/assets/images/covers/meet-again-trilogy-vol-3.webp",genre:'MEET AGAIN TRILOGY · VOL. 3',summary:'Two years after their breakup, Akito and Mio meet again and consider whether reconciliation is possible.',art:'sunset'},
+    {title:'Prismat: Fragments of the Fallen Sky',url:"/book/Prismat-Vol.1/",cover:"/assets/images/covers/prismat-vol-1.webp",genre:'PRISMAT · VOL. 1',summary:'Seven unexplained signals lead a research team toward evidence that may change humanity’s understanding of Earth.',art:'prism'},
+    {title:'The Other Side of Us',url:"/book/The-Other-Side-of-Us-Vol.1/",cover:"/assets/images/covers/the-other-side-of-us-vol-1.webp",genre:'CONTEMPORARY DRAMA · ROOMMATES',summary:'A rental mix-up forces two strangers to share an apartment and negotiate the boundaries of their new arrangement.',art:'orbit'},
+    {title:'The Face I Never Forgot',url:"/book/Before-the-Feelings-Fade-Vol.1/",cover:"/assets/images/covers/before-the-feelings-fade-vol-1.webp",genre:'SCHOOL LIFE · FIRST LOVE',summary:'A student who has admired his classmate for a year decides to tell her how he feels.',art:'face'},
+    {title:'The Messages We Mistook',url:"/book/Before-the-Feelings-Fade-Vol.2/",cover:"/assets/images/covers/before-the-feelings-fade-vol-2.webp",genre:'THE FACE I NEVER FORGOT · VOL. 2',summary:'Two years after his confession, Sota and Airi are friends, but a message makes him reconsider his feelings.',art:'face'},
+    {title:'Teaching Me How to Live',url:"/book/Teaching-Me-How-to-Live-Vol.1/",cover:"/assets/images/covers/teaching-me-how-to-live-vol-1.webp",genre:'WORKPLACE ROMANCE · SLOW BURN',summary:'A tightly scheduled office worker meets a woman whose unexpected kindness challenges his daily routine.',art:'horizon'},
+    {title:'The Account That Never Came Back',url:"/book/The-Account-That-Never-Came-Back-Vol.1/",cover:"/assets/images/covers/the-account-that-never-came-back-vol-1.webp",genre:'ONLINE FRIENDSHIP · GAMING',summary:"After a friend's account is suspended and his online identity changes, two former teammates try to reconnect with him.",art:'stars'},
+    {title:'When Everyone Went Offline',url:"/book/When-Everyone-Went-Offline-Vol.1/",cover:"/assets/images/covers/when-everyone-went-offline-vol-1.webp",genre:'ONLINE FRIENDSHIP · DIGITAL LIFE',summary:'Four friends build a community around a Minecraft server, then struggle when one of them begins to drift away.',art:'stars'},
+    {title:'The Words We Never Sent',url:"/book/The-Words-We-Never-Sent-Vol.1/",cover:"/assets/images/covers/the-words-we-never-sent-vol-1.webp",genre:'CONTEMPORARY DRAMA · ONLINE FRIENDSHIP',summary:'A close online friendship changes through late-night messages, misunderstandings, and an increasingly difficult silence.',art:'letter'},
+    {title:'One Can of Coffee and a Broken Pen',url:"/book/The-Student-Council-President-Hates-Everyone-Except-Apparently-Me-Vol.1/",cover:"/assets/images/covers/the-student-council-president-hates-everyone-except-apparently-me-vol-1.webp",genre:'STUDENT COUNCIL ROM-COM · VOL. 1',summary:'A blunt student council president and an unflappable classmate clash over coffee, school duties, and unexpected feelings.',art:'sunset'},
+    {title:'The Things We Never Said',url:"/book/The-Student-Council-President-Hates-Everyone-Except-Apparently-Me-Vol.2/",cover:"/assets/images/covers/the-student-council-president-hates-everyone-except-apparently-me-vol-2.webp",genre:'STUDENT COUNCIL ROM-COM · VOL. 2',summary:'As their relationship develops, Hanako and Kaito confront old identities, gaps in memory, and secrets from the past.',art:'letter'},
+    {title:"The President's Last Rule",url:"/book/The-Student-Council-President-Hates-Everyone-Except-Apparently-Me-Vol.3/",cover:"/assets/images/covers/the-student-council-president-hates-everyone-except-apparently-me-vol-3.webp",genre:'STUDENT COUNCIL ROM-COM · FINAL VOL.',summary:'In the final volume, Kaito and Hanako confront the remaining secrets and decide what future they want together.',art:'sunset'}
 
   ];
   var current=-1,timer=null,paused=false,motion=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null,reduced=!!(motion&&motion.matches);
@@ -175,6 +173,7 @@ const homeSeriesData = groups.map(group => ({
     card.href=s.url;title.textContent=s.title;summary.textContent=s.summary;kicker.textContent=s.genre;
     index.textContent=String(n+1).padStart(2,'0');
     art.className='random-story-art art-'+s.art;
+    if(s.cover){var cover=document.createElement('img');cover.className='random-story-cover';cover.src=s.cover;cover.alt='';cover.loading='eager';cover.decoding='async';art.replaceChildren(cover);}else{art.replaceChildren();}
     var series=seriesByPath[new URL(s.url,window.location.href).pathname];
     var hasChooser=!!(series&&series.volumes&&series.volumes.length>1);
     card.setAttribute('aria-label',hasChooser?'Choose a volume from '+series.name:'Read '+s.title);

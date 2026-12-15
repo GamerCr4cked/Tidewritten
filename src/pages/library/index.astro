@@ -37,17 +37,17 @@ const datedVolumeCount = groups.flatMap(group => group.books).filter(book => boo
 <SiteLayout title="Library" description="Browse the Tidewritten light-novel catalogue by series and volume." active="library">
 <div class="novel-library relative w-full min-w-0 py-[10px] pb-12">
   <section class="novel-hero relative mb-[30px] overflow-hidden rounded-[26px] border border-[var(--lib-line)] p-[clamp(30px,6vw,68px)] max-[600px]:rounded-[20px] max-[600px]:px-5 max-[600px]:py-[26px]">
-    <p class="novel-kicker mb-[14px] text-[11px] font-bold uppercase tracking-[.22em] text-[var(--lib-accent)]">TIDEWRITTEN · LIGHT NOVEL CATALOGUE</p>
-    <h1 class="mb-[18px] max-w-[720px] text-[clamp(34px,6vw,60px)] leading-[1.08] tracking-[-.04em]">Browse light novels<br>by <em>series.</em></h1>
-    <p class="max-w-[610px] text-base leading-[1.8] text-[var(--lib-muted)]">Explore the English editions in the Tidewritten catalogue. Select a series to open a standalone volume or choose from its available volumes.</p>
+    <p class="novel-kicker mb-[14px] text-[11px] font-bold uppercase tracking-[.22em] text-[var(--lib-accent)]">THE LIBRARY</p>
+    <h1 class="mb-[18px] max-w-[720px] text-[clamp(34px,6vw,60px)] leading-[1.08] tracking-[-.04em]">Light novels,<br>organized by <em>series.</em></h1>
+    <p class="max-w-[610px] text-base leading-[1.8] text-[var(--lib-muted)]">Explore the catalogue by series and volume. Each title page shows its synopsis and available language editions.</p>
   </section>
   <div class="novel-section-head mt-9 mb-4 flex items-end justify-between gap-[18px] max-[600px]:items-start max-[600px]:flex-col max-[600px]:gap-1.5">
-    <h2 class="m-0 text-[22px] tracking-[-.02em]">Series collection</h2>
+    <h2 class="m-0 text-[22px] tracking-[-.02em]">Browse series</h2>
     <p class="m-0 text-xs text-[var(--lib-muted)]"><span id="libraryResultCount" aria-live="polite" aria-atomic="true">{groups.length} series</span> · {totalVolumes} volumes available</p>
   </div>
   <section class="library-tools mb-[22px] rounded-[18px] border border-[var(--lib-line)]  p-[18px] max-[600px]:p-[14px]" aria-label="Search and filter the Library">
-    <label class="library-search-label mb-2 block text-[11px] font-bold uppercase tracking-[.1em] text-[var(--lib-accent)]" for="librarySearch">Search the Library</label>
-    <input id="librarySearch" class="library-search min-h-[42px] w-full rounded-[10px] border border-[rgba(160,218,215,.24)] px-3 py-[9px] text-[var(--text-primary)] outline-none focus:border-[#9ce4dc] focus:shadow-[0_0_0_3px_rgba(156,228,220,.12)]" type="search" placeholder="Search series, titles, or descriptions" autocomplete="off"/>
+    <label class="library-search-label mb-2 block text-[11px] font-bold uppercase tracking-[.1em] text-[var(--lib-accent)]" for="librarySearch">Search the catalogue</label>
+    <input id="librarySearch" class="library-search min-h-[42px] w-full rounded-[10px] border border-[rgba(160,218,215,.24)] px-3 py-[9px] text-[var(--text-primary)] outline-none focus:border-[#9ce4dc] focus:shadow-[0_0_0_3px_rgba(156,228,220,.12)]" type="search" placeholder="Search titles, series, or themes" autocomplete="off"/>
     <div class="library-filter-row mt-[14px] grid grid-cols-4 gap-3 max-[760px]:grid-cols-2 max-[440px]:grid-cols-1">
       <label class="grid gap-[7px] text-[11px] font-semibold text-[var(--lib-muted)]">Genre<select class="min-h-[42px] w-full rounded-[10px] border border-[rgba(160,218,215,.24)] bg-[#0b1d29] px-3 py-[9px] text-[var(--text-primary)] outline-none focus:border-[#9ce4dc] focus:shadow-[0_0_0_3px_rgba(156,228,220,.12)]" id="libraryGenre"><option value="">All genres</option></select></label>
       <label class="grid gap-[7px] text-[11px] font-semibold text-[var(--lib-muted)]">Publication status<select class="min-h-[42px] w-full rounded-[10px] border border-[rgba(160,218,215,.24)] bg-[#0b1d29] px-3 py-[9px] text-[var(--text-primary)] outline-none focus:border-[#9ce4dc] focus:shadow-[0_0_0_3px_rgba(156,228,220,.12)]" id="libraryStatus"><option value="">All statuses</option><option value="completed">Completed</option><option value="standalone">Standalone</option><option value="unspecified">Not specified</option></select></label>
@@ -93,7 +93,7 @@ const datedVolumeCount = groups.flatMap(group => group.books).filter(book => boo
       <div class="volume-options grid gap-[10px]" id="volumeOptions"></div>
     </div>
   </dialog>
-  <p class="library-empty rounded-[14px] border border-dashed border-[var(--lib-line)] p-[22px] text-center text-[var(--lib-muted)]" id="libraryEmpty" role="status" aria-live="polite" hidden>No series match these search and filter settings. Try changing a filter or clearing your search.</p>
+  <p class="library-empty rounded-[14px] border border-dashed border-[var(--lib-line)] p-[22px] text-center text-[var(--lib-muted)]" id="libraryEmpty" role="status" aria-live="polite" hidden>No series match those filters. Try a different search or clear your filters to see the full collection.</p>
   <div class="library-note mt-[22px] rounded-2xl border border-dashed border-[var(--lib-line)] px-5 py-[18px] text-[13px] leading-[1.7] text-[var(--lib-muted)]"><strong>Browse by series and volume.</strong> Select a series to open its available edition or choose a specific volume. Edition filters reflect translations currently published for each volume. Reading status and favorites are saved only in this browser profile; they are not synced across devices.</div>
   <p class="library-empty rounded-[14px] border border-dashed border-[var(--lib-line)] p-[22px] text-center text-[var(--lib-muted)]" id="bookshelfUnavailable" role="status" hidden>Bookshelf storage is unavailable or contains unreadable data. Existing data has been left untouched.</p>
 </div>
