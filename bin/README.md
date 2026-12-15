@@ -1,10 +1,13 @@
-# Archived legacy stories
+# bin — non-production material
 
-This folder preserves the original story files whose English light-novel adaptations now live in the Tidewritten Library.
+This directory is intentionally outside the Astro application. Nothing in `bin/` is imported by the production build or deployed as a public route.
 
-Archived source groups:
-- Nayi Chidiya / Notun Pakhi (Seasons 1–3) → The Little Bird Chronicles (Volumes 1–3)
-- Phir Milenge (Seasons 1–3) → Meet Again Trilogy (Volumes 1–3)
-- X-Prismat (English and Hinglish editions) → Prismat: Fragments of the Fallen Sky
+| Path | Contents |
+| --- | --- |
+| `legacy-site/` | Former Jekyll configuration, layouts, and standalone HTML pages superseded by Astro routes |
+| `source-content/english/` | Earlier English HTML story files; published editions now live in `src/content/editions/en/` |
+| `source-content/hinglish/` | Earlier Romanized Hindi translation files; published editions now live in `src/content/editions/hinglish/` |
+| `source-content/banglish/` | Earlier Romanized Bangla translation files; published editions now live in `src/content/editions/banglish/` |
+| `project-notes/` | Historical QA notes, manuscripts, and planning files |
 
-These files are kept for reference and are not part of the reader-facing story collection. The adapted editions are the versions linked from the homepage and Library.
+Use `src/content/editions/` for all active published story content. Do not update archived copies as if they were production editions. Remove an archived item when it has no remaining reference value; this directory is not a second source tree.
