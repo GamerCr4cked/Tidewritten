@@ -12,7 +12,7 @@ GitHub remains the source repository and CI/CD platform. Cloudflare Workers Stat
 
 The production workflow runs on pushes to `main` and manual dispatch. It installs the lockfile-defined dependencies, audits content, type-checks, builds, verifies generated routes, runs Playwright, deploys with Wrangler, and checks the canonical hostname.
 
-The production deployment following the Tailwind CSS 4 merge completed successfully in [workflow run 49258849018](https://github.com/GamerCr4cked/Tidewritten/actions/runs/49258849018).
+The latest production deployment, including the Cloudflare static-route fix, completed successfully in [workflow run 49498963798](https://github.com/GamerCr4cked/Tidewritten/actions/runs/49498963798).
 
 ## Local deployment
 
