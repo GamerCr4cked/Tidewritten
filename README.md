@@ -5,7 +5,7 @@ Tidewritten is an independent multilingual light-novel catalogue and reading sit
 - **Live site:** https://tidewritten.gcr4cked.dpdns.org/
 - **Source:** https://github.com/GamerCr4cked/Tidewritten
 - **Production Worker:** `tidewritten`
-- **Status:** Astro migration and Tailwind CSS 4 migration are complete.
+- **Status:** Complete — maintenance. Core platform, content migration, and production deployment are finished; future work is limited to content updates, fixes, and compatibility maintenance.
 
 ## Technology
 
