@@ -5,15 +5,15 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 <section class="stats-page mx-auto max-w-[1000px] px-[22px] pt-[42px] pb-20 text-[var(--text-primary)] max-[650px]:px-4 max-[650px]:pt-7 max-[650px]:pb-[60px]">
   <p class="stats-kicker mb-[10px] text-[11px] font-bold tracking-[.2em] text-[var(--accent)]">YOUR READING ACTIVITY</p>
   <h1 class="mb-3 text-[clamp(32px,5vw,48px)] leading-[1.12] text-[var(--text-primary)]">Reading statistics</h1>
-  <p class="stats-intro mb-7 max-w-[680px] leading-[1.7] text-[var(--text-secondary)]">A private overview of your reading on this browser. Your statistics are stored locally and are not sent to Tidewritten.</p>
+  <p class="stats-intro mb-7 max-w-[680px] leading-[1.7] text-[var(--text-secondary)]">Your reading activity on this browser.</p>
   <div class="stats-grid grid grid-cols-3 gap-[14px] max-[650px]:grid-cols-1" aria-live="polite">
     <article class="stats-card rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5 text-[var(--text-primary)] shadow-[var(--shadow-sm)] max-[650px]:p-4"><span class="block text-xs text-[var(--text-secondary)]">Reading time</span><strong class="my-2 block text-[clamp(28px,4vw,38px)] tabular-nums text-[var(--accent)]" id="statTime">0m</strong><small class="block text-xs text-[var(--text-secondary)]">Active reading time</small></article>
-    <article class="stats-card"><span class="block text-xs text-[var(--text-secondary)]">Chapters completed</span><strong class="my-2 block text-[clamp(28px,4vw,38px)] tabular-nums text-[var(--accent)]" id="statChapters">0</strong><small class="block text-xs text-[var(--text-secondary)]">End reached + reading time qualified</small></article>
-    <article class="stats-card"><span class="block text-xs text-[var(--text-secondary)]">Volumes completed</span><strong class="my-2 block text-[clamp(28px,4vw,38px)] tabular-nums text-[var(--accent)]" id="statVolumes">0</strong><small class="block text-xs text-[var(--text-secondary)]">Every chapter reading-qualified</small></article>
+    <article class="stats-card"><span class="block text-xs text-[var(--text-secondary)]">Chapters completed</span><strong class="my-2 block text-[clamp(28px,4vw,38px)] tabular-nums text-[var(--accent)]" id="statChapters">0</strong><small class="block text-xs text-[var(--text-secondary)]">Based on reading progress and active time</small></article>
+    <article class="stats-card"><span class="block text-xs text-[var(--text-secondary)]">Volumes completed</span><strong class="my-2 block text-[clamp(28px,4vw,38px)] tabular-nums text-[var(--accent)]" id="statVolumes">0</strong><small class="block text-xs text-[var(--text-secondary)]">All chapters completed</small></article>
   </div>
   <section class="stats-section mt-[18px] rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5 text-[var(--text-primary)] shadow-[var(--shadow-sm)]">
     <h2 class="mb-[7px] text-[19px] text-[var(--text-primary)]">Recent reading activity</h2>
-    <p class="stats-muted leading-[1.7] text-[var(--text-secondary)]">Daily active reading time from this browser.</p>
+    <p class="stats-muted leading-[1.7] text-[var(--text-secondary)]">Daily reading time.</p>
     <div id="activityList" class="activity-list mt-[14px] grid gap-[9px]"></div>
   </section>
   <section class="stats-section">
@@ -25,9 +25,9 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
     <div id="historyList" class="history-list mt-[14px] grid gap-[9px]"></div>
   </section>
   <section class="stats-privacy mt-[18px] rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5 text-[var(--text-primary)] shadow-[var(--shadow-sm)]">
-    <h2 class="mb-[7px] text-[19px] text-[var(--text-primary)]">Privacy and storage</h2>
-    <p class="text-[13px] leading-[1.75] text-[var(--text-secondary)]">Reading statistics are kept in this browser's local storage. They include total active reading time, daily time totals, completed chapter IDs and titles, and completed volume details. A chapter is recorded only after you reach its end and spend a minimum amount of active time in that chapter. The time threshold is estimated from its word count (about one-quarter of a 220-words-per-minute reading estimate), with a 15-second minimum and a 90-second cap. Simply scrolling to the end is not enough. A volume is complete only when every detected chapter meets this rule.</p>
-    <p class="text-[13px] leading-[1.75] text-[var(--text-secondary)]">Time is counted only while this page is visible, focused, and you have interacted within the last 60 seconds. Chapter time is attributed to the chapter at the reader's current position. A page left idle does not keep adding time. Switching language editions uses the same canonical volume record. After this update, earlier chapter and volume completion totals are reset once because the previous rule could count fast-scrolling as reading; accumulated reading time and daily activity are preserved.</p>
+    <h2 class="mb-[7px] text-[19px] text-[var(--text-primary)]">About these statistics</h2>
+    <p class="text-[13px] leading-[1.75] text-[var(--text-secondary)]">These statistics are saved in this browser and are not sent to Tidewritten. A chapter counts as completed after you reach its end and spend enough active time reading it. The required time is estimated from the chapter's length. A volume counts as completed when all its chapters are completed.</p>
+    <p class="text-[13px] leading-[1.75] text-[var(--text-secondary)]">Reading time is counted while the reader is open and active. Idle time is not included. Language editions share the same reading record.</p>
     <button type="button" id="clearStats" class="stats-clear mt-2 cursor-pointer rounded-[9px] border border-[#b87979] bg-transparent px-[14px] py-[10px] text-xs font-semibold text-[#b75b5b] hover:bg-[rgba(184,121,121,.1)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-[3px]">Clear reading statistics</button>
     <p id="clearStatus" class="stats-muted leading-[1.7] text-[var(--text-secondary)]" role="status"></p>
   </section>
