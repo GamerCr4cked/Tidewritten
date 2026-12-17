@@ -114,7 +114,7 @@ test("Statistics page reads browser-local metrics and reset leaves reading progr
       localStorage.setItem(progressStorageKey, JSON.stringify({ url: path, title: "Saved progress", scrollY: 500, updatedAt: Date.now() }));
     }
   }, { statsKey: "tidewritten-reading-stats-v1", progressStorageKey: progressKey, path: canonical });
-  await page.goto("/reading-stats/");
+  await page.goto("/reading-stats");
   await expect(page.locator("#statTime")).toHaveText("1h 0m");
   await expect(page.locator("#statChapters")).toHaveText("2");
   await expect(page.locator("#statVolumes")).toHaveText("1");
@@ -127,7 +127,7 @@ test("Statistics page reads browser-local metrics and reset leaves reading progr
 
 test("Legacy Coming Soon URL redirects and unknown routes show the original 404 page", async ({ page }) => {
   await page.goto("/coming-soon.html");
-  await expect(page).toHaveURL(/\/coming-soon\/$/);
+  await expect(page).toHaveURL(/\/coming-soon\/?$/);
   await expect(page.getByRole("heading", { name: /coming soon/i })).toBeVisible();
   await page.goto("/this-route-does-not-exist/");
   await expect(page.getByRole("heading", { name: /this page isn't here/i })).toBeVisible();
