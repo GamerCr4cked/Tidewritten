@@ -114,7 +114,8 @@ test("Statistics page reads browser-local metrics and reset leaves reading progr
       localStorage.setItem(progressStorageKey, JSON.stringify({ url: path, title: "Saved progress", scrollY: 500, updatedAt: Date.now() }));
     }
   }, { statsKey: "tidewritten-reading-stats-v1", progressStorageKey: progressKey, path: canonical });
-  await page.goto("/reading-stats");
+  const statsResponse = await page.goto("/reading-stats/index.html");
+  expect(statsResponse?.status()).toBe(200);
   await expect(page.locator("#statTime")).toHaveText("1h 0m");
   await expect(page.locator("#statChapters")).toHaveText("2");
   await expect(page.locator("#statVolumes")).toHaveText("1");
