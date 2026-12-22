@@ -44,7 +44,7 @@ test("Reader switches language in place and remembers the choice per volume", as
 
 test("Direct translation URLs remain available but normalize to the canonical English URL", async ({ page }) => {
   await page.goto(hinglishPath);
-  await expect(page).toHaveURL(new RegExp("Meet-Again-Trilogy-Vol\\.1/$"));
+  await expect(page).toHaveURL(new RegExp("stories/meet-again-trilogy/volume-1$"));
   await expect(page.locator("html")).toHaveAttribute("lang", "hi-Latn");
   await expect(page.locator("#story-content")).toContainText("Akito Mori ke paas");
 });
@@ -116,7 +116,7 @@ test("Statistics page reads browser-local metrics and reset leaves reading progr
   }, { statsKey: "tidewritten-reading-stats-v1", progressStorageKey: progressKey, path: canonical });
   await page.goto("/");
   await page.getByRole("link", { name: "Statistics" }).click();
-  await expect(page).toHaveURL(/\/reading-stats(?:\/index\.html)?\/?$/);
+  await expect(page).toHaveURL(/\\/statistics$/);
   await expect(page.locator("#statTime")).toHaveText("1h 0m");
   await expect(page.locator("#statChapters")).toHaveText("2");
   await expect(page.locator("#statVolumes")).toHaveText("1");
@@ -129,7 +129,7 @@ test("Statistics page reads browser-local metrics and reset leaves reading progr
 
 test("Coming Soon route and unknown routes show the correct page", async ({ page }) => {
   await page.goto("/coming-soon");
-  await expect(page).toHaveURL(/\/coming-soon\/?$/);
+  await expect(page).toHaveURL(/\\/coming-soon$/);
   await expect(page.getByRole("heading", { name: /coming soon/i })).toBeVisible();
   await page.goto("/this-route-does-not-exist");
   await expect(page.getByRole("heading", { name: /this page isn't here/i })).toBeVisible();
@@ -142,7 +142,7 @@ test("Banglish switching is in-place and language preference is isolated per vol
   await page.locator('#languageMenu .language-option[data-language="banglish"]').click();
   await expect(page.locator("#story-content")).toContainText("Akito Mori-r college-e tike thakar ekta fixed system chhilo");
   await expect(page.locator("html")).toHaveAttribute("lang", "bn-Latn");
-  await expect(page).toHaveURL(new RegExp("Meet-Again-Trilogy-Vol\\.1/$"));
+  await expect(page).toHaveURL(new RegExp("stories/meet-again-trilogy/volume-1$"));
 
   await page.goto("/stories/meet-again-trilogy/volume-2");
   await expect(page.locator('#languageMenu .language-option[data-language="english"]')).toHaveClass(/is-selected/);
