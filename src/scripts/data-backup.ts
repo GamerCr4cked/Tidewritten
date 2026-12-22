@@ -24,7 +24,7 @@ function validateStoredValue(key: string, raw: unknown): raw is string {
     return Number.isInteger(size) && size >= 16 && size <= 25;
   }
   if (key.startsWith(LANGUAGE_PREFIX)) {
-    return /^\/book\/.+\/$/.test(key.slice(LANGUAGE_PREFIX.length)) && LANGUAGES.has(raw);
+    return /^\/stories\/[a-z0-9-]+\/volume-[1-9][0-9]*$/.test(key.slice(LANGUAGE_PREFIX.length)) && LANGUAGES.has(raw);
   }
   let value: unknown;
   try { value = JSON.parse(raw); } catch { return false; }
@@ -38,7 +38,7 @@ function validateStoredValue(key: string, raw: unknown): raw is string {
     );
   }
   if (key === "tidewritten-reading-progress-v1") {
-    return value === null || (isPlainObject(value) && typeof value.url === "string" && /^\/book\/.+\/$/.test(value.url)
+    return value === null || (isPlainObject(value) && typeof value.url === "string" && /^\/stories\/[a-z0-9-]+\/volume-[1-9][0-9]*$/.test(value.url)
       && typeof value.title === "string" && Number.isFinite(Number(value.scrollY)));
   }
   if (key === "tidewritten-reading-stats-v1") {
@@ -57,7 +57,7 @@ function validateStoredValue(key: string, raw: unknown): raw is string {
   }
   if (key === "readingHistory") {
     return Array.isArray(value) && value.length <= 100
-      && value.every(item => isPlainObject(item) && typeof item.url === "string" && /^\/book\/.+\/$/.test(item.url));
+      && value.every(item => isPlainObject(item) && typeof item.url === "string" && /^\/stories\/[a-z0-9-]+\/volume-[1-9][0-9]*$/.test(item.url));
   }
   return false;
 }
