@@ -22,10 +22,10 @@ const add = (from, to) => {
   if (from !== to) redirects.set(from, to);
 };
 const staticRoutes = [
-  ["/home/", "/"], ["/library/", "/library"], ["/bookshelf/", "/bookshelf"],
+  ["/home/", "/"], ["/home/index.html", "/"], ["/library/", "/library"], ["/library/index.html", "/library"], ["/bookshelf/", "/bookshelf"], ["/bookshelf/index.html", "/bookshelf"],
   ["/reading-stats/", "/statistics"], ["/reading-stats/index.html", "/statistics"],
-  ["/about/", "/about"], ["/coming-soon/", "/coming-soon"],
-  ["/reading-guide/", "/about"], ["/creator/", "/about"], ["/editorial/", "/about"], ["/your-name-epilogue/", "/stories/your-name-epilogue"]
+  ["/about/", "/about"], ["/about/index.html", "/about"], ["/coming-soon/", "/coming-soon"], ["/coming-soon/index.html", "/coming-soon"],
+  ["/reading-guide/", "/about"], ["/reading-guide/index.html", "/about"], ["/creator/", "/about"], ["/creator/index.html", "/about"], ["/editorial/", "/about"], ["/editorial/index.html", "/about"], ["/your-name-epilogue/", "/stories/your-name-epilogue"], ["/your-name-epilogue/index.html", "/stories/your-name-epilogue"]
 ];
 for (const [from, to] of staticRoutes) {
   add(from, to);
@@ -46,6 +46,7 @@ for (const file of walk(editionsRoot)) {
   const target = "/stories/" + slug + "/volume-" + volume + (language === "english" || language === "en" ? "" : "/" + language);
   add(legacy, target);
   add(legacy.replace(/\/$/, ""), target);
+  add(legacy.replace(/\/$/, "/index.html"), target);
 }
 const output = [...redirects].map(([from, to]) => from + " " + to + " 301").join("\n") + "\n";
 writeFileSync(join(root, "dist/_redirects"), output);
