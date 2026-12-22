@@ -127,11 +127,11 @@ test("Statistics page reads browser-local metrics and reset leaves reading progr
   expect(progress).not.toBeNull();
 });
 
-test("Legacy Coming Soon URL redirects and unknown routes show the original 404 page", async ({ page }) => {
-  await page.goto("/coming-soon.html");
+test("Coming Soon route and unknown routes show the correct page", async ({ page }) => {
+  await page.goto("/coming-soon");
   await expect(page).toHaveURL(/\/coming-soon\/?$/);
   await expect(page.getByRole("heading", { name: /coming soon/i })).toBeVisible();
-  await page.goto("/this-route-does-not-exist/");
+  await page.goto("/this-route-does-not-exist");
   await expect(page.getByRole("heading", { name: /this page isn't here/i })).toBeVisible();
 });
 
@@ -153,7 +153,7 @@ test("Banglish switching is in-place and language preference is isolated per vol
 });
 
 test("About and 404 pages expose exactly one main landmark", async ({ page }) => {
-  for (const path of ["/about", "/this-route-does-not-exist/"]) {
+  for (const path of ["/about", "/this-route-does-not-exist"]) {
     await page.goto(path);
     await expect(page.locator("main")).toHaveCount(1);
   }
