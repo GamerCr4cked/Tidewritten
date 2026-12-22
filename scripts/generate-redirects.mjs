@@ -46,7 +46,6 @@ for (const file of walk(editionsRoot)) {
   const target = "/stories/" + slug + "/volume-" + volume + (language === "english" || language === "en" ? "" : "/" + language);
   add(legacy, target);
   add(legacy.replace(/\/$/, ""), target);
-  add(legacy.replace(/\/$/, "/index.html"), target);
 }
 const output = [...redirects].map(([from, to]) => from + " " + to + " 301").join("\n") + "\n";
 writeFileSync(join(root, "dist/_redirects"), output);
