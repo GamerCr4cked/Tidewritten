@@ -1,7 +1,8 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { getSeries } from "../../lib/catalog";
+import { getSeries, getEditions } from "../../lib/catalog";
 const groups = getSeries();
+const homeRouteMap = Object.fromEntries(getEditions().map(edition => [edition.legacyUrl, edition.url]));
 const homeSeriesData = groups.map(group => ({
   name: group.name,
   volumes: group.books.map(volume => ({ number: volume.volume, title: volume.title, url: volume.url }))
@@ -20,7 +21,7 @@ const homeSeriesData = groups.map(group => ({
       <h1 id="home-title">Original light novels.<br><em>Ready to read.</em></h1>
       <p class="home-lede max-w-[460px] text-[15px] leading-[1.9] text-[var(--text-secondary)] max-[680px]:max-w-[520px] max-[680px]:text-[14px]">Browse original light novels across romance, friendship, coming-of-age, contemporary drama, and speculative fiction. Find a series or open a volume to start reading.</p>
       <div class="home-buttons mt-[29px] flex flex-wrap items-center gap-[14px] max-[420px]:gap-[9px]">
-        <a class="home-button home-button-primary inline-flex min-h-[47px] items-center justify-center gap-[15px] rounded-full border border-[var(--accent)] px-[19px] text-xs font-bold no-underline transition-[transform,border-color,box-shadow,background] duration-[250ms] hover:-translate-y-[3px] max-[420px]:min-h-11 max-[420px]:px-[14px] max-[420px]:text-[11px]" href="/library/">Browse the Library <span aria-hidden="true">↗</span></a>
+        <a class="home-button home-button-primary inline-flex min-h-[47px] items-center justify-center gap-[15px] rounded-full border border-[var(--accent)] px-[19px] text-xs font-bold no-underline transition-[transform,border-color,box-shadow,background] duration-[250ms] hover:-translate-y-[3px] max-[420px]:min-h-11 max-[420px]:px-[14px] max-[420px]:text-[11px]" href="/library">Browse the Library <span aria-hidden="true">↗</span></a>
         <a class="home-button home-button-quiet inline-flex min-h-[47px] items-center justify-center gap-[15px] rounded-full border border-[var(--border-light)] bg-[rgba(12,32,43,.3)] px-[19px] text-xs font-bold text-[var(--text-primary)] no-underline transition-[transform,border-color,box-shadow,background] duration-[250ms] hover:-translate-y-[3px] max-[420px]:min-h-11 max-[420px]:px-[14px] max-[420px]:text-[11px]" href="#start-reading">Featured titles <span aria-hidden="true">↓</span></a>
       </div>
       
@@ -71,7 +72,7 @@ const homeSeriesData = groups.map(group => ({
   <section class="home-end-card">
     <span class="end-orb end-orb-one" aria-hidden="true"></span><span class="end-orb end-orb-two" aria-hidden="true"></span>
     <div><p class="home-eyebrow">TIDEWRITTEN</p><h2>Explore the<br><em>catalogue.</em></h2><p>Browse the catalogue or read more about Tidewritten.</p></div>
-    <div class="home-end-links"><a href="/about/">About Tidewritten <span>↗</span></a><a href="/reading-guide/">Reader's guide <span>↗</span></a></div>
+    <div class="home-end-links"><a href="/about">About Tidewritten <span>↗</span></a><a href="/reading-guide">Reader's guide <span>↗</span></a></div>
   </section><dialog class="home-volume-dialog fixed inset-0 m-auto max-h-[min(80vh,700px)] w-[min(92vw,520px)] overflow-auto rounded-[22px] border border-[rgba(156,228,220,.3)] bg-[#0d202c] p-0 text-[#e9f1f2] shadow-[0_24px_100px_rgba(0,0,0,.55)]" id="homeVolumeDialog" aria-labelledby="homeVolumeDialogTitle">
     <div class="home-volume-dialog-inner p-[26px]">
       <div class="home-volume-dialog-head flex items-start justify-between gap-4">
@@ -82,6 +83,7 @@ const homeSeriesData = groups.map(group => ({
     </div>
   </dialog>
   <script type="application/json" id="homeSeriesData" set:html={JSON.stringify(homeSeriesData).replace(/</g, "\\u003c")}></script>
+  <script type="application/json" id="homeRouteMap" set:html={JSON.stringify(homeRouteMap).replace(/</g, "\\u003c")}></script>
 
 </div>
 
@@ -166,6 +168,8 @@ const homeSeriesData = groups.map(group => ({
     {title:"The President's Last Rule",url:"/book/The-Student-Council-President-Hates-Everyone-Except-Apparently-Me-Vol.3/",cover:"/assets/images/covers/the-student-council-president-hates-everyone-except-apparently-me-vol-3.webp",genre:'STUDENT COUNCIL ROM-COM · FINAL VOL.',summary:'In the final volume, Kaito and Hanako confront the remaining secrets and decide what future they want together.',art:'sunset'}
 
   ];
+  var routeMap=JSON.parse(document.getElementById('homeRouteMap').textContent||'{}');
+  stories.forEach(function(story){story.url=routeMap[story.url]||routeMap[story.url.replace(/\/$/,'')]||story.url;});
   var current=-1,timer=null,paused=false,motion=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null,reduced=!!(motion&&motion.matches);
   function choose(){var n;if(stories.length<2)return 0;do{n=Math.floor(Math.random()*stories.length);}while(n===current);return n;}
   function paint(n){
