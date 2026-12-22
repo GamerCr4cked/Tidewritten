@@ -25,7 +25,7 @@ const staticRoutes = [
   ["/home/", "/"], ["/library/", "/library"], ["/bookshelf/", "/bookshelf"],
   ["/reading-stats/", "/statistics"], ["/reading-stats/index.html", "/statistics"],
   ["/about/", "/about"], ["/coming-soon/", "/coming-soon"],
-  ["/reading-guide/", "/reading-guide"], ["/your-name-epilogue/", "/stories/your-name-epilogue"]
+  ["/reading-guide/", "/about"], ["/creator/", "/about"], ["/editorial/", "/about"], ["/your-name-epilogue/", "/stories/your-name-epilogue"]
 ];
 for (const [from, to] of staticRoutes) {
   add(from, to);
