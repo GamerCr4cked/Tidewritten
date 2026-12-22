@@ -1,13 +1,13 @@
 import { test, expect } from "@playwright/test";
 
-const englishPath = "/book/Meet-Again-Trilogy-Vol.1/";
-const hinglishPath = "/book/hinglish/Meet-Again-Trilogy-Vol.1/";
+const englishPath = "/stories/meet-again-trilogy/volume-1";
+const hinglishPath = "/stories/meet-again-trilogy/volume-1/hinglish";
 const canonical = englishPath;
 const shelfKey = "tidewritten-personal-bookshelf-v1";
 const progressKey = "tidewritten-reading-progress-v1";
 
 test("Original Home page retains its rotating featured title and recent-reading section", async ({ page }) => {
-  await page.goto("/home/");
+  await page.goto("/");
   await expect(page.getByRole("heading", { name: /original light novels/i })).toBeVisible();
   const title = page.locator("#randomStoryTitle");
   const before = await title.textContent();
@@ -17,7 +17,7 @@ test("Original Home page retains its rotating featured title and recent-reading 
 });
 
 test("Original Library filters series and opens the original volume chooser", async ({ page }) => {
-  await page.goto("/library/");
+  await page.goto("/library");
   await page.locator("#librarySearch").fill("Meet Again Trilogy");
   const opener = page.locator("[data-volume-series]").filter({ hasText: "Meet Again Trilogy" });
   await expect(opener).toBeVisible();
@@ -64,7 +64,7 @@ test("Legacy bookshelf records, status, and favorite state remain compatible", a
   const storedShelf = await page.evaluate(key => JSON.parse(localStorage.getItem(key) || "null"), shelfKey);
   expect(storedShelf.books[canonical].status).toBe("currently-reading");
   await expect(page.locator("#readerFavorite")).toHaveAttribute("aria-pressed", "false");
-  await page.goto("/bookshelf/");
+  await page.goto("/bookshelf");
   await expect(page.locator("#bookshelfTotal")).toHaveText("1");
   await expect(page.locator("#bookshelfReading")).toHaveText("1");
   await expect(page.locator("#bookshelfFavorites")).toHaveText("0");
@@ -144,7 +144,7 @@ test("Banglish switching is in-place and language preference is isolated per vol
   await expect(page.locator("html")).toHaveAttribute("lang", "bn-Latn");
   await expect(page).toHaveURL(new RegExp("Meet-Again-Trilogy-Vol\\.1/$"));
 
-  await page.goto("/book/Meet-Again-Trilogy-Vol.2/");
+  await page.goto("/stories/meet-again-trilogy/volume-2");
   await expect(page.locator('#languageMenu .language-option[data-language="english"]')).toHaveClass(/is-selected/);
 
   await page.goto(englishPath);
@@ -153,7 +153,7 @@ test("Banglish switching is in-place and language preference is isolated per vol
 });
 
 test("About and 404 pages expose exactly one main landmark", async ({ page }) => {
-  for (const path of ["/about/", "/this-route-does-not-exist/"]) {
+  for (const path of ["/about", "/this-route-does-not-exist/"]) {
     await page.goto(path);
     await expect(page.locator("main")).toHaveCount(1);
   }
@@ -161,7 +161,7 @@ test("About and 404 pages expose exactly one main landmark", async ({ page }) =>
 
 test("The global theme toggle changes appearance and persists the preference", async ({ page }) => {
   await page.addInitScript(() => { if (!localStorage.getItem("theme")) localStorage.setItem("theme", "dark"); });
-  await page.goto("/about/");
+  await page.goto("/about");
   const themeToggle = page.locator("#themeToggle");
   await expect(themeToggle).toHaveAttribute("aria-label", "Switch to light theme");
   await themeToggle.evaluate(button => (button as HTMLButtonElement).click());
@@ -175,15 +175,15 @@ test("Reading-data backup exports supported local data and safely restores it", 
   await page.addInitScript(() => {
     localStorage.setItem("tidewritten-personal-bookshelf-v1", JSON.stringify({
       version: 1,
-      books: { ["/book/Meet-Again-Trilogy-Vol.1/"]: { status: "currently-reading", favorite: true, updatedAt: 1730000000000 } }
+      books: { ["/stories/meet-again-trilogy/volume-1"]: { status: "currently-reading", favorite: true, updatedAt: 1730000000000 } }
     }));
     localStorage.setItem("tidewritten-reading-progress-v1", JSON.stringify({
-      url: "/book/Meet-Again-Trilogy-Vol.1/", title: "Somewhere Between Friends and Love", scrollY: 800, updatedAt: 1730000000000
+      url: "/stories/meet-again-trilogy/volume-1", title: "Somewhere Between Friends and Love", scrollY: 800, updatedAt: 1730000000000
     }));
     localStorage.setItem("theme", "light");
     localStorage.setItem("unrelated-test-setting", "keep-me");
   });
-  await page.goto("/bookshelf/");
+  await page.goto("/bookshelf");
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.locator("#exportReadingData").click()
@@ -217,7 +217,7 @@ test("Reading-data backup exports supported local data and safely restores it", 
     theme: localStorage.getItem("theme"),
     unrelated: localStorage.getItem("unrelated-test-setting")
   }));
-  expect(restored.shelf.books["/book/Meet-Again-Trilogy-Vol.1/"].favorite).toBe(true);
+  expect(restored.shelf.books["/stories/meet-again-trilogy/volume-1"].favorite).toBe(true);
   expect(restored.progress.scrollY).toBe(800);
   expect(restored.theme).toBe("light");
   expect(restored.unrelated).toBe("keep-me");
@@ -225,7 +225,7 @@ test("Reading-data backup exports supported local data and safely restores it", 
 
 test("Home featured rotation can be paused and respects reduced-motion preference", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/home/");
+  await page.goto("/");
   const title = page.locator("#randomStoryTitle");
   const before = await title.textContent();
   await page.waitForTimeout(5200);
