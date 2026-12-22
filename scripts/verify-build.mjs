@@ -69,6 +69,7 @@ for (const file of files) {
   const target = "/stories/" + slug + "/volume-" + volume + (language === "english" || language === "en" ? "" : "/" + language);
   const legacy = String(data.permalink || "");
   if (!redirects.includes(legacy + " " + target + " 301")) errors.push("Missing edition redirect: " + legacy);
+  if (!redirects.includes(legacy.replace(/\\/$/, "/index.html") + " " + target + " 301")) errors.push("Missing legacy index.html redirect: " + legacy);
 }
 const sitemap = await readFile(resolve(dist, "sitemap.xml"), "utf8");
 if (sitemap.includes("/book/") || sitemap.includes("/home/") || sitemap.includes("/reading-stats/")) errors.push("Sitemap contains a legacy URL.");
