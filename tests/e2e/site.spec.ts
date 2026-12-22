@@ -152,6 +152,24 @@ test("Banglish switching is in-place and language preference is isolated per vol
   await expect(page.locator("#story-content")).toContainText("Akito Mori-r college-e tike thakar ekta fixed system chhilo");
 });
 
+
+test("Cloudflare legacy redirects reach their exact canonical destinations in one hop", async ({ page }) => {
+  test.skip(!process.env.BASE_URL, "Static redirect rules are verified against the Cloudflare preview.");
+  const statuses: number[] = [];
+  page.on("response", response => {
+    if (response.url().includes("/book/Meet-Again-Trilogy-Vol.1/") || response.url().endsWith("/home/")) {
+      statuses.push(response.status());
+    }
+  });
+  await page.goto("/book/Meet-Again-Trilogy-Vol.1/");
+  await expect(page).toHaveURL(/\\/stories\\/meet-again-trilogy\\/volume-1$/);
+  expect(statuses).toEqual([301]);
+  statuses.length = 0;
+  await page.goto("/home/");
+  await expect(page).toHaveURL(/\\/$/);
+  expect(statuses).toEqual([301]);
+});
+
 test("About and 404 pages expose exactly one main landmark", async ({ page }) => {
   for (const path of ["/about", "/this-route-does-not-exist"]) {
     await page.goto(path);
