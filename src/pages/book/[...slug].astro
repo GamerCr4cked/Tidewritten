@@ -4,7 +4,7 @@ import { getEditions, getEditionsForBook, getEnglishBooks, getPresentation } fro
 
 export function getStaticPaths() {
   return getEditions().map(edition => ({
-    params: { slug: edition.url.replace(/^\/book\//, "").replace(/\/$/, "") },
+    params: { slug: edition.url.replace(/^\/stories\//, "").replace(/^\//, "") },
     props: { edition }
   }));
 }
