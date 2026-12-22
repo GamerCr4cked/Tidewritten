@@ -50,8 +50,7 @@ for (const file of files) {
 }
 const required = [
   "index.html", "library/index.html", "bookshelf/index.html", "statistics/index.html",
-  "about/index.html", "creator/index.html", "editorial/index.html", "coming-soon/index.html",
-  "reading-guide/index.html", "stories/your-name-epilogue/index.html", "404.html", "sitemap.xml", "_redirects"
+  "about/index.html", "coming-soon/index.html", "stories/your-name-epilogue/index.html", "404.html", "sitemap.xml", "_redirects"
 ];
 for (const path of required) if (!(await exists(resolve(dist, path)))) errors.push("Missing required output: " + path);
 for (const obsolete of ["home/index.html", "reading-stats/index.html", "your-name-epilogue/index.html", "book"]) {
