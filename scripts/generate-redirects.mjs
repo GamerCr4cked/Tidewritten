@@ -13,7 +13,7 @@ const slugs = {
   "The Account That Never Came Back": "the-account-that-never-came-back",
   "The Little Bird Chronicles": "the-little-bird-chronicles",
   "The Other Side of Us": "the-other-side-of-us",
-  "The Student Council President Hates Everyone Except Apparently Me": "the-student-council-president-hates-everyone-except-apparently-me",
+  "The Student Council President Hates Everyone—Except, Apparently, Me": "the-student-council-president-hates-everyone-except-apparently-me",
   "The Words We Never Sent": "the-words-we-never-sent",
   "When Everyone Went Offline": "when-everyone-went-offline"
 };
