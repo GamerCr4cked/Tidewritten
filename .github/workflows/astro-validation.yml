@@ -41,7 +41,8 @@ jobs:
         run: |
           test -f dist/index.html
           test -f dist/statistics/index.html
-          test -f dist/library/index.html\n          test -f dist/_redirects
+          test -f dist/library/index.html
+          test -f dist/_redirects
           test -f dist/about/index.html
           test -f dist/404.html
       - name: Install Chromium for browser tests
