@@ -162,11 +162,11 @@ test("Cloudflare legacy redirects reach their exact canonical destinations in on
     }
   });
   await page.goto("/book/Meet-Again-Trilogy-Vol.1/");
-  await expect(page).toHaveURL(/\\/stories\\/meet-again-trilogy\\/volume-1$/);
+  await expect(page).toHaveURL(new RegExp("stories/meet-again-trilogy/volume-1$"));
   expect(statuses).toEqual([301]);
   statuses.length = 0;
   await page.goto("/home/");
-  await expect(page).toHaveURL(/\\/$/);
+  await expect(page).toHaveURL(new RegExp("/$"));
   expect(statuses).toEqual([301]);
 });
 
