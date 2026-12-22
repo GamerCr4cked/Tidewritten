@@ -31,7 +31,7 @@ const illustrations = presentation.illustrations.filter(item =>
 
   <aside class="reader-panel fixed left-[14px] top-[14px] z-[25] w-[var(--control-width)] rounded-2xl border border-[color-mix(in_srgb,var(--line)_90%,transparent)] p-[9px] shadow-[0_8px_28px_rgba(0,0,0,.16)] backdrop-blur-2xl min-[601px]:w-[135px] min-[601px]:rounded-[12px] max-[900px]:left-[10px] max-[900px]:top-[10px] max-[600px]:left-[10px] max-[600px]:top-[10px] max-[600px]:w-[min(250px,calc(100vw_-_28px))] max-[600px]:rounded-[14px] max-[600px]:px-3 max-[600px]:py-[10px]" aria-label="Reader controls">
     <a class="brand" href="/">Tidewritten</a>
-    <a class="panel-back mb-2 block text-center text-[13px] text-[var(--muted)]" href="/library/">← Library</a>
+    <a class="panel-back mb-2 block text-center text-[13px] text-[var(--muted)]" href="/library">← Library</a>
 
     <div class="language-picker relative mx-auto mb-[9px]" id="languagePicker">
       <button class="translate-toggle" id="translateToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="languageMenu">
@@ -88,7 +88,7 @@ const illustrations = presentation.illustrations.filter(item =>
       <span>Reading controls</span><span class="translate-chevron" aria-hidden="true">⌄</span>
     </button>
     <div class="mobile-reader-menu" id="mobileReaderMenu" hidden>
-      <a class="panel-back" href="/library/">← Back to Library</a>
+      <a class="panel-back" href="/library">← Back to Library</a>
       <div class="language-picker" id="mobileLanguagePicker">
         <button class="translate-toggle" id="mobileTranslateToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mobileLanguageMenu">
           <span class="translate-leading">
