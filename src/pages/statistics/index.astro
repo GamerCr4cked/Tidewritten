@@ -1,0 +1,68 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+<SiteLayout title="Reading Statistics" description="A private overview of reading time, completed chapters, volumes, and recent activity." active="stats" canonical="/statistics">
+<section class="stats-page mx-auto max-w-[1000px] px-[22px] pt-[42px] pb-20 text-[var(--text-primary)] max-[650px]:px-4 max-[650px]:pt-7 max-[650px]:pb-[60px]">
+  <p class="stats-kicker mb-[10px] text-[11px] font-bold tracking-[.2em] text-[var(--accent)]">YOUR READING ACTIVITY</p>
+  <h1 class="mb-3 text-[clamp(32px,5vw,48px)] leading-[1.12] text-[var(--text-primary)]">Reading statistics</h1>
+  <p class="stats-intro mb-7 max-w-[680px] leading-[1.7] text-[var(--text-secondary)]">Your reading activity on this browser.</p>
+  <div class="stats-grid grid grid-cols-3 gap-[14px] max-[650px]:grid-cols-1" aria-live="polite">
+    <article class="stats-card rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5 text-[var(--text-primary)] shadow-[var(--shadow-sm)] max-[650px]:p-4"><span class="block text-xs text-[var(--text-secondary)]">Reading time</span><strong class="my-2 block text-[clamp(28px,4vw,38px)] tabular-nums text-[var(--accent)]" id="statTime">0m</strong><small class="block text-xs text-[var(--text-secondary)]">Active reading time</small></article>
+    <article class="stats-card"><span class="block text-xs text-[var(--text-secondary)]">Chapters completed</span><strong class="my-2 block text-[clamp(28px,4vw,38px)] tabular-nums text-[var(--accent)]" id="statChapters">0</strong><small class="block text-xs text-[var(--text-secondary)]">Based on reading progress and active time</small></article>
+    <article class="stats-card"><span class="block text-xs text-[var(--text-secondary)]">Volumes completed</span><strong class="my-2 block text-[clamp(28px,4vw,38px)] tabular-nums text-[var(--accent)]" id="statVolumes">0</strong><small class="block text-xs text-[var(--text-secondary)]">All chapters completed</small></article>
+  </div>
+  <section class="stats-section mt-[18px] rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5 text-[var(--text-primary)] shadow-[var(--shadow-sm)]">
+    <h2 class="mb-[7px] text-[19px] text-[var(--text-primary)]">Recent reading activity</h2>
+    <p class="stats-muted leading-[1.7] text-[var(--text-secondary)]">Daily reading time.</p>
+    <div id="activityList" class="activity-list mt-[14px] grid gap-[9px]"></div>
+  </section>
+  <section class="stats-section">
+    <h2 class="mb-[7px] text-[19px] text-[var(--text-primary)]">Milestones</h2>
+    <div id="milestoneList" class="milestone-list mt-[14px] grid gap-[9px]"></div>
+  </section>
+  <section class="stats-section">
+    <h2 class="mb-[7px] text-[19px] text-[var(--text-primary)]">Recently opened</h2>
+    <div id="historyList" class="history-list mt-[14px] grid gap-[9px]"></div>
+  </section>
+  <section class="stats-privacy mt-[18px] rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5 text-[var(--text-primary)] shadow-[var(--shadow-sm)]">
+    <h2 class="mb-[7px] text-[19px] text-[var(--text-primary)]">About these statistics</h2>
+    <p class="text-[13px] leading-[1.75] text-[var(--text-secondary)]">These statistics are saved in this browser and are not sent to Tidewritten. A chapter counts as completed after you reach its end and spend enough active time reading it. The required time is estimated from the chapter's length. A volume counts as completed when all its chapters are completed.</p>
+    <p class="text-[13px] leading-[1.75] text-[var(--text-secondary)]">Reading time is counted while the reader is open and active. Idle time is not included. Language editions share the same reading record.</p>
+    <button type="button" id="clearStats" class="stats-clear mt-2 cursor-pointer rounded-[9px] border border-[#b87979] bg-transparent px-[14px] py-[10px] text-xs font-semibold text-[#b75b5b] hover:bg-[rgba(184,121,121,.1)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-[3px]">Clear reading statistics</button>
+    <p id="clearStatus" class="stats-muted leading-[1.7] text-[var(--text-secondary)]" role="status"></p>
+  </section>
+</section>
+<script is:inline>
+(function(){
+  var key='tidewritten-reading-stats-v1';
+  var read=function(name,fallback){try{return JSON.parse(localStorage.getItem(name)||'null')||fallback;}catch(e){return fallback;}};
+  var stats=read(key,{version:2,totalReadingMs:0,chapters:{},volumes:{},activity:{},chapterReadingMs:{}});
+  if(stats.version===1){
+    stats={version:2,totalReadingMs:Number(stats.totalReadingMs)||0,chapters:{},volumes:{},activity:stats.activity||{},chapterReadingMs:{}};
+    try{localStorage.setItem(key,JSON.stringify(stats));}catch(e){}
+  }
+  var history=read('readingHistory',[]);
+  var chapters=Object.values(stats.chapters||{}).reduce(function(total,volume){return total+Object.keys(volume||{}).length;},0);
+  var volumes=Object.keys(stats.volumes||{}).length;
+  var minutes=Math.floor((Number(stats.totalReadingMs)||0)/60000);
+  var time=minutes>=60?Math.floor(minutes/60)+'h '+(minutes%60)+'m':minutes+'m';
+  document.getElementById('statTime').textContent=time;
+  document.getElementById('statChapters').textContent=chapters;
+  document.getElementById('statVolumes').textContent=volumes;
+  var activity=document.getElementById('activityList');
+  var days=[];
+  for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');days.push({date:date,ms:Number((stats.activity||{})[date])||0});}
+  activity.innerHTML=days.map(function(item){var label=new Date(item.date+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});return '<div class="activity-row flex items-center justify-between gap-[14px] rounded-[10px] border border-[var(--border)] bg-[var(--bg-secondary)] px-3 py-[11px] text-[13px] text-[var(--text-primary)]"><span>'+label+'</span><span class="whitespace-nowrap text-[var(--text-secondary)]">'+Math.floor(item.ms/60000)+' min</span></div>';}).join('');
+  var milestones=[{label:'First chapter completed',earned:chapters>=1},{label:'10 chapters completed',earned:chapters>=10},{label:'25 chapters completed',earned:chapters>=25},{label:'First volume completed',earned:volumes>=1},{label:'5 hours of active reading',earned:(Number(stats.totalReadingMs)||0)>=18000000}];
+  document.getElementById('milestoneList').innerHTML=milestones.map(function(item){return '<div class="milestone-row flex items-center justify-between gap-[14px] rounded-[10px] border border-[var(--border)] bg-[var(--bg-secondary)] px-3 py-[11px] text-[13px] '+(item.earned?'border-[var(--accent)] text-[var(--text-primary)]':'text-[var(--text-secondary)]')+'"><span>'+item.label+'</span><span class="'+(item.earned?'font-bold text-[var(--accent)]':'')+'">'+(item.earned?'Achieved':'Not yet')+'</span></div>';}).join('');
+  document.getElementById('historyList').innerHTML=(Array.isArray(history)?history.slice(0,5):[]).map(function(item){var a=document.createElement('a');a.href=(item.url||'#')+'?resume=1';a.className='history-row block rounded-[10px] border border-[var(--border)] bg-[var(--bg-secondary)] px-3 py-[11px] text-[13px] text-[var(--text-primary)] no-underline transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-card-hover)]';var title=document.createElement('strong');title.className='block font-semibold';title.textContent=item.title||'Untitled story';var small=document.createElement('small');small.className='mt-1 block whitespace-nowrap text-[var(--text-secondary)]';small.textContent=item.time?new Date(item.time).toLocaleString():'Recently opened';a.append(title,small);return a.outerHTML;}).join('')||'<p class="stats-muted leading-[1.7] text-[var(--text-secondary)]">No recent reading history on this browser.</p>';
+  document.getElementById('clearStats').addEventListener('click',function(){
+    if(!window.confirm('Clear your reading statistics from this browser? Your reading position, recent history, language, and appearance settings will remain.'))return;
+    localStorage.removeItem(key);
+    document.getElementById('clearStatus').textContent='Reading statistics cleared.';
+    window.location.reload();
+  });
+})();
+</script>
+
+</SiteLayout>
