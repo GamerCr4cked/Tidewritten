@@ -57,12 +57,22 @@ for (const obsolete of ["home/index.html", "reading-stats/index.html", "your-nam
   if (await exists(resolve(dist, obsolete))) errors.push("Obsolete route still generated: " + obsolete);
 }
 const redirects = await readFile(resolve(dist, "_redirects"), "utf8");
-for (const path of ["/home/ / 301", "/library/ /library 301", "/bookshelf/ /bookshelf 301", "/reading-stats/ /statistics 301", "/your-name-epilogue/ /stories/your-name-epilogue 301"]) {
+for (const path of ["/home/ / 301", "/library/ /library 301", "/bookshelf/ /bookshelf 301", "/reading-stats/ /statistics 301", "/reading-guide/ /about 301", "/creator/ /about 301", "/editorial/ /about 301", "/your-name-epilogue/ /stories/your-name-epilogue 301"]) {
   if (!redirects.includes(path)) errors.push("Missing legacy redirect: " + path);
+}
+for (const file of files) {
+  const data = matter(await readFile(file, "utf8")).data;
+  const slug = slugs[String(data.series || "")];
+  const volume = Number(data.volume) || 1;
+  const language = String(data.language || "english");
+  if (!slug) continue;
+  const target = "/stories/" + slug + "/volume-" + volume + (language === "english" || language === "en" ? "" : "/" + language);
+  const legacy = String(data.permalink || "");
+  if (!redirects.includes(legacy + " " + target + " 301")) errors.push("Missing edition redirect: " + legacy);
 }
 const sitemap = await readFile(resolve(dist, "sitemap.xml"), "utf8");
 if (sitemap.includes("/book/") || sitemap.includes("/home/") || sitemap.includes("/reading-stats/")) errors.push("Sitemap contains a legacy URL.");
-for (const route of ["/", "/library", "/bookshelf", "/statistics", "/about", "/creator", "/editorial", "/coming-soon", "/reading-guide", ...[...seenRoutes].filter(route => !route.endsWith("/hinglish") && !route.endsWith("/banglish"))]) {
+for (const route of ["/", "/library", "/bookshelf", "/statistics", "/about", "/coming-soon", ...[...seenRoutes].filter(route => !route.endsWith("/hinglish") && !route.endsWith("/banglish"))]) {
   const url = origin + route;
   if (!sitemap.includes(url)) errors.push("Sitemap is missing canonical URL: " + url);
 }
