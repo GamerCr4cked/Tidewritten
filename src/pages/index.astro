@@ -1,6 +1,6 @@
 ---
-import SiteLayout from "../../layouts/SiteLayout.astro";
-import { getSeries, getEditions } from "../../lib/catalog";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { getSeries, getEditions } from "../lib/catalog";
 const groups = getSeries();
 const homeRouteMap = Object.fromEntries(getEditions().map(edition => [edition.legacyUrl, edition.url]));
 const homeSeriesData = groups.map(group => ({
@@ -42,7 +42,7 @@ const homeSeriesData = groups.map(group => ({
       <p>Selected titles from the catalogue. Open a volume to view its details and available editions.</p>
     </div>
     <div class="random-story-stage relative isolate min-h-[265px] overflow-hidden rounded-[22px] border border-[var(--border)] bg-[linear-gradient(115deg,var(--bg-secondary),var(--bg-card))] max-[680px]:min-h-0" id="randomStoryStage" aria-live="polite" aria-atomic="true">
-      <a class="random-story-card relative grid min-h-[265px] grid-cols-[minmax(180px,.72fr)_minmax(0,1.28fr)] items-stretch text-[var(--text-primary)] no-underline transition-[opacity,transform] duration-[420ms] ease-in-out max-[680px]:min-h-0 max-[680px]:grid-cols-1 max-[680px]:grid-rows-[155px_auto] max-[420px]:grid-rows-[135px_auto]" id="randomStoryCard" href="/library/">
+      <a class="random-story-card relative grid min-h-[265px] grid-cols-[minmax(180px,.72fr)_minmax(0,1.28fr)] items-stretch text-[var(--text-primary)] no-underline transition-[opacity,transform] duration-[420ms] ease-in-out max-[680px]:min-h-0 max-[680px]:grid-cols-1 max-[680px]:grid-rows-[155px_auto] max-[420px]:grid-rows-[135px_auto]" id="randomStoryCard" href="/library">
         <span class="random-story-art relative isolate block min-h-[265px] overflow-hidden bg-[radial-gradient(ellipse_at_50%_50%,rgba(54,228,232,.18),transparent_65%),linear-gradient(145deg,#102c3b,#081824)] max-[680px]:min-h-[155px] max-[420px]:min-h-[135px]" id="randomStoryArt" aria-hidden="true"><span class="random-art-orb"></span><span class="random-art-ring"></span><span class="random-art-line"></span></span>
         <span class="random-story-copy flex min-w-0 flex-col items-start justify-center p-[clamp(25px,4vw,48px)] max-[680px]:px-5 max-[680px]:py-[22px] max-[420px]:px-[17px] max-[420px]:py-[19px]">
           <span class="random-story-kicker" id="randomStoryKicker">FEATURED TITLE</span>
@@ -60,7 +60,7 @@ const homeSeriesData = groups.map(group => ({
     <div class="library-float-bar">
       <span class="library-float-icon" aria-hidden="true">〰</span>
       <div><strong>Browse the full catalogue</strong><p>Browse series and choose an available volume.</p></div>
-      <a href="/library/">View all series <span aria-hidden="true">↗</span></a>
+      <a href="/library">View all series <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
