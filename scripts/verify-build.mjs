@@ -6,7 +6,7 @@ const source = resolve("src/content/editions");
 const dist = resolve("dist");
 const errors = [];
 const files = [];
-const origin = "https://tidewritten.gcr4cked.dpdns.org";
+const origin = "https://tidewritten.gcspace.xyz";
 const slugs = {
   "After the Ordinary": "after-the-ordinary",
   "Before the Feelings Fade": "before-the-feelings-fade",
