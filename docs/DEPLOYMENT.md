@@ -4,6 +4,8 @@
 
 The canonical hostname is `tidewritten.gcspace.xyz`; `www.tidewritten.gcspace.xyz` is configured as an alias that redirects to the canonical hostname.
 
+The canonical hostname is `tidewritten.gcspace.xyz`; `www.tidewritten.gcspace.xyz` is configured as an alias that redirects to the canonical hostname.
+
 - **Worker:** `tidewritten`
 - **Canonical hostname:** https://tidewritten.gcspace.xyz/
 - **Build output:** `dist/`
