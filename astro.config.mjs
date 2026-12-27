@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://tidewritten.gcr4cked.dpdns.org",
+  site: "https://tidewritten.gcspace.xyz",
   output: "static",
   trailingSlash: "never",
   build: { format: "directory" },
