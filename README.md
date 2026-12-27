@@ -3,6 +3,7 @@
 Tidewritten is a multilingual light-novel catalogue and reading site built with **Astro, TypeScript, and Tailwind CSS 4**, deployed as static assets on **Cloudflare Workers**.
 
 - **Live site:** https://tidewritten.gcspace.xyz/
+- **Alias:** https://www.tidewritten.gcspace.xyz (redirects to the canonical hostname)
 - **Repository:** https://github.com/GamerCr4cked/Tidewritten
 - **Production Worker:** `tidewritten`
 - **Runtime:** Node.js 22+, Astro static output
