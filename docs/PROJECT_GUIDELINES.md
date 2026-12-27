@@ -7,7 +7,7 @@ These guidelines apply to maintenance and feature work on the active Tidewritten
 - Active application: Astro static site with TypeScript and Tailwind CSS 4.
 - Production hosting: Cloudflare Workers Static Assets.
 - Production Worker: `tidewritten`.
-- Canonical host: https://tidewritten.gcr4cked.dpdns.org/
+- Canonical host: https://tidewritten.gcspace.xyz/
 - GitHub is the source repository and CI/CD platform, not the production static host.
 - The Astro and Tailwind migrations are complete.
 
