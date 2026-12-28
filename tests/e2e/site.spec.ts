@@ -128,7 +128,7 @@ test("Statistics page reads browser-local metrics and reset leaves reading progr
 });
 
 test("Coming Soon route and unknown routes show the correct page", async ({ page }) => {
-  await page.goto("/coming-soon");
+  await page.goto("/coming-soon/");
   await expect(page).toHaveURL(new RegExp("coming-soon/?$"));
   await expect(page.getByRole("heading", { name: /coming soon/i })).toBeVisible();
   await page.goto("/this-route-does-not-exist");
