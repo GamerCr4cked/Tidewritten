@@ -62,7 +62,7 @@ const catalogue = getEnglishBooks().map(book => ({
   <section class="bookshelf-empty rounded-2xl border border-dashed border-[var(--border-light)] px-5 py-9 text-center text-[var(--text-secondary)]" id="bookshelfEmpty" hidden>
     <h2 class="mb-[7px] font-reading text-[21px] text-[var(--text-primary)]" id="bookshelfEmptyTitle">Your bookshelf is empty.</h2>
     <p class="mx-auto mb-[17px] max-w-[480px] text-xs leading-[1.8]" id="bookshelfEmptyText">Save a volume from the Library or its reader page to add it here.</p>
-    <a class="text-xs font-bold text-[var(--accent)] no-underline" href="/library/">Explore the Library ↗</a>
+    <a class="text-xs font-bold text-[var(--accent)] no-underline" href="/library">Explore the Library ↗</a>
   </section>  <script type="application/json" id="bookshelfCatalogue" set:html={JSON.stringify(catalogue).replace(/</g, "\\u003c")}></script>
 </div>
 <script is:inline src="/assets/js/bookshelf.js"></script>

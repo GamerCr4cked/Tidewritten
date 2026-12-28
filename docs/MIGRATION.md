@@ -7,7 +7,7 @@ The Jekyll/GitHub Pages application was migrated to Astro + TypeScript with Clou
 - Astro migration: PR #94.
 - Tailwind CSS 4 migration: PR #95.
 - Current production Worker: `tidewritten`.
-- Canonical production URL: https://tidewritten.gcr4cked.dpdns.org/
+- Canonical production URL: https://tidewritten.gcspace.xyz/
 - Production deployment after the Tailwind merge: [GitHub Actions run 49258849018](https://github.com/GamerCr4cked/Tidewritten/actions/runs/49258849018).
 
 ## Preservation requirements

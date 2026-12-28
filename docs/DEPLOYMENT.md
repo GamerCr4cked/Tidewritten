@@ -2,8 +2,12 @@
 
 ## Production
 
+The canonical hostname is `tidewritten.gcspace.xyz`; `www.tidewritten.gcspace.xyz` is configured as an alias that redirects to the canonical hostname.
+
+The canonical hostname is `tidewritten.gcspace.xyz`; `www.tidewritten.gcspace.xyz` is configured as an alias that redirects to the canonical hostname.
+
 - **Worker:** `tidewritten`
-- **Canonical hostname:** https://tidewritten.gcr4cked.dpdns.org/
+- **Canonical hostname:** https://tidewritten.gcspace.xyz/
 - **Build output:** `dist/`
 - **Configuration:** `wrangler.jsonc`
 - **Deployment workflow:** `.github/workflows/deploy-production.yml`

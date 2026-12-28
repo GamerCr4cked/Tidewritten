@@ -1,6 +1,6 @@
 # Tidewritten URL Structure Redesign
 
-**Status:** Planned — documentation only  
+**Status:** Implementation in progress  
 **Scope:** Public route and canonical URL redesign  
 **Implementation:** Not started
 
@@ -33,9 +33,9 @@
 | `/coming-soon/` | `/coming-soon` |
 | `/book/<legacy-title-and-volume>/` | `/stories/<story-slug>/volume-<n>` |
 | `/your-name-epilogue/` | `/stories/your-name-epilogue` |
-| `/reading-guide/` | `/reading-guide` |
+| `/reading-guide/` | `/about` (the existing guide page is a legacy redirect to About) |
 
-The story route table is illustrative, not a complete migration map. Before implementation, enumerate every currently generated public story/edition URL and assign a stable slug. Translation/edition routes must be designed explicitly (for example, a locale segment only if the existing product model requires it); do not silently collapse distinct editions onto one URL.
+The story route table is illustrative, not a complete migration map. Before implementation, enumerate every currently generated public story/edition URL and assign a stable slug. English editions use `/stories/<story-slug>/volume-<n>`. Hinglish and Banglish editions use the same route with `/hinglish` or `/banglish` appended. Translation pages remain directly addressable, but their canonical tag and visible reader URL point to the English edition, matching the existing in-place language-switching model.
 
 ## Implementation plan
 
@@ -65,8 +65,8 @@ The story route table is illustrative, not a complete migration map. Before impl
 - Remove legacy URLs from navigation and structured metadata.
 
 ### Phase 5 — State and compatibility QA
-- Verify reading progress, bookmarks, bookshelf entries, and history continue to resolve after route changes.
-- If browser storage keys contain old URLs, implement a safe one-time URL migration or stable story-ID mapping.
+- Verify the existing reader, language switching, bookshelf, history, and statistics features still work with the new canonical URLs.
+- No browser-storage migration is required: the redesigned routes are being implemented before public launch, so no published-user data exists to migrate.
 - Test direct navigation, refresh, back/forward, deep links, mobile navigation, and reader navigation.
 - Test every old URL redirect and verify it reaches the intended page in one hop.
 
@@ -74,13 +74,13 @@ The story route table is illustrative, not a complete migration map. Before impl
 - Run Astro validation, type checks, and the existing Playwright E2E suite.
 - Add route inventory and redirect tests.
 - Deploy to preview first; verify the complete route matrix.
-- Deploy production only after preview checks pass.
+- Deploy production only after preview checks pass. Do not deploy production as part of this pull request.
 
 ## Acceptance criteria
 
 - `/` serves the homepage directly with no redirect to `/home/`.
 - Every public page has one stable, lowercase canonical URL.
-- Every old public URL either redirects to its exact replacement or intentionally remains supported.
+- Every old public URL either redirects to its exact replacement or intentionally remains supported; retired placeholder pages redirect to their existing destination.
 - No redirect loops or chains.
 - Sitemap and canonical tags contain only the new canonical route set.
 - Story editions and translations remain distinct and reachable.
