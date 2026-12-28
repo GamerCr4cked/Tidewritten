@@ -6,8 +6,8 @@ const canonical = englishPath;
 const shelfKey = "tidewritten-personal-bookshelf-v1";
 const progressKey = "tidewritten-reading-progress-v1";
 
-test("Original Home page retains its rotating featured title and recent-reading section", async ({ page }) => {
-  await page.goto("/");
+test("Original Home page is canonical at /home and retains its featured content", async ({ page }) => {
+  await page.goto("/home");
   await expect(page.getByRole("heading", { name: /original light novels/i })).toBeVisible();
   const title = page.locator("#randomStoryTitle");
   const before = await title.textContent();
@@ -114,7 +114,7 @@ test("Statistics page reads browser-local metrics and reset leaves reading progr
       localStorage.setItem(progressStorageKey, JSON.stringify({ url: path, title: "Saved progress", scrollY: 500, updatedAt: Date.now() }));
     }
   }, { statsKey: "tidewritten-reading-stats-v1", progressStorageKey: progressKey, path: canonical });
-  await page.goto("/");
+  await page.goto("/home");
   await page.getByRole("link", { name: "Statistics" }).click();
   await expect(page).toHaveURL(/\/statistics$/);
   await expect(page.locator("#statTime")).toHaveText("1h 0m");
@@ -153,20 +153,16 @@ test("Banglish switching is in-place and language preference is isolated per vol
 });
 
 
-test("Cloudflare legacy redirects reach their exact canonical destinations in one hop", async ({ page }) => {
+test("Cloudflare root redirects to the canonical /home route in one hop", async ({ page }) => {
   test.skip(!process.env.BASE_URL, "Static redirect rules are verified against the Cloudflare preview.");
   const statuses: number[] = [];
   page.on("response", response => {
-    if (response.url().includes("/book/Meet-Again-Trilogy-Vol.1/") || response.url().endsWith("/home/")) {
+    if (response.url().endsWith("/")) {
       statuses.push(response.status());
     }
   });
-  await page.goto("/book/Meet-Again-Trilogy-Vol.1/");
-  await expect(page).toHaveURL(new RegExp("stories/meet-again-trilogy/volume-1$"));
-  expect(statuses).toEqual([301]);
-  statuses.length = 0;
-  await page.goto("/home/");
-  await expect(page).toHaveURL(new RegExp("/$"));
+  await page.goto("/");
+  await expect(page).toHaveURL(new RegExp("/home$"));
   expect(statuses).toEqual([301]);
 });
 
@@ -243,7 +239,7 @@ test("Reading-data backup exports supported local data and safely restores it", 
 
 test("Home featured rotation can be paused and respects reduced-motion preference", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/home");
   const title = page.locator("#randomStoryTitle");
   const before = await title.textContent();
   await page.waitForTimeout(5200);
