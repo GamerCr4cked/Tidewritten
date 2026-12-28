@@ -22,14 +22,14 @@ const add = (from, to) => {
   if (from !== to) redirects.set(from, to);
 };
 const staticRoutes = [
-  ["/home/", "/"], ["/home/index.html", "/"], ["/library/", "/library"], ["/library/index.html", "/library"], ["/bookshelf/", "/bookshelf"], ["/bookshelf/index.html", "/bookshelf"],
+  ["/", "/home"], ["/library/", "/library"], ["/library/index.html", "/library"], ["/bookshelf/", "/bookshelf"], ["/bookshelf/index.html", "/bookshelf"],
   ["/reading-stats/", "/statistics"], ["/reading-stats/index.html", "/statistics"],
   ["/about/", "/about"], ["/about/index.html", "/about"], ["/coming-soon/", "/coming-soon"], ["/coming-soon/index.html", "/coming-soon"],
   ["/reading-guide/", "/about"], ["/reading-guide/index.html", "/about"], ["/creator/", "/about"], ["/creator/index.html", "/about"], ["/editorial/", "/about"], ["/editorial/index.html", "/about"], ["/your-name-epilogue/", "/stories/your-name-epilogue"], ["/your-name-epilogue/index.html", "/stories/your-name-epilogue"]
 ];
 for (const [from, to] of staticRoutes) {
   add(from, to);
-  if (from.endsWith("/")) add(from.slice(0, -1), to);
+  if (from.endsWith("/") && from !== "/") add(from.slice(0, -1), to);
 }
 const walk = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
   const path = join(directory, entry.name);
