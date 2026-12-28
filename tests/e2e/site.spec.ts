@@ -8,6 +8,7 @@ const progressKey = "tidewritten-reading-progress-v1";
 
 test("Original Home page is canonical at /home and retains its featured content", async ({ page }) => {
   await page.goto("/home");
+  await expect(page).toHaveURL(/\\/home$/);
   await expect(page.getByRole("heading", { name: /original light novels/i })).toBeVisible();
   const title = page.locator("#randomStoryTitle");
   const before = await title.textContent();
