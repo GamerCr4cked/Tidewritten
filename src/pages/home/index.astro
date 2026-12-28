@@ -1,6 +1,6 @@
 ---
-import SiteLayout from "../layouts/SiteLayout.astro";
-import { getSeries, getEditions } from "../lib/catalog";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getSeries, getEditions } from "../../lib/catalog";
 const groups = getSeries();
 const homeRouteMap = Object.fromEntries(getEditions().map(edition => [edition.legacyUrl, edition.url]));
 const homeSeriesData = groups.map(group => ({
