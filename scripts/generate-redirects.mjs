@@ -29,7 +29,7 @@ const staticRoutes = [
 ];
 for (const [from, to] of staticRoutes) {
   add(from, to);
-  if (from.endsWith("/")) add(from.slice(0, -1), to);
+  if (from.endsWith("/") && from !== "/") add(from.slice(0, -1), to);
 }
 const walk = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
   const path = join(directory, entry.name);
