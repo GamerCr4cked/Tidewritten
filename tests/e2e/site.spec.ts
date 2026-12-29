@@ -118,7 +118,7 @@ test("Statistics page reads browser-local metrics and reset leaves reading progr
     }
   }, { statsKey: "tidewritten-reading-stats-v1", progressStorageKey: progressKey, path: canonical });
   await page.goto("/");
-  await page.getByRole("link", { name: "Statistics" }).click();
+  await page.getByRole("link", { name: "Statistics" }).filter({ visible: true }).click();
   await expect(page).toHaveURL(/\/statistics$/);
   await expect(page.locator("#statTime")).toHaveText("1h 0m");
   await expect(page.locator("#statChapters")).toHaveText("2");
@@ -242,8 +242,9 @@ test("Reading-data backup exports supported local data and safely restores it", 
 
 test("Home featured rotation can be paused and respects reduced-motion preference", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/home");
+  await page.goto("/");
   const title = page.locator("#randomStoryTitle");
+  await expect(title).not.toHaveText("Finding your next story…");
   const before = await title.textContent();
   await page.waitForTimeout(5200);
   await expect(title).toHaveText(before || "");
