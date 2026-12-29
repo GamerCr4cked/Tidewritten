@@ -19,6 +19,7 @@ Tidewritten is now in maintenance mode. New features and redesigns are out of sc
 - [x] Fix the creator avatar reference on the About page.
 - [x] Refresh visitor-facing site copy and project information.
 - [x] Confirm the final production deployment after the Cloudflare route fix.
+- [x] Migrate the canonical production hostname to `https://tidewritten.gcspace.xyz/` and remove references to the retired hostname.
 
 ## Maintenance checklist
 
@@ -44,4 +45,4 @@ These items do not block the completed release and can be handled if operational
 - Production workflow: https://github.com/GamerCr4cked/Tidewritten/actions/runs/49498963798
 - Final Cloudflare preview: https://github.com/GamerCr4cked/Tidewritten/actions/runs/49498666647
 - Current production Worker: `tidewritten`
-- Canonical hostname: https://tidewritten.gcr4cked.dpdns.org/
+- Canonical hostname: https://tidewritten.gcspace.xyz/

@@ -17,7 +17,7 @@ src/content/editions/ + src/pages/ + src/layouts/
        Cloudflare Worker: tidewritten
                     |
                     v
-      tidewritten.gcr4cked.dpdns.org
+          tidewritten.gcspace.xyz
 ```
 
 ## Application structure
