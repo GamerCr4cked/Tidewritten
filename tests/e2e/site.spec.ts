@@ -81,8 +81,9 @@ test("Reader progress resumes from the saved position", async ({ page }) => {
       chapterId: "chapter-2", chapterTitle: "A Habit Called Mio", updatedAt: Date.now()
     }));
   }, { key: progressKey, path: canonical });
+  await page.setViewportSize({ width: 1280, height: 600 });
   await page.goto(englishPath + "?resume=1");
-  await page.waitForFunction(() => window.scrollY > 300);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
   const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key) || "null"), progressKey);
   expect(saved.url).toBe(canonical);
   expect(saved.chapterTitle).toBeTruthy();
@@ -120,6 +121,7 @@ test("Statistics page reads browser-local metrics and reset leaves reading progr
   await page.goto("/");
   await page.getByRole("link", { name: "Statistics", exact: true }).click();
   await expect(page).toHaveURL(/\/statistics$/);
+  await expect(page.getByRole("heading", { name: "Reading statistics" })).toBeVisible();
   await expect(page.locator("#statTime")).toHaveText("1h 0m");
   await expect(page.locator("#statChapters")).toHaveText("2");
   await expect(page.locator("#statVolumes")).toHaveText("1");
@@ -156,17 +158,15 @@ test("Banglish switching is in-place and language preference is isolated per vol
 });
 
 
-test("Cloudflare root redirects to the canonical /home route in one hop", async ({ page }) => {
-  test.skip(!process.env.BASE_URL, "Static redirect rules are verified against the Cloudflare preview.");
-  const statuses: number[] = [];
+test("Cloudflare serves the canonical homepage directly at /", async ({ page }) => {
+  test.skip(!process.env.BASE_URL, "Canonical root behavior is verified against the Cloudflare preview.");
+  const rootResponses: number[] = [];
   page.on("response", response => {
-    if (response.url().endsWith("/")) {
-      statuses.push(response.status());
-    }
+    if (new URL(response.url()).pathname === "/") rootResponses.push(response.status());
   });
   await page.goto("/");
-  await expect(page).toHaveURL(new RegExp("/home$"));
-  expect(statuses).toEqual([301]);
+  await expect(page).toHaveURL(/\/$/);
+  expect(rootResponses).toContain(200);
 });
 
 test("About and 404 pages expose exactly one main landmark", async ({ page }) => {
