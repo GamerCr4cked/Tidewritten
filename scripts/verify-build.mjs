@@ -57,7 +57,7 @@ for (const obsolete of ["reading-stats/index.html", "your-name-epilogue/index.ht
   if (await exists(resolve(dist, obsolete))) errors.push("Obsolete route still generated: " + obsolete);
 }
 const homeHtml = await readFile(resolve(dist, "index.html"), "utf8");
-if (!homeHtml.includes('rel="canonical" href="' + origin + '/")')) errors.push("Homepage canonical URL is not the site root.");
+if (!homeHtml.includes('rel="canonical" href="' + origin + '/"')) errors.push("Homepage canonical URL is not the site root.");
 const redirects = await readFile(resolve(dist, "_redirects"), "utf8");
 for (const path of ["/home/ / 301", "/home / 301", "/home/index.html / 301", "/library/ /library 301", "/bookshelf/ /bookshelf 301", "/reading-stats/ /statistics 301", "/reading-guide/ /about 301", "/creator/ /about 301", "/editorial/ /about 301", "/your-name-epilogue/ /stories/your-name-epilogue 301"]) {
   if (!redirects.includes(path)) errors.push("Missing legacy redirect: " + path);
