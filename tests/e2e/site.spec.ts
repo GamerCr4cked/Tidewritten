@@ -15,6 +15,8 @@ test("Original Home page is canonical at /home and retains its featured content"
   await page.locator("#randomStoryNext").click();
   await expect(title).not.toHaveText(before || "");
   await expect(page.locator("#recentlyRead")).toBeHidden();
+  await page.goto("/home");
+  await expect(page).toHaveURL(/\\/$/);
 });
 
 test("Original Library filters series and opens the original volume chooser", async ({ page }) => {
@@ -115,7 +117,7 @@ test("Statistics page reads browser-local metrics and reset leaves reading progr
       localStorage.setItem(progressStorageKey, JSON.stringify({ url: path, title: "Saved progress", scrollY: 500, updatedAt: Date.now() }));
     }
   }, { statsKey: "tidewritten-reading-stats-v1", progressStorageKey: progressKey, path: canonical });
-  await page.goto("/home");
+  await page.goto("/");
   await page.getByRole("link", { name: "Statistics" }).click();
   await expect(page).toHaveURL(/\/statistics$/);
   await expect(page.locator("#statTime")).toHaveText("1h 0m");
