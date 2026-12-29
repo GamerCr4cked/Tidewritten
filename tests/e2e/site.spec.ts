@@ -8,7 +8,7 @@ const progressKey = "tidewritten-reading-progress-v1";
 
 test("Original Home page is canonical at / and retains its featured content", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveURL(/\/$//);
+  await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole("heading", { name: /original light novels/i })).toBeVisible();
   const title = page.locator("#randomStoryTitle");
   const before = await title.textContent();
@@ -16,7 +16,7 @@ test("Original Home page is canonical at / and retains its featured content", as
   await expect(title).not.toHaveText(before || "");
   await expect(page.locator("#recentlyRead")).toBeHidden();
   await page.goto("/home");
-  await expect(page).toHaveURL(/\/$//);
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("Original Library filters series and opens the original volume chooser", async ({ page }) => {
