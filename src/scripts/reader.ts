@@ -556,8 +556,17 @@ if (!page) {
       const saved = JSON.parse(localStorage.getItem(progressKey) || "null");
       if (saved?.url === canonical) {
         requestAnimationFrame(() => requestAnimationFrame(() => {
-          scrollTo({ top: Math.max(0, Number(saved.scrollY) || 0), behavior: "auto" });
-          window.setTimeout(saveReadingProgress, 500);
+          const target = Math.min(
+            Math.max(0, Number(saved.scrollY) || 0),
+            Math.max(0, document.documentElement.scrollHeight - innerHeight)
+          );
+          const previousBehavior = document.documentElement.style.scrollBehavior;
+          document.documentElement.style.scrollBehavior = "auto";
+          window.scrollTo(0, target);
+          requestAnimationFrame(() => {
+            document.documentElement.style.scrollBehavior = previousBehavior;
+            window.setTimeout(saveReadingProgress, 500);
+          });
         }));
       }
     } catch {}
