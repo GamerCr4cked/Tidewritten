@@ -214,3 +214,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))) {
   .site-header,.site-footer,.random-story-stage,.library-tools,.series-card,.stats-card,.stats-section,.info-card,.info-section { background:var(--bg-card); }
 }
+
+
+/* Higher-specificity page compositions win over legacy utility combinations. */
+.home-redesign .float-hero { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr); align-items:center; min-height:610px; padding:clamp(60px,8vw,110px) clamp(18px,6vw,82px) 70px; }
+.home-redesign .float-hero-copy { max-width:650px; }
+.home-redesign .float-hero h1 { max-width:700px; margin:18px 0 20px; font-family:var(--font-display); font-size:clamp(46px,7.2vw,88px); font-weight:800; letter-spacing:-.075em; line-height:.99; }
+.home-redesign .float-hero-art { min-height:440px; }
+.home-redesign .home-section { padding-top:82px; padding-bottom:74px; }
+.home-redesign .home-section-heading h2 { margin:10px 0 0; font-family:var(--font-display); font-size:clamp(28px,4vw,43px); font-weight:800; letter-spacing:-.06em; line-height:1.08; }
+.home-redesign .random-story-stage { border:1px solid var(--glass-border); border-radius:26px; background:var(--glass-surface); box-shadow:var(--glass-shadow); backdrop-filter:blur(18px); }
+.home-redesign .random-story-card { min-height:310px; }
+.home-redesign .random-story-art { min-height:310px; }
+.novel-library .novel-hero { border:1px solid var(--glass-border); border-radius:28px; background:radial-gradient(ellipse at 88% 0%,var(--accent-glow),transparent 42%),linear-gradient(135deg,var(--glass-strong),var(--glass-surface)); box-shadow:var(--glass-shadow); backdrop-filter:blur(22px); }
+.novel-library .library-tools { border:1px solid var(--glass-border); border-radius:22px; background:var(--glass-surface); box-shadow:var(--glass-shadow); backdrop-filter:blur(20px); }
+.novel-library .series-card { min-height:390px; padding:0; border:1px solid var(--glass-border); border-radius:23px; background:var(--glass-surface); box-shadow:0 15px 42px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.07); backdrop-filter:blur(18px); }
+.personal-bookshelf-page .bookshelf-hero,.info-page .info-hero { border:1px solid var(--glass-border); border-radius:28px; background:radial-gradient(ellipse at 88% 0%,var(--accent-glow),transparent 42%),linear-gradient(135deg,var(--glass-strong),var(--glass-surface)); box-shadow:var(--glass-shadow); backdrop-filter:blur(22px); }
+.personal-bookshelf-page .bookshelf-backup,.personal-bookshelf-page .bookshelf-stat,.personal-bookshelf-page .bookshelf-book { border-color:var(--glass-border); border-radius:20px; background:var(--glass-surface); box-shadow:0 14px 42px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.06); backdrop-filter:blur(18px); }
+.info-page .info-card,.info-page .info-section { border-color:var(--glass-border); border-radius:22px; background:var(--glass-surface); box-shadow:0 14px 42px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.06); backdrop-filter:blur(18px); }
+.stats-page .stats-card,.stats-page .stats-section,.stats-page .stats-privacy { border-color:var(--glass-border); border-radius:22px; background:var(--glass-surface); box-shadow:0 14px 42px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.06); backdrop-filter:blur(18px); }
+@media(max-width:900px) {
+  .home-redesign .float-hero { grid-template-columns:minmax(0,1fr) minmax(260px,.85fr); min-height:520px; padding-inline:clamp(18px,4vw,42px); }
+}
+@media(max-width:640px) {
+  .home-redesign .float-hero { grid-template-columns:1fr; min-height:0; margin:0 -16px; padding:52px 18px 58px; }
+  .home-redesign .float-hero-art { min-height:280px; margin-top:10px; }
+  .home-redesign .home-section { padding-top:56px; padding-bottom:48px; }
+  .home-redesign .random-story-card { grid-template-columns:1fr; grid-template-rows:170px auto; min-height:0; }
+  .home-redesign .random-story-art { min-height:170px; }
+  .novel-library .novel-hero,.personal-bookshelf-page .bookshelf-hero,.info-page .info-hero { border-radius:21px; }
+}
