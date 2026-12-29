@@ -36,6 +36,7 @@ const themeButton = document.getElementById("themeToggle");
 if (themeButton) {
   const paint = () => {
     const light = document.documentElement.getAttribute("data-theme") === "light";
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", light ? "#f2fbfc" : "#07131d");
     themeButton.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true">' + (light ? "☼" : "◐") + "</span>";
     themeButton.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
   };
