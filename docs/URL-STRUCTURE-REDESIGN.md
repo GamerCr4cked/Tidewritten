@@ -2,7 +2,8 @@
 
 **Status:** Implementation in progress  
 **Scope:** Public route and canonical URL redesign  
-**Implementation:** Not started
+**Implementation branch:** `redesign/liquid-glass-tidewritten`  
+**Progress:** Root homepage and shared navigation now use `/`; the former `/home` route is retained as a permanent redirect. Remaining route, sitemap, and compatibility checks are being completed before release.
 
 ## Goals
 
