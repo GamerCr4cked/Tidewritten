@@ -4,7 +4,7 @@
 
 - Production is Astro static output deployed to Cloudflare Workers Static Assets.
 - Worker name: `tidewritten`.
-- Canonical hostname: `tidewritten.gcr4cked.dpdns.org`.
+- Canonical hostname: `tidewritten.gcspace.xyz`.
 - Source of truth for active application code: `src/` and `public/`.
 - Node.js 22+ is used by CI.
 - Tailwind CSS 4 is the primary layout/component styling system.
