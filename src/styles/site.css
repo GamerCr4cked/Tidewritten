@@ -2,4 +2,5 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./legacy-site.css" layer(legacy);
+@import "./liquid-glass.css" layer(components);
 @layer base { html { scroll-behavior: smooth; scroll-padding-top: 120px; } }

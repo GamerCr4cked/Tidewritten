@@ -6,15 +6,17 @@ const canonical = englishPath;
 const shelfKey = "tidewritten-personal-bookshelf-v1";
 const progressKey = "tidewritten-reading-progress-v1";
 
-test("Original Home page is canonical at /home and retains its featured content", async ({ page }) => {
-  await page.goto("/home");
-  await expect(page).toHaveURL(/\/home$/);
+test("Original Home page is canonical at / and retains its featured content", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole("heading", { name: /original light novels/i })).toBeVisible();
   const title = page.locator("#randomStoryTitle");
   const before = await title.textContent();
   await page.locator("#randomStoryNext").click();
   await expect(title).not.toHaveText(before || "");
   await expect(page.locator("#recentlyRead")).toBeHidden();
+  await page.goto("/home");
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("Original Library filters series and opens the original volume chooser", async ({ page }) => {
@@ -79,8 +81,9 @@ test("Reader progress resumes from the saved position", async ({ page }) => {
       chapterId: "chapter-2", chapterTitle: "A Habit Called Mio", updatedAt: Date.now()
     }));
   }, { key: progressKey, path: canonical });
+  await page.setViewportSize({ width: 1280, height: 600 });
   await page.goto(englishPath + "?resume=1");
-  await page.waitForFunction(() => window.scrollY > 300);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
   const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key) || "null"), progressKey);
   expect(saved.url).toBe(canonical);
   expect(saved.chapterTitle).toBeTruthy();
@@ -115,9 +118,10 @@ test("Statistics page reads browser-local metrics and reset leaves reading progr
       localStorage.setItem(progressStorageKey, JSON.stringify({ url: path, title: "Saved progress", scrollY: 500, updatedAt: Date.now() }));
     }
   }, { statsKey: "tidewritten-reading-stats-v1", progressStorageKey: progressKey, path: canonical });
-  await page.goto("/home");
-  await page.getByRole("link", { name: "Statistics" }).click();
+  await page.goto("/");
+  await page.getByRole("link", { name: "Statistics", exact: true }).click();
   await expect(page).toHaveURL(/\/statistics$/);
+  await expect(page.getByRole("heading", { name: "Reading statistics" })).toBeVisible();
   await expect(page.locator("#statTime")).toHaveText("1h 0m");
   await expect(page.locator("#statChapters")).toHaveText("2");
   await expect(page.locator("#statVolumes")).toHaveText("1");
@@ -154,17 +158,15 @@ test("Banglish switching is in-place and language preference is isolated per vol
 });
 
 
-test("Cloudflare root redirects to the canonical /home route in one hop", async ({ page }) => {
-  test.skip(!process.env.BASE_URL, "Static redirect rules are verified against the Cloudflare preview.");
-  const statuses: number[] = [];
+test("Cloudflare serves the canonical homepage directly at /", async ({ page }) => {
+  test.skip(!process.env.BASE_URL, "Canonical root behavior is verified against the Cloudflare preview.");
+  const rootResponses: number[] = [];
   page.on("response", response => {
-    if (response.url().endsWith("/")) {
-      statuses.push(response.status());
-    }
+    if (new URL(response.url()).pathname === "/") rootResponses.push(response.status());
   });
   await page.goto("/");
-  await expect(page).toHaveURL(new RegExp("/home$"));
-  expect(statuses).toEqual([301]);
+  await expect(page).toHaveURL(/\/$/);
+  expect(rootResponses).toContain(200);
 });
 
 test("About and 404 pages expose exactly one main landmark", async ({ page }) => {
@@ -240,8 +242,9 @@ test("Reading-data backup exports supported local data and safely restores it", 
 
 test("Home featured rotation can be paused and respects reduced-motion preference", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/home");
+  await page.goto("/");
   const title = page.locator("#randomStoryTitle");
+  await expect(title).not.toHaveText("Finding your next story…");
   const before = await title.textContent();
   await page.waitForTimeout(5200);
   await expect(title).toHaveText(before || "");

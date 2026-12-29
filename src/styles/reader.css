@@ -2,3 +2,4 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./legacy-reader.css" layer(legacy);
+@import "./liquid-reader.css" layer(components);

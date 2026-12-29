@@ -56,8 +56,10 @@ for (const path of required) if (!(await exists(resolve(dist, path)))) errors.pu
 for (const obsolete of ["reading-stats/index.html", "your-name-epilogue/index.html", "book"]) {
   if (await exists(resolve(dist, obsolete))) errors.push("Obsolete route still generated: " + obsolete);
 }
+const homeHtml = await readFile(resolve(dist, "index.html"), "utf8");
+if (!homeHtml.includes('rel="canonical" href="' + origin + '/"')) errors.push("Homepage canonical URL is not the site root.");
 const redirects = await readFile(resolve(dist, "_redirects"), "utf8");
-for (const path of ["/ /home 301", "/library/ /library 301", "/bookshelf/ /bookshelf 301", "/reading-stats/ /statistics 301", "/reading-guide/ /about 301", "/creator/ /about 301", "/editorial/ /about 301", "/your-name-epilogue/ /stories/your-name-epilogue 301"]) {
+for (const path of ["/home/ / 301", "/home / 301", "/home/index.html / 301", "/library/ /library 301", "/bookshelf/ /bookshelf 301", "/reading-stats/ /statistics 301", "/reading-guide/ /about 301", "/creator/ /about 301", "/editorial/ /about 301", "/your-name-epilogue/ /stories/your-name-epilogue 301"]) {
   if (!redirects.includes(path)) errors.push("Missing legacy redirect: " + path);
 }
 for (const file of files) {
@@ -71,8 +73,8 @@ for (const file of files) {
   if (!redirects.includes(legacy + " " + target + " 301")) errors.push("Missing edition redirect: " + legacy);
 }
 const sitemap = await readFile(resolve(dist, "sitemap.xml"), "utf8");
-if (sitemap.includes("/book/") || sitemap.includes("/home/") || sitemap.includes("/reading-stats/")) errors.push("Sitemap contains a legacy URL.");
-for (const route of ["/home", "/library", "/bookshelf", "/statistics", "/about", "/coming-soon", ...[...seenRoutes].filter(route => !route.endsWith("/hinglish") && !route.endsWith("/banglish"))]) {
+if (sitemap.includes("/book/") || sitemap.includes("/home") || sitemap.includes("/reading-stats/")) errors.push("Sitemap contains a legacy URL.");
+for (const route of ["/", "/library", "/bookshelf", "/statistics", "/about", "/coming-soon", ...[...seenRoutes].filter(route => !route.endsWith("/hinglish") && !route.endsWith("/banglish"))]) {
   const url = origin + route;
   if (!sitemap.includes(url)) errors.push("Sitemap is missing canonical URL: " + url);
 }
