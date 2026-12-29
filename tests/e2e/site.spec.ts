@@ -118,7 +118,7 @@ test("Statistics page reads browser-local metrics and reset leaves reading progr
     }
   }, { statsKey: "tidewritten-reading-stats-v1", progressStorageKey: progressKey, path: canonical });
   await page.goto("/");
-  await page.getByRole("link", { name: "Statistics" }).filter({ visible: true }).click();
+  await page.getByRole("link", { name: "Statistics", exact: true }).click();
   await expect(page).toHaveURL(/\/statistics$/);
   await expect(page.locator("#statTime")).toHaveText("1h 0m");
   await expect(page.locator("#statChapters")).toHaveText("2");
